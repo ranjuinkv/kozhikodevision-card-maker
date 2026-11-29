@@ -9,8 +9,8 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <script>
-    // === AUTO-UPDATE & PWA ENGINE v8.3.7 ===
-    var KV_LATEST_BUILD = '8.3.7';
+    // === AUTO-UPDATE & PWA ENGINE v8.4.0 ===
+    var KV_LATEST_BUILD = '8.4.0';
     (function() {
       try {
         if ('serviceWorker' in navigator) {
@@ -2912,11 +2912,130 @@
 
   .inspector-deck-tabs {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    padding: 8px 10px;
+    background: #0f172a;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  }
+
+  .deck-tab-btn {
+    padding: 9px 4px;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    background: rgba(30, 41, 59, 0.7);
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     gap: 4px;
-    padding: 6px;
+  }
+
+  .deck-tab-btn.active {
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #ffffff;
+    border-color: #38bdf8;
+    box-shadow: 0 2px 10px rgba(2, 132, 199, 0.4);
+  }
+
+  .step-nav-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-step-next {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .btn-step-next:active {
+    transform: scale(0.98);
+  }
+
+  .btn-step-back {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 8px;
     background: #1e293b;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    border: 1px solid #334155;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-step-back:active {
+    transform: scale(0.98);
+  }
+
+  .template-grid-modern {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+  }
+
+  .btn-template-chip {
+    display: flex;
+    flex-direction: column;
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: #0f172a;
+    border: 1.5px solid #1e293b;
+    color: #e2e8f0;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+
+  .btn-template-chip:hover {
+    border-color: #38bdf8;
+    background: #13203c;
+  }
+
+  .btn-template-chip.active {
+    border-color: #38bdf8;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.22), rgba(37, 99, 235, 0.15));
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+  }
+
+  .btn-template-chip .chip-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .btn-template-chip .chip-desc {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 2px;
   }
 
   .deck-tab-btn {
@@ -3375,7 +3494,7 @@
     -webkit-backdrop-filter: blur(16px);
     border-top: 1px solid rgba(56, 189, 248, 0.3);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     padding-bottom: env(safe-area-inset-bottom);
     box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.7);
   }
@@ -3757,7 +3876,7 @@ html, body {
         </div>
         <div style="margin-top:6px;margin-bottom:8px;">
           <span class="kv-live-tag" style="font-size:10px;padding:3px 10px;border-radius:14px;background:rgba(239,68,68,0.25);border:1px solid #ef4444;color:#fca5a5;display:inline-flex;align-items:center;gap:6px;">
-            <span class="kv-live-dot"></span>🔴 V8.3.7 LIVE: BROADCAST STUDIO
+            <span class="kv-live-dot"></span>🔴 V8.4.0 LIVE: BROADCAST STUDIO
           </span>
         </div>
         <div class="kv-auth-title">KOZHIKODE VISION NEWS</div>
@@ -3886,7 +4005,7 @@ html, body {
   <div id="kvAdminModal" class="kv-hidden">
     <div class="kv-admin-dialog">
       <div class="kv-admin-header">
-        <h3>👑 Admin Console &amp; User Control <span style="background:#0284c7;color:#fff;font-size:10px;padding:2px 8px;border-radius:6px;font-weight:700;">v8.3.7</span></h3>
+        <h3>👑 Admin Console &amp; User Control <span style="background:#0284c7;color:#fff;font-size:10px;padding:2px 8px;border-radius:6px;font-weight:700;">v8.4.0</span></h3>
         <button id="kvBtnCloseAdmin" type="button" class="kv-admin-close">✕</button>
       </div>
       <div class="kv-admin-body">
@@ -4203,23 +4322,19 @@ service cloud.firestore {
     <div class="kv-studio-layout" id="kvStudioLayout">
   <!-- PANE 1: DESKTOP LEFT TOOL RAIL -->
   <nav id="desktopToolRail" class="desktop-tool-rail" aria-label="Studio Tools">
-    <button type="button" class="rail-btn active" data-tab="photo" id="railBtnPhoto" title="Photo & Media">
+    <button type="button" class="rail-btn active" data-tab="template" id="railBtnTemplate" title="Step 1: Select Template">
+      <span class="rail-icon">📑</span>
+      <span class="rail-label">Template</span>
+    </button>
+    <button type="button" class="rail-btn" data-tab="photo" id="railBtnPhoto" title="Step 2: Photo & Media">
       <span class="rail-icon">📷</span>
       <span class="rail-label">Photo</span>
     </button>
-    <button type="button" class="rail-btn" data-tab="text" id="railBtnText" title="Text Studio">
+    <button type="button" class="rail-btn" data-tab="text" id="railBtnText" title="Step 3: News & Text">
       <span class="rail-icon">✍️</span>
       <span class="rail-label">Text</span>
     </button>
-    <button type="button" class="rail-btn" data-tab="box" id="railBtnBox" title="Box & Background">
-      <span class="rail-icon">📦</span>
-      <span class="rail-label">Box</span>
-    </button>
-    <button type="button" class="rail-btn" data-tab="logo" id="railBtnLogo" title="Official Logo">
-      <span class="rail-icon">🏷️</span>
-      <span class="rail-label">Logo</span>
-    </button>
-    <button type="button" class="rail-btn" data-tab="export" id="railBtnExport" title="Export & Share">
+    <button type="button" class="rail-btn" data-tab="export" id="railBtnExport" title="Step 4: Review & Export">
       <span class="rail-icon">⬇️</span>
       <span class="rail-label">Export</span>
     </button>
@@ -4282,20 +4397,19 @@ service cloud.firestore {
   <div id="inspectorDeck" class="inspector-deck">
     <!-- Tablet / Mobile Tab Switcher Pills Header -->
     <div class="inspector-deck-tabs" id="inspectorDeckTabs">
-      <button type="button" class="deck-tab-btn active" data-tab="photo">📷 Photo</button>
-      <button type="button" class="deck-tab-btn" data-tab="text">✍️ Text</button>
-      <button type="button" class="deck-tab-btn" data-tab="box">📦 Box</button>
-      <button type="button" class="deck-tab-btn" data-tab="logo">🏷️ Logo</button>
-      <button type="button" class="deck-tab-btn" data-tab="export">⬇️ Export</button>
+      <button type="button" class="deck-tab-btn active" data-tab="template" id="deckTabTemplate">1. Template</button>
+      <button type="button" class="deck-tab-btn" data-tab="photo" id="deckTabPhoto">2. Photo</button>
+      <button type="button" class="deck-tab-btn" data-tab="text" id="deckTabText">3. Text</button>
+      <button type="button" class="deck-tab-btn" data-tab="export" id="deckTabExport">4. Export</button>
     </div>
 
     <!-- 🔒 EDIT LOCK BAR (Default ON on mobile to protect scrolling) -->
     <div class="edit-lock-bar" id="editLockBar">
       <button type="button" class="btn-edit-lock" id="btnEditLock" title="Toggle Edit Lock">
         <span id="lblEditLockIcon">🔒</span>
-        <span id="lblEditLockText">എഡിറ്റ് ലോക്ക്: ഓൺ</span>
+        <span id="lblEditLockText">Edit Lock: ON</span>
       </button>
-      <span class="edit-lock-hint" id="editLockHint">സ്ക്രോളിംഗ് സുരക്ഷിതമാണ്</span>
+      <span class="edit-lock-hint" id="editLockHint">Scroll Protected</span>
     </div>
 
       <!-- Hidden Step Indicator Compatibility -->
@@ -4308,103 +4422,110 @@ service cloud.firestore {
       <!-- ==============================================
            STEP 1: CARD TYPE, SIZE & PHOTO ADJUSTMENTS
            ============================================== -->
-      <div id="panePhoto" class="inspector-pane active" data-tab="photo"><div id="step1View" class="step-view active" style="display:contents;">
-        <div class="two-col-grid">
-          
-          <!-- Left Column: Type & Size -->
-          <div class="col-card">
-            <span class="col-title">Select card type</span>
-            <div class="type-radio-grid" style="grid-template-columns: repeat(4, 1fr); gap: 5px;">
-              <button id="optTypeNews" type="button" class="btn-tactile type-pill active">
-                <span>📰 News</span>
-              </button>
-              <button id="optTypeObit" type="button" class="btn-tactile type-pill">
-                <span>🕯️ Obit</span>
-              </button>
-              <button id="optTypeVideo" type="button" class="btn-tactile type-pill" style="border:1px solid #8b5cf6;">
-                <span>🎥 Video</span>
-              </button>
-              <button id="optTypeText" type="button" class="btn-tactile type-pill" style="border:1px solid #38bdf8;">
-                <span>📄 Text</span>
-              </button>
-            </div>
-
-            <!-- 📰 NEWS CARD MODEL / TEMPLATE SELECTOR (Visible when News card type is active) -->
-            <div id="newsModelSelectorWrap" style="margin-top: 8px; margin-bottom: 6px; background: #0c1529; border: 1.5px solid #1e3a8a; border-radius: 10px; padding: 8px 10px; box-shadow: 0 4px 14px rgba(0,0,0,0.45);">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
-                <span style="font-size: 11.5px; font-weight: 800; color: #38bdf8; display:flex; align-items:center; gap: 5px;">
-                  🎨 News Model / കാർഡ് ശൈലി:
-                </span>
-                <span id="lblActiveNewsModel" style="font-size: 10.5px; font-weight: 800; color: #f59e0b; background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3); padding: 1px 7px; border-radius: 6px;">
-                  📰 Classic
-                </span>
-              </div>
-              <div class="news-model-pills-row">
-                <button type="button" class="btn-tactile btn-news-model active" data-model="classic" title="Classic News Card">
-                  <span style="font-size:14px;">📰</span>
-                  <span>Classic</span>
-                </button>
-                <button type="button" class="btn-tactile btn-news-model" data-model="quote" title="Big Quote / Statement Card">
-                  <span style="font-size:14px;">💬</span>
-                  <span>Quote</span>
-                </button>
-                <button type="button" class="btn-tactile btn-news-model" data-model="breaking" title="Ultra Breaking News Card">
-                  <span style="font-size:14px;">🚨</span>
-                  <span>Breaking</span>
-                </button>
-                <button type="button" class="btn-tactile btn-news-model" data-model="split" title="Split Screen / Debate Card">
-                  <span style="font-size:14px;">⚖️</span>
-                  <span>Debate</span>
-                </button>
-                <button type="button" class="btn-tactile btn-news-model" data-model="minimal" title="Modern Minimal Editorial">
-                  <span style="font-size:14px;">✨</span>
-                  <span>Minimal</span>
-                </button>
-                <button type="button" class="btn-tactile btn-news-model" data-model="magazine" title="Magazine Full Photo Glassmorphism">
-                  <span style="font-size:14px;">📖</span>
-                  <span>Magazine</span>
-                </button>
-                <button type="button" class="btn-tactile btn-news-model" data-model="factcheck" title="Fact Check Verification Card">
-                  <span style="font-size:14px;">🔍</span>
-                  <span>FactCheck</span>
-                </button>
-              </div>
-
-              <!-- Fact Check Stamp Bar (Visible only when factcheck model is selected) -->
-              <div id="factCheckStampBar" style="display:none; margin-top: 6px; padding-top: 6px; border-top: 1px dashed rgba(56,189,248,0.25);">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 4px;">
-                  <span style="font-size: 10.5px; font-weight: 700; color: #cbd5e1;">Verification Stamp:</span>
-                </div>
-                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 4px;">
-                  <button type="button" class="btn-tactile btn-fact-stamp active" data-stamp="true" style="padding: 4px 2px; font-size: 10.5px; font-weight: 800; border-radius: 6px; background: #064e3b; color: #34d399; border: 1px solid #10b981; cursor: pointer;">✅ സത്യം</button>
-                  <button type="button" class="btn-tactile btn-fact-stamp" data-stamp="fake" style="padding: 4px 2px; font-size: 10.5px; font-weight: 800; border-radius: 6px; background: #1e293b; color: #f87171; border: 1px solid #475569; cursor: pointer;">❌ വ്യാജം</button>
-                  <button type="button" class="btn-tactile btn-fact-stamp" data-stamp="misleading" style="padding: 4px 2px; font-size: 10.5px; font-weight: 800; border-radius: 6px; background: #1e293b; color: #fbbf24; border: 1px solid #475569; cursor: pointer;">⚠️ തെറ്റ്</button>
-                </div>
+            <!-- ==============================================
+           STEP 1: CARD TEMPLATE & SIZE (Option 1 Guided Flow)
+           ============================================== -->
+      <div id="paneTemplate" class="inspector-pane active" data-tab="template">
+        <div class="col-card" style="display:flex; flex-direction:column; gap:10px;">
+          <!-- Header -->
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:20px;">📑</span>
+              <div>
+                <div style="font-size:14px; font-weight:800; color:#f8fafc;">Select Card Template</div>
+                <div style="font-size:10.5px; color:#94a3b8;">Choose news model or card type</div>
               </div>
             </div>
+            <span id="lblActiveNewsModel" style="font-size: 11px; font-weight: 800; color: #38bdf8; background: rgba(56,189,248,0.15); border: 1px solid rgba(56,189,248,0.3); padding: 2px 8px; border-radius: 6px;">Classic News</span>
+          </div>
 
-            <span class="col-title" style="margin-top:4px;">Select Card size</span>
+          <!-- 10 CARD TEMPLATES IN MODERN 2-COLUMN GRID -->
+          <div class="template-grid-modern">
+            <button type="button" class="btn-template-chip btn-news-model active" data-model="classic" id="btnModelClassic">
+              <span class="chip-title">📰 Classic News</span>
+              <span class="chip-desc">Standard broadcast TV card</span>
+            </button>
+            <button type="button" class="btn-template-chip btn-news-model" data-model="breaking" id="btnModelBreaking">
+              <span class="chip-title">🚨 Breaking News</span>
+              <span class="chip-desc">Urgent red alert ticker card</span>
+            </button>
+            <button type="button" class="btn-template-chip btn-news-model" data-model="quote" id="btnModelQuote">
+              <span class="chip-title">💬 Big Quote</span>
+              <span class="chip-desc">Statement with speaker title</span>
+            </button>
+            <button type="button" class="btn-template-chip btn-news-model" data-model="split" id="btnModelSplit">
+              <span class="chip-title">⚖️ Debate / Split</span>
+              <span class="chip-desc">2 photos side-by-side card</span>
+            </button>
+            <button type="button" class="btn-template-chip btn-news-model" data-model="minimal" id="btnModelMinimal">
+              <span class="chip-title">✨ Minimal Modern</span>
+              <span class="chip-desc">Clean borderless poster card</span>
+            </button>
+            <button type="button" class="btn-template-chip btn-news-model" data-model="magazine" id="btnModelMagazine">
+              <span class="chip-title">📖 Magazine Cover</span>
+              <span class="chip-desc">Full bleed photo frosted card</span>
+            </button>
+            <button type="button" class="btn-template-chip btn-news-model" data-model="factcheck" id="btnModelFactCheck">
+              <span class="chip-title">🔍 Fact Check</span>
+              <span class="chip-desc">True / Fake / Alert stamp</span>
+            </button>
+            <button id="optTypeObit" type="button" class="btn-template-chip btn-tactile type-pill">
+              <span class="chip-title">🕯️ Obituary Tribute</span>
+              <span class="chip-desc">Remembrance tribute with lamp</span>
+            </button>
+            <button id="optTypeVideo" type="button" class="btn-template-chip btn-tactile type-pill">
+              <span class="chip-title">🎥 Video Studio</span>
+              <span class="chip-desc">Live overlay &amp; video recorder</span>
+            </button>
+            <button id="optTypeText" type="button" class="btn-template-chip btn-tactile type-pill">
+              <span class="chip-title">📄 Flash Text</span>
+              <span class="chip-desc">Text card without photo</span>
+            </button>
+          </div>
+
+          <!-- Hidden compatibility elements for existing JS -->
+          <div style="display:none !important;">
+            <button id="optTypeNews" type="button" class="btn-tactile type-pill active"><span>News</span></button>
+            <div id="newsModelSelectorWrap"></div>
+          </div>
+
+          <!-- Fact Check Stamp Bar (Visible only when factcheck model is selected) -->
+          <div id="factCheckStampBar" style="display:none; margin-top: 4px; margin-bottom: 8px; padding: 8px; background: #0c1529; border: 1px solid #1e3a8a; border-radius: 8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 6px;">
+              <span style="font-size: 11px; font-weight: 700; color: #cbd5e1;">Verification Stamp:</span>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+              <button type="button" class="btn-tactile btn-fact-stamp active" data-stamp="true" style="padding: 6px 2px; font-size: 11px; font-weight: 800; border-radius: 6px; background: #064e3b; color: #34d399; border: 1px solid #10b981; cursor: pointer;">✅ True</button>
+              <button type="button" class="btn-tactile btn-fact-stamp" data-stamp="fake" style="padding: 6px 2px; font-size: 11px; font-weight: 800; border-radius: 6px; background: #1e293b; color: #f87171; border: 1px solid #475569; cursor: pointer;">❌ Fake</button>
+              <button type="button" class="btn-tactile btn-fact-stamp" data-stamp="misleading" style="padding: 6px 2px; font-size: 11px; font-weight: 800; border-radius: 6px; background: #1e293b; color: #fbbf24; border: 1px solid #475569; cursor: pointer;">⚠️ Misleading</button>
+            </div>
+          </div>
+
+          <!-- Card Size & Format -->
+          <div style="margin-top:6px; margin-bottom:8px;">
+            <span class="col-title" style="margin-bottom:6px; font-weight:800; color:#f8fafc; font-size:12px;">Select Card Size:</span>
             <div class="size-2x2-grid">
               <button id="btnRatio1" type="button" class="btn-tactile size-item-btn active">
                 <span>1:1</span>
-                <span class="ratio-name">POST</span>
+                <span class="ratio-name">POST (Square)</span>
               </button>
               <button id="btnRatio2" type="button" class="btn-tactile size-item-btn">
                 <span>4:5</span>
-                <span class="ratio-name">FEED</span>
+                <span class="ratio-name">FEED (Portrait)</span>
               </button>
               <button id="btnRatio3" type="button" class="btn-tactile size-item-btn">
                 <span>9:16</span>
-                <span class="ratio-name">STORY</span>
+                <span class="ratio-name">STORY (Reels)</span>
               </button>
               <button id="btnRatio4" type="button" class="btn-tactile size-item-btn">
                 <span>16:9</span>
-                <span class="ratio-name">WIDE SCREEN</span>
+                <span class="ratio-name">WIDE (Landscape)</span>
               </button>
             </div>
+          </div>
 
-            <!-- 📄 TEXT ONLY / FLASH CARD CONTROLS -->
-            <div id="textCardControlsWrap" style="display:none; margin-top:10px; background:#0b1329; border:1px solid #38bdf8; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(0,0,0,0.5);">
+          <!-- Flash Text Controls (Exact container preserved) -->
+          <div id="textCardControlsWrap" style="display:none; margin-top:10px; background:#0b1329; border:1px solid #38bdf8; border-radius:12px; padding:12px; box-shadow:0 8px 24px rgba(0,0,0,0.5);">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <span style="font-size:12px; font-weight:800; color:#38bdf8; display:flex; align-items:center; gap:5px;">
                   📄 Text Only / Flash Card Settings
@@ -4424,11 +4545,11 @@ service cloud.firestore {
               <!-- Category / Alert Badge Quick Presets -->
               <label style="font-size:11px; font-weight:700; color:#cbd5e1; display:block; margin-bottom:5px;">Category / Alert Badge:</label>
               <div style="display:flex; flex-wrap:wrap; gap:5px; margin-bottom:8px;">
-                <button type="button" class="btn-tactile btn-text-badge-pill active" data-badge="🔴 ഫ്ലാഷ് ന്യൂസ്" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:6px; background:#ef4444; color:#fff; border:none; cursor:pointer;">🔴 ഫ്ലാഷ് ന്യൂസ്</button>
-                <button type="button" class="btn-tactile btn-text-badge-pill" data-badge="📢 പ്രത്യേക അറിയിപ്പ്" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:6px; background:#1e293b; color:#cbd5e1; border:1px solid #475569; cursor:pointer;">📢 പ്രത്യേക അറിയിപ്പ്</button>
-                <button type="button" class="btn-tactile btn-text-badge-pill" data-badge="💬 പ്രസ്താവന" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:6px; background:#1e293b; color:#cbd5e1; border:1px solid #475569; cursor:pointer;">💬 പ്രസ്താവന</button>
-                <button type="button" class="btn-tactile btn-text-badge-pill" data-badge="⚠️ ജാഗ്രതാ നിർദ്ദേശം" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:6px; background:#1e293b; color:#cbd5e1; border:1px solid #475569; cursor:pointer;">⚠️ ജാഗ്രത</button>
-                <button type="button" class="btn-tactile btn-text-badge-pill" data-badge="🏫 അവധി പ്രഖ്യാപനം" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:6px; background:#1e293b; color:#cbd5e1; border:1px solid #475569; cursor:pointer;">🏫 അവധി</button>
+                <button type="button" class="btn-tactile btn-text-badge-pill active" data-badge="🔴 ഫ്ലാഷ് ന്യൂസ്" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:6px; background:#ef4444; color:#fff; border:none; cursor:pointer;">🔴 Flash News</button>
+                <button type="button" class="btn-tactile btn-text-badge-pill" data-badge="📢 പ്രത്യേക അറിയിപ്പ്" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:6px; background:#1e293b; color:#cbd5e1; border:1px solid #475569; cursor:pointer;">📢 Special Notice</button>
+                <button type="button" class="btn-tactile btn-text-badge-pill" data-badge="💬 പ്രസ്താവന" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:6px; background:#1e293b; color:#cbd5e1; border:1px solid #475569; cursor:pointer;">💬 Statement</button>
+                <button type="button" class="btn-tactile btn-text-badge-pill" data-badge="⚠️ ജാഗ്രതാ നിർദ്ദേശം" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:6px; background:#1e293b; color:#cbd5e1; border:1px solid #475569; cursor:pointer;">⚠️ Alert</button>
+                <button type="button" class="btn-tactile btn-text-badge-pill" data-badge="🏫 അവധി പ്രഖ്യാപനം" style="padding:4px 8px; font-size:11px; font-weight:700; border-radius:6px; background:#1e293b; color:#cbd5e1; border:1px solid #475569; cursor:pointer;">🏫 Holiday</button>
               </div>
               <input id="inpCustomTextBadge" type="text" class="kv-admin-input" placeholder="Type custom badge (or click above)..." style="font-size:12px; padding:6px 10px; min-height:36px; margin-bottom:10px;" value="🔴 ഫ്ലാഷ് ന്യൂസ്">
 
@@ -4437,9 +4558,20 @@ service cloud.firestore {
                 <span style="font-size:12px; font-weight:700; color:#e2e8f0;">Show Big Quotes (“ ”):</span>
                 <input id="chkShowTextQuotes" type="checkbox" style="width:18px; height:18px; accent-color:#38bdf8; cursor:pointer;">
               </div>
-            </div>
-          </div>
+            
 
+          <!-- Bottom Navigation Row -->
+          <div class="step-nav-row" style="margin-top:auto;">
+            <button type="button" class="btn-step-next" id="btnNextToPhoto">Next: Photo ➔</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==============================================
+           STEP 2: PHOTO & MEDIA STUDIO (Option 1 Guided Flow)
+           ============================================== -->
+      <div id="panePhoto" class="inspector-pane" data-tab="photo">
+        <div id="step1View" class="step-view active" style="display:contents;">
           <!-- Right Column: Photo Upload (For News/Obit) -->
           <div id="photoUploadCol" class="col-card">
             <div class="col-title">
@@ -4632,7 +4764,7 @@ service cloud.firestore {
                 </div>
                                 <!-- Advanced Privacy Blur Mask Stepper (- / +) -->
                 <details class="advanced-settings-box" style="margin-top:6px; margin-bottom:6px;">
-                  <summary>⚙️ അഡ്വാൻസ്ഡ് മാസ്ക് പൊസിഷൻ സ്റ്റെപ്പർ (- / +)</summary>
+                  <summary>⚙️ Fine-Tune Mask Position Steppers (- / +)</summary>
                   <div class="stepper-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
                     <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center;">
                       <span style="font-size:11px; color:#cbd5e1; font-weight:700;">↔ X Pos:</span>
@@ -4840,7 +4972,7 @@ service cloud.firestore {
 
                             <!-- Advanced Video Position Stepper (- / +) -->
               <details class="advanced-settings-box" style="margin-top:8px;">
-                <summary>⚙️ അഡ്വാൻസ്ഡ് പൊസിഷൻ സ്റ്റെപ്പർ (- / +)</summary>
+                <summary>⚙️ Fine-Tune Position Steppers (- / +)</summary>
                 <div class="stepper-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
                   <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-size:11px; color:#cbd5e1; font-weight:700;">↔ X Pos:</span>
@@ -4884,12 +5016,15 @@ service cloud.firestore {
             </div>
           </div>
 
-          <!-- Step 1 Navigation (Hidden legacy buttons) -->
-        <div class="step-nav-footer" style="display:none !important;">
-          <button id="btnToStep2" type="button" class="btn-tactile btn-next-step">Next Step</button>
-        </div>
-      </div><!-- close step1View -->
-    </div><!-- close panePhoto -->
+          <!-- Step 2 Navigation Row -->
+          <div class="step-nav-row" style="margin-top:14px;">
+            <button type="button" class="btn-step-back" id="btnBackToTemplate">⬅ Back: Template</button>
+            <button type="button" class="btn-step-next" id="btnNextToText">Next: Text ➔</button>
+          </div>
+          <!-- Hidden legacy compatibility button -->
+          <div style="display:none !important;"><button id="btnToStep2" type="button">Next Step</button></div>
+        </div><!-- close step1View -->
+      </div><!-- close panePhoto -->
 
     <!-- ==============================================
          PANE 2: TEXT STUDIO (Inside inspectorDeck!)
@@ -4920,7 +5055,7 @@ service cloud.firestore {
   <!-- SECTION 1: HEADLINE BOX (Active by default) -->
   <div id="secHeadlineBox" class="text-input-section" style="display:block;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-      <label class="form-label" style="margin-bottom:0; font-weight:800; color:#f8fafc; font-size:11.5px;">📰 പ്രധാന വാർത്ത:</label>
+      <label class="form-label" style="margin-bottom:0; font-weight:800; color:#f8fafc; font-size:11.5px;">📰 Main Headline Text:</label>
       <button id="btnVoiceHeadline" type="button" class="btn-voice-mic" title="Voice Dictation in Malayalam" style="padding:2px 8px; font-size:10px;">🎙️ Voice</button>
     </div>
     <textarea id="txtHeadline" class="form-textarea" rows="2" style="font-size:15px; font-weight:700; width:100%; border-radius:8px; padding:8px;">കോഴിക്കോട് ബീച്ചിൽ പുതിയ ടൂറിസം പദ്ധതിക്ക് തുടക്കമായി</textarea>
@@ -4929,7 +5064,7 @@ service cloud.firestore {
   <!-- SECTION 2: SUMMARY BOX (Hidden until Summary tab clicked) -->
   <div id="secSummaryBox" class="text-input-section" style="display:none;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-      <label class="form-label" style="margin-bottom:0; font-weight:800; color:#f8fafc; font-size:11.5px;">📝 വാർത്താ വിവരണം:</label>
+      <label class="form-label" style="margin-bottom:0; font-weight:800; color:#f8fafc; font-size:11.5px;">📝 News Summary Details:</label>
       <button id="btnVoiceSummary" type="button" class="btn-voice-mic" title="Voice Dictation in Malayalam" style="padding:2px 8px; font-size:10px;">🎙️ Voice</button>
     </div>
     <textarea id="txtSummary" class="form-textarea" rows="2" placeholder="Type news summary here..." style="font-size:14px; width:100%; border-radius:8px; padding:8px;">മന്ത്രി മുഹമ്മദ് റിയാസ് ഉദ്ഘാടനം ചെയ്തു; ആദ്യഘട്ടത്തിൽ 10 കോടിയുടെ സമഗ്ര വികസനം നടപ്പാക്കും.</textarea>
@@ -4953,7 +5088,7 @@ service cloud.firestore {
     <div style="display:grid; grid-template-columns:1fr 1.1fr; gap:6px;">
       <div>
         <label class="form-label" style="font-size:10px; color:#cbd5e1; margin-bottom:2px;">🎯 Punchline:</label>
-        <input id="txtPunchline" type="text" class="form-input" placeholder="തീരുമാനം ഉടൻ" style="font-size:11px; padding:5px 7px;">
+        <input id="txtPunchline" type="text" class="form-input" placeholder="Speaker Title / Designation" style="font-size:11px; padding:5px 7px;">
       </div>
       <div>
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
@@ -4971,7 +5106,7 @@ service cloud.firestore {
     <!-- Row 1: Font Family (Left) & Font Size with live badge (Right) -->
     <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:8px; align-items:center;">
       <div>
-        <label style="font-size:10px; color:#94a3b8; font-weight:700; display:block; margin-bottom:3px;">ഫോണ്ട്:</label>
+        <label style="font-size:10px; color:#94a3b8; font-weight:700; display:block; margin-bottom:3px;">Font Family:</label>
         <select id="selUnifiedFont" class="form-input" style="padding:6px; font-size:11.5px; font-weight:700; background:#1e293b; border:1px solid #475569; color:#fff; width:100%; border-radius:6px;">
           <option value="Anek Malayalam" selected>🅰️ Anek Malayalam</option>
           <option value="Baloo Chettan 2">💥 Baloo Chettan 2</option>
@@ -4982,7 +5117,7 @@ service cloud.firestore {
       </div>
       <div>
         <div style="display:flex; justify-content:space-between; font-size:10px; color:#94a3b8; font-weight:700; margin-bottom:3px;">
-          <span>വലിപ്പം:</span>
+          <span>Font Size:</span>
           <span id="headlineSizeVal" style="color:#38bdf8; font-weight:800;">54px</span>
         </div>
         <input id="headlineSizeRange" type="range" min="28" max="84" step="2" value="54" style="width:100%; accent-color:#38bdf8; cursor:pointer;">
@@ -5043,7 +5178,7 @@ service cloud.firestore {
       </label>
       <label id="lblUnifiedVerticalBarWrap" style="display:flex; align-items:center; gap:6px; cursor:pointer; font-size:11px; font-weight:700; color:#cbd5e1; margin:0; background:#1e293b; padding:6px 10px; border-radius:6px; flex:1; border:1px solid #334155;" title="Toggle Vertical Red Line">
         <input id="chkUnifiedVerticalBar" type="checkbox" checked style="width:16px; height:16px; accent-color:#ef4444; cursor:pointer;">
-        <span style="color:#fca5a5; font-weight:800;">🔴 ചുവപ്പ് ലൈൻ</span>
+        <span style="color:#fca5a5; font-weight:800;">🔴 Red Accent Bar</span>
       </label>
     </div>
 
@@ -5135,15 +5270,15 @@ service cloud.firestore {
             
             <!-- NEWS TEXT CONTROLS -->
             <div id="newsTextAdjustWrap" style="display:flex; flex-direction:column; gap:8px;">
-              <span class="col-title">🎨 ബാക്ക്ഗ്രൗണ്ട് കളർ &amp; സ്റ്റൈൽ</span>
+              <span class="col-title">🎨 Background Color &amp; Style</span>
 
               <!-- Advanced Settings Details for Shape & Fine-Tuning -->
               <details class="advanced-settings-box" style="margin-bottom:8px;">
-                <summary>⚙️ അഡ്വാൻസ്ഡ് ടെക്സ്റ്റ് സ്റ്റെപ്പർ (- / +)</summary>
+                <summary>⚙️ Fine-Tune Text Position Steppers (- / +)</summary>
                 
                 <!-- Headline Movement Steppers -->
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; margin-bottom:4px;">
-                  <span style="font-size:11px; font-weight:800; color:#38bdf8;">📰 തലക്കെട്ട് പൊസിഷൻ (Headline):</span>
+                  <span style="font-size:11px; font-weight:800; color:#38bdf8;">📰 Headline Position:</span>
                 </div>
                 <div class="stepper-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
                   <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center;">
@@ -5166,7 +5301,7 @@ service cloud.firestore {
 
                 <!-- Summary Movement Steppers -->
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; margin-bottom:4px;">
-                  <span style="font-size:11px; font-weight:800; color:#facc15;">📄 വിശദാംശങ്ങൾ പൊസിഷൻ (Summary):</span>
+                  <span style="font-size:11px; font-weight:800; color:#facc15;">📄 Summary Position:</span>
                 </div>
                 <div class="stepper-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
                   <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center;">
@@ -5189,7 +5324,7 @@ service cloud.firestore {
 
                 <!-- Reporter Tagline Movement Steppers -->
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; margin-bottom:4px;">
-                  <span style="font-size:11px; font-weight:800; color:#f87171;">🏷️ റിപ്പോർട്ടർ ബൈലൈൻ പൊസിഷൻ (Report Tagline):</span>
+                  <span style="font-size:11px; font-weight:800; color:#f87171;">🏷️ Reporter Byline Position:</span>
                 </div>
                 <div class="stepper-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
                   <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center;">
@@ -5315,7 +5450,7 @@ service cloud.firestore {
 
               <!-- Background Preset Selection: Midnight, Charcoal, Navy, Candle, Slate -->
               <div class="form-group" style="margin-bottom:8px;">
-                <label class="form-label" style="font-weight:700; color:#facc15;">🎨 പശ്ചാത്തലം (BG Theme Preset):</label>
+                <label class="form-label" style="font-weight:700; color:#facc15;">🎨 Background Theme Preset:</label>
                 <div class="pills-wrap" style="flex-wrap:wrap; gap:5px;" id="obitBgPresetGroup">
                   <button type="button" class="btn-tactile pill-btn gold active" data-obit-bg="midnight">⬛ Midnight</button>
                   <button type="button" class="btn-tactile pill-btn gold" data-obit-bg="charcoal">🖤 Charcoal</button>
@@ -5345,7 +5480,7 @@ service cloud.firestore {
 
                             <!-- Advanced Frame & Details Steppers (- / +) -->
               <details class="advanced-settings-box" style="margin-top:8px;">
-                <summary>⚙️ അഡ്വാൻസ്ഡ് ഫ്രെയിം &amp; പൊസിഷൻ സ്റ്റെപ്പർ (- / +)</summary>
+                <summary>⚙️ Fine-Tune Frame &amp; Position Steppers (- / +)</summary>
                 <div class="stepper-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
                   <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center;">
                     <span style="font-size:11px; color:#cbd5e1; font-weight:700;">↔ Frame X:</span>
@@ -5398,10 +5533,15 @@ service cloud.firestore {
 
         </div>
 
-        <!-- Step 2 Navigation (Hidden legacy buttons) -->
-        <div class="step-nav-footer" style="display:none !important;">
-          <button id="btnBackToStep1" type="button" class="btn-tactile btn-prev-step">Prev</button>
-          <button id="btnToStep3" type="button" class="btn-tactile btn-next-step">Next</button>
+        <!-- Step 3 Navigation Row -->
+        <div class="step-nav-row" style="margin-top:14px;">
+          <button type="button" class="btn-step-back" id="btnBackToPhoto">⬅ Back: Photo</button>
+          <button type="button" class="btn-step-next" id="btnNextToExport">Next: Export ➔</button>
+        </div>
+        <!-- Hidden legacy compatibility buttons -->
+        <div style="display:none !important;">
+          <button id="btnBackToStep1" type="button">Prev</button>
+          <button id="btnToStep3" type="button">Next</button>
         </div>
       </div><!-- close step2View -->
     </div><!-- close paneText -->
@@ -5409,142 +5549,75 @@ service cloud.firestore {
     <!-- ==============================================
          PANE: BOX, ACCENT LINE & BACKGROUND STUDIO (data-tab="box")
          ============================================== -->
-    <div id="paneBox" class="inspector-pane" data-tab="box">
-      <div class="two-col-grid">
+          <!-- ==============================================
+           STEP 4: REVIEW, BRANDING & EXPORT (Option 1 Guided Flow)
+           ============================================== -->
+      <div id="paneExport" class="inspector-pane" data-tab="export">
 
-        <!-- Column 1: Vertical Line & Headline/Summary Text Boxes -->
-        <div class="col-card">
-          <div class="col-title">
-            <span>🔴 ലൈൻ &amp; ബോക്സ് സെറ്റിംഗ്സ് (Accent Bar &amp; Boxes)</span>
+        <!-- 1. PRIMARY DOWNLOAD & SHARING CARD (Top Priority) -->
+        <div class="col-card" style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95)); border: 1.5px solid #0284c7; box-shadow: 0 4px 20px rgba(2, 132, 199, 0.25);">
+          <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; margin-bottom:10px;">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-size:20px;">⬇️</span>
+              <div>
+                <div style="font-size:14px; font-weight:800; color:#f8fafc;">Review &amp; Export</div>
+                <div style="font-size:10.5px; color:#38bdf8;">Step 4 of 4 • Download HD card (1080p) or share</div>
+              </div>
+            </div>
+            <span style="font-size:10px; font-weight:800; background:#0284c7; color:#fff; padding:2px 8px; border-radius:6px;">1080p HD Ready</span>
           </div>
 
-          <!-- 1. Vertical Red Accent Bar (The primary user request!) -->
-          <div style="background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px; margin-bottom:12px; display:flex; flex-direction:column; gap:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <div style="font-size:12px; font-weight:800; color:#f8fafc; display:flex; align-items:center; gap:6px;">
-                  <span style="display:inline-block; width:5px; height:18px; background:#ef4444; border-radius:2px;"></span>
-                  <span>ചുവപ്പ് വെർട്ടിക്കൽ ലൈൻ (Vertical Red Line)</span>
+          <div style="margin-top:8px;">
+                          <!-- BRANDED VIDEO EXPORT BOX (Active in Video Mode) -->
+            <div id="videoExportWrap" style="display:none;width:100%;margin-bottom:12px;padding:12px;background:linear-gradient(135deg, rgba(139,92,246,0.18), rgba(79,70,229,0.18));border:1px solid #8b5cf6;border-radius:12px;box-shadow:0 4px 15px rgba(124,58,237,0.25);">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                <span style="font-size:22px;">🎬</span>
+                <div>
+                  <div style="font-size:13px;font-weight:800;color:#f3e8ff;">Branded Video Export</div>
+                  <div style="font-size:10px;color:#c4b5fd;">With Channel Logo, News Strap &amp; Watermark</div>
                 </div>
-                <div style="font-size:10px; color:#94a3b8; margin-top:2px;">തലക്കെട്ടിന് ഇടതുവശത്തുള്ള ലൈൻ ഓൺ/ഓഫ് ചെയ്യുക</div>
-              </div>
-              <label style="position:relative; display:inline-block; width:50px; height:26px; cursor:pointer;">
-                <input id="chkBoxTabAccentBar" type="checkbox" checked style="opacity:0; width:0; height:0;">
-                <span id="sliderBoxTabAccentBar" style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:#ef4444; transition:.3s; border-radius:26px; display:block;">
-                  <span id="dotBoxTabAccentBar" style="position:absolute; content:''; height:20px; width:20px; left:3px; bottom:3px; background-color:white; transition:.3s; border-radius:50%; transform:translateX(24px); display:block;"></span>
-                </span>
-              </label>
-            </div>
-            
-            <div id="accentBarColorRow" style="display:flex; align-items:center; justify-content:space-between; border-top:1px dashed #334155; padding-top:8px;">
-              <span style="font-size:11px; color:#cbd5e1; font-weight:700;">ലൈൻ കളർ (Accent Color):</span>
-              <div style="display:flex; align-items:center; gap:6px;">
-                <button type="button" class="btn-accent-col-swatch active" data-color="#dc2626" style="width:22px; height:22px; border-radius:50%; background:#dc2626; border:2px solid #fff; cursor:pointer;" title="Red"></button>
-                <button type="button" class="btn-accent-col-swatch" data-color="#38bdf8" style="width:22px; height:22px; border-radius:50%; background:#38bdf8; border:1px solid #64748b; cursor:pointer;" title="Sky Blue"></button>
-                <button type="button" class="btn-accent-col-swatch" data-color="#f59e0b" style="width:22px; height:22px; border-radius:50%; background:#f59e0b; border:1px solid #64748b; cursor:pointer;" title="Gold"></button>
-                <button type="button" class="btn-accent-col-swatch" data-color="#10b981" style="width:22px; height:22px; border-radius:50%; background:#10b981; border:1px solid #64748b; cursor:pointer;" title="Green"></button>
-                <input id="colCustomAccentBar" type="color" value="#dc2626" style="width:26px; height:26px; border:none; border-radius:4px; cursor:pointer; background:none; padding:0;" title="Custom Color">
-              </div>
-            </div>
-          </div>
-
-          <!-- 2. Text BG Box Controls (Solid, Rounded, Accent, Glass, Cutout) -->
-          <div style="background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:10px;">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <div>
-                <div style="font-size:12px; font-weight:800; color:#f8fafc;">📦 ടെക്സ്റ്റ് ബോക്സ് ബാക്ക്ഗ്രൗണ്ട് (Text Box)</div>
-                <div style="font-size:10px; color:#94a3b8; margin-top:2px;">വാർത്തയ്ക്ക് പ്രത്യേക പശ്ചാത്തല ബോക്സ് നൽകുക</div>
-              </div>
-              <label style="position:relative; display:inline-block; width:50px; height:26px; cursor:pointer;">
-                <input id="chkBoxTabTextBg" type="checkbox" style="opacity:0; width:0; height:0;">
-                <span id="sliderBoxTabTextBg" style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:#475569; transition:.3s; border-radius:26px; display:block;">
-                  <span id="dotBoxTabTextBg" style="position:absolute; content:''; height:20px; width:20px; left:3px; bottom:3px; background-color:white; transition:.3s; border-radius:50%; display:block;"></span>
-                </span>
-              </label>
-            </div>
-
-            <!-- Box Style Presets -->
-            <div id="boxStyleSelectRow" style="display:none; flex-direction:column; gap:8px;">
-              <span style="font-size:10.5px; color:#cbd5e1; font-weight:700;">ബോക്സ് ശൈലി (Box Style):</span>
-              <div class="pills-wrap" style="display:flex; flex-wrap:wrap; gap:5px;">
-                <button type="button" class="btn-tactile pill-btn btn-box-style-preset active" data-style="solid">⬛ Solid Box</button>
-                <button type="button" class="btn-tactile pill-btn btn-box-style-preset" data-style="rounded">🔘 Rounded</button>
-                <button type="button" class="btn-tactile pill-btn btn-box-style-preset" data-style="accent">▎ Accent Left</button>
-                <button type="button" class="btn-tactile pill-btn btn-box-style-preset" data-style="glass">🪟 Glassmorphism</button>
-                <button type="button" class="btn-tactile pill-btn btn-box-style-preset" data-style="cutout">✂️ Modern Cutout</button>
               </div>
 
-              <!-- Box Color -->
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px;">
-                <span style="font-size:10.5px; color:#cbd5e1; font-weight:700;">ബോക്സ് കളർ (Box Color):</span>
-                <input id="colBoxBgColor" type="color" value="#061129" style="width:36px; height:26px; border:1px solid #475569; border-radius:4px; cursor:pointer; background:none; padding:0;">
+              <!-- Export Button -->
+              <button id="btnExportBrandedVideo" type="button" class="btn-tactile download-hd-btn" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);border:1px solid #a78bfa;box-shadow:0 4px 14px rgba(124,58,237,0.4);margin-bottom:0;">
+                <span style="font-size:18px;">🎥</span>
+                <span>Download Branded Video (MP4 / WebM)</span>
+              </button>
+
+              <!-- Progress bar during recording -->
+              <div id="videoExportProgressBox" style="display:none;margin-top:10px;background:rgba(15,23,42,0.95);border-radius:10px;padding:10px;border:1px solid #8b5cf6;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span id="videoExportStatusLabel" style="font-size:11px;font-weight:700;color:#e9d5ff;">🔴 Video Recording in Progress...</span>
+                  <span id="videoExportPercentLabel" style="font-size:11px;font-weight:800;color:#38bdf8;">0%</span>
+                </div>
+                <div style="width:100%;height:8px;background:#334155;border-radius:4px;overflow:hidden;">
+                  <div id="videoExportProgressBar" style="width:0%;height:100%;background:linear-gradient(90deg,#8b5cf6,#06b6d4);transition:width 0.1s linear;"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+                  <span style="font-size:10px;color:#94a3b8;">Encoding in real-time...</span>
+                  <button id="btnCancelVideoExport" type="button" class="btn-tactile" style="font-size:10px;background:rgba(239,68,68,0.25);color:#fca5a5;border:1px solid #ef4444;padding:3px 10px;border-radius:5px;cursor:pointer;">✕ Cancel</button>
+                </div>
               </div>
             </div>
-          </div>
 
+            <button id="btnDownloadHD" type="button" class="btn-tactile download-hd-btn">
+                <span style="font-size:18px;">⬇️</span>
+                <span>Download HD Card (1080P)</span>
+              </button>
+
+              <div class="share-row-grid">
+                <button id="btnShareWA" type="button" class="btn-tactile share-btn-wa">
+                  <span>💬 Share to WhatsApp</span>
+                </button>
+                <button id="btnShareFB" type="button" class="btn-tactile share-btn-fb">
+                  <span>🌐 Share to Facebook</span>
+                </button>
+              </div>
+            </div>
         </div>
 
-        <!-- Column 2: News / Obit Card Background & Presets -->
-        <div class="col-card">
-          <!-- News Card Background Presets (Dark Gradient, Red Accent, Full Dark, Custom Color) -->
-          <div id="boxPaneNewsBgWrap" style="display:flex; flex-direction:column; gap:10px;">
-            <div class="col-title">
-              <span>🎨 വാർത്ത കാർഡ് ബാക്ക്ഗ്രൗണ്ട് (News Background)</span>
-            </div>
-            
-            <div class="pills-wrap" style="margin-bottom:6px; display:flex; flex-wrap:wrap; gap:6px;">
-              <button id="btnBoxStyleGrad" type="button" class="btn-tactile pill-btn active">Dark Gradient</button>
-              <button id="btnBoxStyleRed" type="button" class="btn-tactile pill-btn">Red Accent</button>
-              <button id="btnBoxStyleSolid" type="button" class="btn-tactile pill-btn">Full Dark</button>
-              <button id="btnBoxStyleCustom" type="button" class="btn-tactile pill-btn">🎨 Custom Color</button>
-            </div>
-
-            <div id="boxCustomColorPickerRow" style="display:flex; align-items:center; gap:8px; background:#1e293b; padding:8px 10px; border-radius:8px; border:1px solid #334155; flex-wrap:wrap;">
-              <label for="boxNewsBgColorPicker" style="font-size:11px; color:#cbd5e1; cursor:pointer; font-weight:600;">🎨 കളർ പിക്കർ:</label>
-              <input id="boxNewsBgColorPicker" type="color" value="#1e3a8a" style="width:34px; height:26px; padding:0; border:1px solid #64748b; border-radius:4px; cursor:pointer; background:transparent;">
-              <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
-                <button type="button" class="box-news-color-swatch" data-color="#1e3a8a" style="background:#1e3a8a; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Navy Blue"></button>
-                <button type="button" class="box-news-color-swatch" data-color="#991b1b" style="background:#991b1b; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Deep Red"></button>
-                <button type="button" class="box-news-color-swatch" data-color="#065f46" style="background:#065f46; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Dark Green"></button>
-                <button type="button" class="box-news-color-swatch" data-color="#581c87" style="background:#581c87; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Royal Purple"></button>
-                <button type="button" class="box-news-color-swatch" data-color="#854d0e" style="background:#854d0e; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Dark Gold"></button>
-                <button type="button" class="box-news-color-swatch" data-color="#0f172a" style="background:#0f172a; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Slate Dark"></button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Obit Presets & Frame (Visible when Obit is selected) -->
-          <div id="boxPaneObitBgWrap" style="display:none; flex-direction:column; gap:10px;">
-            <div class="col-title">
-              <span>🕯️ ചരമം തീം &amp; ഫോട്ടോ ഫ്രെയിം</span>
-            </div>
-            <div class="form-group" style="margin-bottom:8px;">
-              <label class="form-label" style="font-weight:700; color:#facc15;">🎨 പശ്ചാത്തലം (BG Theme Preset):</label>
-              <div class="pills-wrap" style="flex-wrap:wrap; gap:5px;" id="boxObitBgPresetGroup">
-                <button type="button" class="btn-tactile pill-btn gold active" data-obit-bg="midnight">⬛ Midnight</button>
-                <button type="button" class="btn-tactile pill-btn gold" data-obit-bg="charcoal">🖤 Charcoal</button>
-                <button type="button" class="btn-tactile pill-btn gold" data-obit-bg="navy">🌌 Royal Navy</button>
-                <button type="button" class="btn-tactile pill-btn gold" data-obit-bg="candle">🕯️ Warm Candle</button>
-                <button type="button" class="btn-tactile pill-btn gold" data-obit-bg="slate">🏛️ Serene Slate</button>
-              </div>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Photo Frame Shape:</label>
-              <div class="pills-wrap">
-                <button id="btnBoxShapeRound" type="button" class="btn-tactile pill-btn gold active">⭕ Round / Ellipse</button>
-                <button id="btnBoxShapeRect" type="button" class="btn-tactile pill-btn gold">🔲 Rectangle</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- ==============================================
-         PANE 4: LOGO & BRANDING (Inside inspectorDeck!)
-         ============================================== -->
-    <div id="paneLogo" class="inspector-pane" data-tab="logo">
+        <!-- 2. CHANNEL LOGO QUICK CONTROLS -->
+        <div id="paneLogo" class="col-card" style="display:block; margin-top:10px;">
       <div id="step3View" class="step-view" style="display:contents;">
         <div class="two-col-grid">
 
@@ -5594,7 +5667,7 @@ service cloud.firestore {
 
                         <!-- Advanced Logo Position Stepper (- / +) -->
             <details class="advanced-settings-box" style="margin-top:8px;">
-              <summary>⚙️ അഡ്വാൻസ്ഡ് ലോഗോ പൊസിഷൻ സ്റ്റെപ്പർ (- / +)</summary>
+              <summary>⚙️ Fine-Tune Logo Position Steppers (- / +)</summary>
               <div class="stepper-group" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
                 <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center;">
                   <span style="font-size:11px; color:#cbd5e1; font-weight:700;">↔ X Pos:</span>
@@ -5631,16 +5704,152 @@ service cloud.firestore {
           </div><!-- close col-card -->
         </div><!-- close two-col-grid -->
       </div><!-- close step3View -->
-    </div><!-- close paneLogo -->
+    </div>
 
     <!-- ==============================================
          PANE 4: EXPORT & SHARING (Inside inspectorDeck!)
          ============================================== -->
-    <div id="paneExport" class="inspector-pane" data-tab="export">
-<!-- Right Column: Watermark, Social & THE DOWNLOAD BUTTON -->
-          <div class="col-card">
+
+        <!-- 3. RED ACCENT BAR & BACKGROUND STYLE -->
+        <div id="paneBox" class="col-card" style="display:block; margin-top:10px;">
+      <div class="two-col-grid">
+
+        <!-- Column 1: Vertical Line & Headline/Summary Text Boxes -->
+        <div class="col-card">
+          <div class="col-title">
+            <span>🔴 Red Accent Line &amp; Background Style</span>
+          </div>
+
+          <!-- 1. Vertical Red Accent Bar (The primary user request!) -->
+          <div style="background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px; margin-bottom:12px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:12px; font-weight:800; color:#f8fafc; display:flex; align-items:center; gap:6px;">
+                  <span style="display:inline-block; width:5px; height:18px; background:#ef4444; border-radius:2px;"></span>
+                  <span>Show Red Vertical Line</span>
+                </div>
+                <div style="font-size:10px; color:#94a3b8; margin-top:2px;">തലക്കെട്ടിന് ഇടതുവശത്തുള്ള ലൈൻ ഓൺ/ഓഫ് ചെയ്യുക</div>
+              </div>
+              <label style="position:relative; display:inline-block; width:50px; height:26px; cursor:pointer;">
+                <input id="chkBoxTabAccentBar" type="checkbox" checked style="opacity:0; width:0; height:0;">
+                <span id="sliderBoxTabAccentBar" style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:#ef4444; transition:.3s; border-radius:26px; display:block;">
+                  <span id="dotBoxTabAccentBar" style="position:absolute; content:''; height:20px; width:20px; left:3px; bottom:3px; background-color:white; transition:.3s; border-radius:50%; transform:translateX(24px); display:block;"></span>
+                </span>
+              </label>
+            </div>
             
-            <!-- Watermark (Thin Font with Admin Brand Protection) -->
+            <div id="accentBarColorRow" style="display:flex; align-items:center; justify-content:space-between; border-top:1px dashed #334155; padding-top:8px;">
+              <span style="font-size:11px; color:#cbd5e1; font-weight:700;">Line Color (Accent Color):</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <button type="button" class="btn-accent-col-swatch active" data-color="#dc2626" style="width:22px; height:22px; border-radius:50%; background:#dc2626; border:2px solid #fff; cursor:pointer;" title="Red"></button>
+                <button type="button" class="btn-accent-col-swatch" data-color="#38bdf8" style="width:22px; height:22px; border-radius:50%; background:#38bdf8; border:1px solid #64748b; cursor:pointer;" title="Sky Blue"></button>
+                <button type="button" class="btn-accent-col-swatch" data-color="#f59e0b" style="width:22px; height:22px; border-radius:50%; background:#f59e0b; border:1px solid #64748b; cursor:pointer;" title="Gold"></button>
+                <button type="button" class="btn-accent-col-swatch" data-color="#10b981" style="width:22px; height:22px; border-radius:50%; background:#10b981; border:1px solid #64748b; cursor:pointer;" title="Green"></button>
+                <input id="colCustomAccentBar" type="color" value="#dc2626" style="width:26px; height:26px; border:none; border-radius:4px; cursor:pointer; background:none; padding:0;" title="Custom Color">
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Text BG Box Controls (Solid, Rounded, Accent, Glass, Cutout) -->
+          <div style="background:#1e293b; border:1px solid #334155; border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:12px; font-weight:800; color:#f8fafc;">📦 ടെക്സ്റ്റ് ബോക്സ് ബാക്ക്ഗ്രൗണ്ട് (Text Box)</div>
+                <div style="font-size:10px; color:#94a3b8; margin-top:2px;">വാർത്തയ്ക്ക് പ്രത്യേക പശ്ചാത്തല ബോക്സ് നൽകുക</div>
+              </div>
+              <label style="position:relative; display:inline-block; width:50px; height:26px; cursor:pointer;">
+                <input id="chkBoxTabTextBg" type="checkbox" style="opacity:0; width:0; height:0;">
+                <span id="sliderBoxTabTextBg" style="position:absolute; cursor:pointer; top:0; left:0; right:0; bottom:0; background-color:#475569; transition:.3s; border-radius:26px; display:block;">
+                  <span id="dotBoxTabTextBg" style="position:absolute; content:''; height:20px; width:20px; left:3px; bottom:3px; background-color:white; transition:.3s; border-radius:50%; display:block;"></span>
+                </span>
+              </label>
+            </div>
+
+            <!-- Box Style Presets -->
+            <div id="boxStyleSelectRow" style="display:none; flex-direction:column; gap:8px;">
+              <span style="font-size:10.5px; color:#cbd5e1; font-weight:700;">Box Style:</span>
+              <div class="pills-wrap" style="display:flex; flex-wrap:wrap; gap:5px;">
+                <button type="button" class="btn-tactile pill-btn btn-box-style-preset active" data-style="solid">⬛ Solid Box</button>
+                <button type="button" class="btn-tactile pill-btn btn-box-style-preset" data-style="rounded">🔘 Rounded</button>
+                <button type="button" class="btn-tactile pill-btn btn-box-style-preset" data-style="accent">▎ Accent Left</button>
+                <button type="button" class="btn-tactile pill-btn btn-box-style-preset" data-style="glass">🪟 Glassmorphism</button>
+                <button type="button" class="btn-tactile pill-btn btn-box-style-preset" data-style="cutout">✂️ Modern Cutout</button>
+              </div>
+
+              <!-- Box Color -->
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-top:4px;">
+                <span style="font-size:10.5px; color:#cbd5e1; font-weight:700;">Box Color:</span>
+                <input id="colBoxBgColor" type="color" value="#061129" style="width:36px; height:26px; border:1px solid #475569; border-radius:4px; cursor:pointer; background:none; padding:0;">
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Column 2: News / Obit Card Background & Presets -->
+        <div class="col-card">
+          <!-- News Card Background Presets (Dark Gradient, Red Accent, Full Dark, Custom Color) -->
+          <div id="boxPaneNewsBgWrap" style="display:flex; flex-direction:column; gap:10px;">
+            <div class="col-title">
+              <span>🎨 News Card Background</span>
+            </div>
+            
+            <div class="pills-wrap" style="margin-bottom:6px; display:flex; flex-wrap:wrap; gap:6px;">
+              <button id="btnBoxStyleGrad" type="button" class="btn-tactile pill-btn active">Dark Gradient</button>
+              <button id="btnBoxStyleRed" type="button" class="btn-tactile pill-btn">Red Accent</button>
+              <button id="btnBoxStyleSolid" type="button" class="btn-tactile pill-btn">Full Dark</button>
+              <button id="btnBoxStyleCustom" type="button" class="btn-tactile pill-btn">🎨 Custom Color</button>
+            </div>
+
+            <div id="boxCustomColorPickerRow" style="display:flex; align-items:center; gap:8px; background:#1e293b; padding:8px 10px; border-radius:8px; border:1px solid #334155; flex-wrap:wrap;">
+              <label for="boxNewsBgColorPicker" style="font-size:11px; color:#cbd5e1; cursor:pointer; font-weight:600;">🎨 Color Picker:</label>
+              <input id="boxNewsBgColorPicker" type="color" value="#1e3a8a" style="width:34px; height:26px; padding:0; border:1px solid #64748b; border-radius:4px; cursor:pointer; background:transparent;">
+              <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+                <button type="button" class="box-news-color-swatch" data-color="#1e3a8a" style="background:#1e3a8a; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Navy Blue"></button>
+                <button type="button" class="box-news-color-swatch" data-color="#991b1b" style="background:#991b1b; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Deep Red"></button>
+                <button type="button" class="box-news-color-swatch" data-color="#065f46" style="background:#065f46; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Dark Green"></button>
+                <button type="button" class="box-news-color-swatch" data-color="#581c87" style="background:#581c87; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Royal Purple"></button>
+                <button type="button" class="box-news-color-swatch" data-color="#854d0e" style="background:#854d0e; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Dark Gold"></button>
+                <button type="button" class="box-news-color-swatch" data-color="#0f172a" style="background:#0f172a; width:22px; height:22px; border-radius:50%; border:2px solid #fff; cursor:pointer;" title="Slate Dark"></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Obit Presets & Frame (Visible when Obit is selected) -->
+          <div id="boxPaneObitBgWrap" style="display:none; flex-direction:column; gap:10px;">
+            <div class="col-title">
+              <span>🕯️ Obituary Theme &amp; Photo Frame</span>
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label class="form-label" style="font-weight:700; color:#facc15;">🎨 Background Theme Preset:</label>
+              <div class="pills-wrap" style="flex-wrap:wrap; gap:5px;" id="boxObitBgPresetGroup">
+                <button type="button" class="btn-tactile pill-btn gold active" data-obit-bg="midnight">⬛ Midnight</button>
+                <button type="button" class="btn-tactile pill-btn gold" data-obit-bg="charcoal">🖤 Charcoal</button>
+                <button type="button" class="btn-tactile pill-btn gold" data-obit-bg="navy">🌌 Royal Navy</button>
+                <button type="button" class="btn-tactile pill-btn gold" data-obit-bg="candle">🕯️ Warm Candle</button>
+                <button type="button" class="btn-tactile pill-btn gold" data-obit-bg="slate">🏛️ Serene Slate</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Photo Frame Shape:</label>
+              <div class="pills-wrap">
+                <button id="btnBoxShapeRound" type="button" class="btn-tactile pill-btn gold active">⭕ Round / Ellipse</button>
+                <button id="btnBoxShapeRect" type="button" class="btn-tactile pill-btn gold">🔲 Rectangle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ==============================================
+         PANE 4: LOGO & BRANDING (Inside inspectorDeck!)
+         ============================================== -->
+
+        <!-- 4. WATERMARK & SOCIAL MEDIA HANDLE -->
+        <div class="col-card" style="margin-top:10px;">
+          <!-- Watermark (Thin Font with Admin Brand Protection) -->
             <div class="col-title">
               <span>💧 Channel Watermark</span>
               <div style="display:flex; align-items:center; gap:6px;">
@@ -5667,7 +5876,7 @@ service cloud.firestore {
 
                         <!-- Advanced Watermark Position Stepper (- / +) -->
             <details class="advanced-settings-box" style="margin-top:8px;">
-              <summary>⚙️ അഡ്വാൻസ്ഡ് വാട്ടർമാർക്ക് പൊസിഷൻ സ്റ്റെപ്പർ (- / +)</summary>
+              <summary>⚙️ Fine-Tune Watermark Position Steppers (- / +)</summary>
               <div class="stepper-group" style="display:flex; gap:8px; margin-top:8px;">
                 <div style="background:#1e293b; border:1px solid #334155; border-radius:8px; padding:6px 8px; display:flex; justify-content:space-between; align-items:center; flex:1;">
                   <span style="font-size:11px; color:#cbd5e1; font-weight:700;">↕ Watermark Y:</span>
@@ -5692,82 +5901,33 @@ service cloud.firestore {
             </div>
 
             <!-- OFFICIAL DOWNLOAD BUTTON (ON LAST PAGE AS REQUESTED!) -->
-            <div style="margin-top:8px;">
-                          <!-- BRANDED VIDEO EXPORT BOX (Active in Video Mode) -->
-            <div id="videoExportWrap" style="display:none;width:100%;margin-bottom:12px;padding:12px;background:linear-gradient(135deg, rgba(139,92,246,0.18), rgba(79,70,229,0.18));border:1px solid #8b5cf6;border-radius:12px;box-shadow:0 4px 15px rgba(124,58,237,0.25);">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
-                <span style="font-size:22px;">🎬</span>
-                <div>
-                  <div style="font-size:13px;font-weight:800;color:#f3e8ff;">Branded Video Export</div>
-                  <div style="font-size:10px;color:#c4b5fd;">With Channel Logo, News Strap &amp; Watermark</div>
-                </div>
-              </div>
 
-              <!-- Export Button -->
-              <button id="btnExportBrandedVideo" type="button" class="btn-tactile download-hd-btn" style="background:linear-gradient(135deg,#7c3aed,#4f46e5);border:1px solid #a78bfa;box-shadow:0 4px 14px rgba(124,58,237,0.4);margin-bottom:0;">
-                <span style="font-size:18px;">🎥</span>
-                <span>Download Branded Video (MP4 / WebM)</span>
-              </button>
-
-              <!-- Progress bar during recording -->
-              <div id="videoExportProgressBox" style="display:none;margin-top:10px;background:rgba(15,23,42,0.95);border-radius:10px;padding:10px;border:1px solid #8b5cf6;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <span id="videoExportStatusLabel" style="font-size:11px;font-weight:700;color:#e9d5ff;">🔴 Video Recording in Progress...</span>
-                  <span id="videoExportPercentLabel" style="font-size:11px;font-weight:800;color:#38bdf8;">0%</span>
-                </div>
-                <div style="width:100%;height:8px;background:#334155;border-radius:4px;overflow:hidden;">
-                  <div id="videoExportProgressBar" style="width:0%;height:100%;background:linear-gradient(90deg,#8b5cf6,#06b6d4);transition:width 0.1s linear;"></div>
-                </div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
-                  <span style="font-size:10px;color:#94a3b8;">Encoding in real-time...</span>
-                  <button id="btnCancelVideoExport" type="button" class="btn-tactile" style="font-size:10px;background:rgba(239,68,68,0.25);color:#fca5a5;border:1px solid #ef4444;padding:3px 10px;border-radius:5px;cursor:pointer;">✕ Cancel</button>
-                </div>
-              </div>
-            </div>
-
-            <button id="btnDownloadHD" type="button" class="btn-tactile download-hd-btn">
-                <span style="font-size:18px;">⬇️</span>
-                <span>Download HD Card (1080P)</span>
-              </button>
-
-              <div class="share-row-grid">
-                <button id="btnShareWA" type="button" class="btn-tactile share-btn-wa">
-                  <span>💬 Share to WhatsApp</span>
-                </button>
-                <button id="btnShareFB" type="button" class="btn-tactile share-btn-fb">
-                  <span>🌐 Share to Facebook</span>
-                </button>
-              </div>
-            </div>
-
-          </div><!-- close col-card -->
-
-          <!-- Step 3 Navigation (Hidden legacy button) -->
-          <div class="step-nav-footer" style="display:none !important;">
-            <button id="btnBackToStep2" type="button" class="btn-tactile btn-prev-step">Prev</button>
+          <!-- Step 4 Navigation Row -->
+          <div class="step-nav-row" style="margin-top:14px;">
+            <button type="button" class="btn-step-back" id="btnBackToText">⬅ Back: Text</button>
+            <button type="button" class="btn-step-back" id="btnResetNewCard" style="background:#1e293b; color:#cbd5e1; border:1px solid #475569;">🔄 Make New Card</button>
           </div>
+          <!-- Hidden legacy compatibility button -->
+          <div style="display:none !important;"><button id="btnBackToStep2" type="button">Prev</button></div>
+        </div>
 
-    </div><!-- close paneExport -->
+      </div><!-- close paneExport -->
   </div><!-- close inspectorDeck -->
 </div><!-- close kvStudioLayout -->
 
 <!-- MOBILE BOTTOM NAVIGATION (Fixed on < 768px) -->
 <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="Mobile Navigation">
-  <button type="button" class="mob-nav-btn active" data-tab="photo" id="mobBtnPhoto">
+  <button type="button" class="mob-nav-btn active" data-tab="template" id="mobBtnTemplate">
+    <span class="mob-icon">📑</span>
+    <span class="mob-label">Template</span>
+  </button>
+  <button type="button" class="mob-nav-btn" data-tab="photo" id="mobBtnPhoto">
     <span class="mob-icon">📷</span>
     <span class="mob-label">Photo</span>
   </button>
   <button type="button" class="mob-nav-btn" data-tab="text" id="mobBtnText">
     <span class="mob-icon">✍️</span>
     <span class="mob-label">Text</span>
-  </button>
-  <button type="button" class="mob-nav-btn" data-tab="box" id="mobBtnBox">
-    <span class="mob-icon">📦</span>
-    <span class="mob-label">Box</span>
-  </button>
-  <button type="button" class="mob-nav-btn" data-tab="logo" id="mobBtnLogo">
-    <span class="mob-icon">🏷️</span>
-    <span class="mob-label">Logo</span>
   </button>
   <button type="button" class="mob-nav-btn" data-tab="export" id="mobBtnExport">
     <span class="mob-icon">⬇️</span>
@@ -5781,7 +5941,7 @@ service cloud.firestore {
         <span class="dev-badge-icon">⚡</span>
         <span class="dev-title">Developed by <span class="dev-name">Ranju</span></span>
         <span class="dev-sep">•</span>
-        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.3.7</span>
+        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.4.0</span>
       </div>
       <div class="dev-copyright-text">
         &copy; 2026 Kozhikode Vision News &amp; Entertainment. All Rights Reserved.
@@ -6720,6 +6880,7 @@ service cloud.firestore {
 
       const newsModelWrap = document.getElementById('newsModelSelectorWrap');
       if (newsModelWrap) newsModelWrap.style.display = (type === 'news') ? 'block' : 'none';
+      if (typeof updateTemplateChipsUI === 'function') updateTemplateChipsUI();
 
       if (type === 'text') {
         if (photoUploadCol) photoUploadCol.style.display = 'none';
@@ -6797,6 +6958,7 @@ service cloud.firestore {
       const factBar = document.getElementById('factCheckStampBar');
       if (factBar) factBar.style.display = (newsCardModel === 'factcheck') ? 'block' : 'none';
 
+      if (typeof updateTemplateChipsUI === 'function') updateTemplateChipsUI();
       renderCard();
     }
 
@@ -13749,7 +13911,7 @@ service cloud.firestore {
           });
         }
       } catch (err) {}
-      var target = window.location.pathname + '?v=8.3.7.' + Date.now() + window.location.hash;
+      var target = window.location.pathname + '?v=8.4.0.' + Date.now() + window.location.hash;
       window.location.href = target;
     });
   }
@@ -13926,11 +14088,13 @@ service cloud.firestore {
     // KOZHIKODE VISION v8.0.5 - RESPONSIVE ARCHITECTURE & UNDO/REDO ENGINE
     // ==========================================================================
 
-    // 1. DUAL-LAYOUT TAB SWITCHER ENGINE (Desktop Rail + Tablet + Mobile Bottom Nav)
-    let activeInspectorTab = 'photo';
+    // 1. DUAL-LAYOUT TAB SWITCHER ENGINE (Option 1 Guided Flow: Template -> Photo -> Text -> Export)
+    let activeInspectorTab = 'template';
 
     function switchInspectorTab(tabId) {
-      if (!tabId || tabId === activeInspectorTab) return;
+      if (!tabId) return;
+      // Map legacy tabs to export
+      if (tabId === 'box' || tabId === 'logo') tabId = 'export';
       activeInspectorTab = tabId;
 
       // Update Desktop Left Tool Rail
@@ -13960,8 +14124,8 @@ service cloud.firestore {
         }
       });
 
-      // If 'box' tab selected, sync Box Pane view for current card type
-      if (tabId === 'box') {
+      // If export tab selected, sync Box view for current card type
+      if (tabId === 'export') {
         const isObit = (cardType === 'obituary');
         const newsBg = document.getElementById('boxPaneNewsBgWrap');
         const obitBg = document.getElementById('boxPaneObitBgWrap');
@@ -13970,11 +14134,65 @@ service cloud.firestore {
       }
     }
 
-    // Attach listeners strictly to tab buttons (rail, tablet pills, and mobile bottom nav)
+    // Attach listeners to tab buttons (rail, tablet header, and mobile bottom nav)
     document.querySelectorAll('.rail-btn, .deck-tab-btn, .mob-nav-btn').forEach(el => {
       el.addEventListener('click', (e) => {
         const tab = el.getAttribute('data-tab');
         if (tab) switchInspectorTab(tab);
+      });
+    });
+
+    // Option 1 Step Navigation Buttons
+    const btnNextToPhoto = document.getElementById('btnNextToPhoto');
+    const btnNextToText = document.getElementById('btnNextToText');
+    const btnNextToExport = document.getElementById('btnNextToExport');
+    const btnBackToTemplate = document.getElementById('btnBackToTemplate');
+    const btnBackToPhoto = document.getElementById('btnBackToPhoto');
+    const btnBackToText = document.getElementById('btnBackToText');
+    const btnResetNewCard = document.getElementById('btnResetNewCard');
+
+    if (btnNextToPhoto) btnNextToPhoto.addEventListener('click', () => switchInspectorTab('photo'));
+    if (btnNextToText) btnNextToText.addEventListener('click', () => switchInspectorTab('text'));
+    if (btnNextToExport) btnNextToExport.addEventListener('click', () => switchInspectorTab('export'));
+    if (btnBackToTemplate) btnBackToTemplate.addEventListener('click', () => switchInspectorTab('template'));
+    if (btnBackToPhoto) btnBackToPhoto.addEventListener('click', () => switchInspectorTab('photo'));
+    if (btnBackToText) btnBackToText.addEventListener('click', () => switchInspectorTab('text'));
+    if (btnResetNewCard) btnResetNewCard.addEventListener('click', () => {
+      switchInspectorTab('template');
+      if (typeof showToast === 'function') showToast('Select template to start new card');
+    });
+
+    // Synchronize 10 Template Choice Chips
+    function updateTemplateChipsUI() {
+      document.querySelectorAll('.btn-template-chip').forEach(chip => {
+        let isActive = false;
+        if (cardType === 'news') {
+          isActive = (chip.getAttribute('data-model') === newsCardModel);
+        } else if (cardType === 'obituary') {
+          isActive = (chip.id === 'optTypeObit');
+        } else if (cardType === 'video') {
+          isActive = (chip.id === 'optTypeVideo');
+        } else if (cardType === 'text') {
+          isActive = (chip.id === 'optTypeText');
+        }
+        chip.classList.toggle('active', isActive);
+      });
+    }
+
+    document.querySelectorAll('.btn-template-chip').forEach(chip => {
+      chip.addEventListener('click', function(e) {
+        const model = this.getAttribute('data-model');
+        if (model) {
+          if (typeof syncNewsModelUI === 'function') syncNewsModelUI(model);
+          if (typeof updateCardTypeUI === 'function') updateCardTypeUI('news');
+        } else if (this.id === 'optTypeObit') {
+          if (typeof updateCardTypeUI === 'function') updateCardTypeUI('obituary');
+        } else if (this.id === 'optTypeVideo') {
+          if (typeof updateCardTypeUI === 'function') updateCardTypeUI('video');
+        } else if (this.id === 'optTypeText') {
+          if (typeof updateCardTypeUI === 'function') updateCardTypeUI('text');
+        }
+        updateTemplateChipsUI();
       });
     });
 
@@ -14367,8 +14585,8 @@ service cloud.firestore {
       if (btnEditLock) {
         btnEditLock.classList.toggle('unlocked', !isControlsLocked);
         if (lblEditLockIcon) lblEditLockIcon.textContent = isControlsLocked ? '🔒' : '🔓';
-        if (lblEditLockText) lblEditLockText.textContent = isControlsLocked ? 'എഡിറ്റ് ലോക്ക്: ഓൺ' : 'എഡിറ്റ് ലോക്ക്: ഓഫ്';
-        if (editLockHint) editLockHint.textContent = isControlsLocked ? 'സ്ക്രോളിംഗ് സുരക്ഷിതമാണ്' : 'എഡിറ്റിംഗ് സജീവമാണ്';
+        if (lblEditLockText) lblEditLockText.textContent = isControlsLocked ? 'Edit Lock: ON' : 'Edit Lock: OFF';
+        if (editLockHint) editLockHint.textContent = isControlsLocked ? 'Scroll Protected' : 'Controls Unlocked';
       }
     }
 
@@ -14379,8 +14597,8 @@ service cloud.firestore {
         if (inspectorDeck) inspectorDeck.classList.toggle('edit-locked', isControlsLocked);
         btnEditLock.classList.toggle('unlocked', !isControlsLocked);
         if (lblEditLockIcon) lblEditLockIcon.textContent = isControlsLocked ? '🔒' : '🔓';
-        if (lblEditLockText) lblEditLockText.textContent = isControlsLocked ? 'എഡിറ്റ് ലോക്ക്: ഓൺ' : 'എഡിറ്റ് ലോക്ക്: ഓഫ്';
-        if (editLockHint) editLockHint.textContent = isControlsLocked ? 'സ്ക്രോളിംഗ് സുരക്ഷിതമാണ്' : 'എഡിറ്റിംഗ് സജീവമാണ്';
+        if (lblEditLockText) lblEditLockText.textContent = isControlsLocked ? 'Edit Lock: ON' : 'Edit Lock: OFF';
+        if (editLockHint) editLockHint.textContent = isControlsLocked ? 'Scroll Protected' : 'Controls Unlocked';
         if (typeof showToast === 'function') {
           showToast(isControlsLocked ? '🔒 Edit Lock ON: Scrolling is safe' : '🔓 Edit Lock OFF: Controls unlocked');
         }
