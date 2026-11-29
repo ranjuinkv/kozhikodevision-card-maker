@@ -6252,7 +6252,7 @@ service cloud.firestore {
         <span class="dev-badge-icon">⚡</span>
         <span class="dev-title">Developed by <span class="dev-name">Ranju</span></span>
         <span class="dev-sep">•</span>
-        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.3</span>
+        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.4</span>
       </div>
       <div class="dev-copyright-text">
         &copy; 2026 Kozhikode Vision News &amp; Entertainment. All Rights Reserved.
@@ -6889,8 +6889,32 @@ service cloud.firestore {
         if (repXBadge) repXBadge.textContent = reporterOffsetX + 'px';
         if (repYBadge) repYBadge.textContent = reporterOffsetY + 'px';
       } else if (activeMoveTarget === 'logo') {
-        logoPosX += dx;
-        logoPosY += dy;
+        const isFactOrQuote = (typeof newsCardModel !== 'undefined' && (newsCardModel === 'factcheck' || newsCardModel === 'quote'));
+        const safeScale = Math.max(0.75, Math.min(1.6, logoScale || 1.0));
+        const baseBoxW = (isFactOrQuote ? 80 : 100) * safeScale;
+        const baseBoxH = (isFactOrQuote ? 92 : 115) * safeScale;
+        let baseDefX = 40;
+        let baseDefY = isFactOrQuote ? 35 : 40;
+        if (logoPositionPreset === 'center') {
+          baseDefX = (canvas.width - baseBoxW) / 2;
+          baseDefY = 40;
+        } else if (logoPositionPreset === 'right') {
+          baseDefX = canvas.width - baseBoxW - 40;
+          baseDefY = 40;
+        } else if (logoPositionPreset === 'bottom') {
+          baseDefX = 40;
+          baseDefY = canvas.height - baseBoxH - 80;
+        }
+
+        const rawBoxX = baseDefX + logoPosX + dx;
+        const rawBoxY = baseDefY + logoPosY + dy;
+
+        const clampedBoxX = Math.max(20, Math.min(canvas.width - baseBoxW - 20, rawBoxX));
+        const clampedBoxY = Math.max(20, Math.min(canvas.height - baseBoxH - 52, rawBoxY));
+
+        logoPosX = Math.round(clampedBoxX - baseDefX);
+        logoPosY = Math.round(clampedBoxY - baseDefY);
+
         const logoXRange = document.getElementById('logoXRange');
         const logoYRange = document.getElementById('logoYRange');
         const logoXVal = document.getElementById('logoXVal');
@@ -7042,8 +7066,33 @@ service cloud.firestore {
         if (repXBadge) repXBadge.textContent = reporterOffsetX + 'px';
         if (repYBadge) repYBadge.textContent = reporterOffsetY + 'px';
       } else if (dragTarget === 'logo') {
-        logoPosX = Math.round(initLogoX + deltaX);
-        logoPosY = Math.round(initLogoY + deltaY);
+        const isFactOrQuote = (typeof newsCardModel !== 'undefined' && (newsCardModel === 'factcheck' || newsCardModel === 'quote'));
+        const safeScale = Math.max(0.75, Math.min(1.6, logoScale || 1.0));
+        const baseBoxW = (isFactOrQuote ? 80 : 100) * safeScale;
+        const baseBoxH = (isFactOrQuote ? 92 : 115) * safeScale;
+        let baseDefX = 40;
+        let baseDefY = isFactOrQuote ? 35 : 40;
+        if (logoPositionPreset === 'center') {
+          baseDefX = (canvas.width - baseBoxW) / 2;
+          baseDefY = 40;
+        } else if (logoPositionPreset === 'right') {
+          baseDefX = canvas.width - baseBoxW - 40;
+          baseDefY = 40;
+        } else if (logoPositionPreset === 'bottom') {
+          baseDefX = 40;
+          baseDefY = canvas.height - baseBoxH - 80;
+        }
+
+        const rawBoxX = baseDefX + initLogoX + deltaX;
+        const rawBoxY = baseDefY + initLogoY + deltaY;
+
+        // Clamp so the logo CANNOT be dragged off the card
+        const clampedBoxX = Math.max(20, Math.min(canvas.width - baseBoxW - 20, rawBoxX));
+        const clampedBoxY = Math.max(20, Math.min(canvas.height - baseBoxH - 52, rawBoxY));
+
+        logoPosX = Math.round(clampedBoxX - baseDefX);
+        logoPosY = Math.round(clampedBoxY - baseDefY);
+
         const logoXRange = document.getElementById('logoXRange');
         const logoYRange = document.getElementById('logoYRange');
         const logoXVal = document.getElementById('logoXVal');
@@ -10023,7 +10072,9 @@ service cloud.firestore {
       ctx.font = '800 ' + baseHlSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const textStartX = 50 + headlineOffsetX;
       const maxTextWidth = W - 100;
-      const headlineY = badgeY + 44 + baseHlSize;
+      // Headline baseline is fixed from baseBadgeY so moving Date never shifts Headline!
+      const baseHeadlineY = baseBadgeY + 44 + baseHlSize;
+      const headlineY = baseHeadlineY + headlineOffsetY;
       const headlineLineHeight = baseHlSize * headlineLineHeightMult;
 
       const hlLines = getHeadlineLines(ctx, headlineText || 'വാർത്ത ഇവിടെ ടൈപ്പ് ചെയ്യുക...', maxTextWidth, 5);
@@ -10285,20 +10336,21 @@ service cloud.firestore {
       ctx.font = '700 21px "Anek Malayalam", sans-serif';
       const quoteBadgeText = '💬 ' + (punchlineText || 'പ്രസ്താവന');
       const qbW = ctx.measureText(quoteBadgeText).width + 28;
-      const badgeX = 50 + dateOffsetX;
-      const curBadgeY = badgeY + dateOffsetY;
+      const badgeX = 50;
       
+      // Quote Heading Badge (Fixed position - never moves with Date!)
       ctx.fillStyle = '#f59e0b';
       ctx.beginPath();
-      ctx.roundRect(badgeX, curBadgeY - 26, qbW, 36, 8);
+      ctx.roundRect(badgeX, badgeY - 26, qbW, 36, 8);
       ctx.fill();
       ctx.fillStyle = '#0f172a';
-      ctx.fillText(quoteBadgeText, badgeX + 14, curBadgeY - 1);
+      ctx.fillText(quoteBadgeText, badgeX + 14, badgeY - 1);
 
+      // Date & Location (Moved strictly by [ 📅 Date ])
       ctx.fillStyle = '#94a3b8';
       ctx.font = '600 20px "Anek Malayalam", sans-serif';
       const locStr = locationText ? ('  •  📍 ' + locationText) : '';
-      ctx.fillText(displayDate + locStr, badgeX + qbW + 14, curBadgeY - 1);
+      ctx.fillText(displayDate + locStr, badgeX + qbW + 14 + dateOffsetX, badgeY - 1 + dateOffsetY);
 
       ctx.save();
       ctx.font = '900 170px Georgia, serif';
@@ -10418,11 +10470,11 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      // Broadcast Breaking News Strap (Independent date & strap position)
-      const strapY = Math.floor(H * 0.54) + dateOffsetY;
+      // Broadcast Breaking News Strap (Fixed baseline position - never moves with Date!)
+      const strapY = Math.floor(H * 0.54);
       const strapH = 50;
       const strapW = Math.min(380, W - 120);
-      const strapX = 50 + dateOffsetX;
+      const strapX = 50;
 
       ctx.save();
       ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
@@ -10460,12 +10512,13 @@ service cloud.firestore {
       ctx.fillText(strapTitle, strapX + 34, strapY + 34);
       ctx.shadowColor = 'transparent';
 
+      // Date & Location (Moved strictly by [ 📅 Date ])
       ctx.font = '700 20px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#fca5a5';
       const metaStr = '📅 ' + (cardDateText || getSystemFormattedDate()) + (locationText ? ('  |  📍 ' + locationText) : '');
-      ctx.fillText(metaStr, strapX + strapW + 16, strapY + 34);
+      ctx.fillText(metaStr, strapX + strapW + 16 + dateOffsetX, strapY + 34 + dateOffsetY);
 
-      // Main Headline (100% independent - moving headline never moves summary or card!)
+      // Main Headline (Fixed baseline - moving Date NEVER moves Headline!)
       ctx.font = '900 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const textStartX = 55 + headlineOffsetX;
       const maxTextW = W - 110;
@@ -10635,11 +10688,12 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      const topBadgeY = 75 + dateOffsetY;
+      // Section Heading (Fixed position - never moves with Date!)
+      const topBadgeY = 75;
       ctx.font = '800 20px "Anek Malayalam", sans-serif';
       const debLabel = '⚖️ നേർക്കുനേർ (DEBATE)';
       const dW = ctx.measureText(debLabel).width + 30;
-      const topBadgeX = (W - dW)/2 + dateOffsetX;
+      const topBadgeX = (W - dW)/2;
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
       ctx.roundRect(topBadgeX, topBadgeY - 25, dW, 36, 8);
@@ -10658,6 +10712,7 @@ service cloud.firestore {
       ctx.fillStyle = bGrad;
       ctx.fillRect(0, textPlateY - 40, W, H - (textPlateY - 40));
 
+      // Date & Location (Moved strictly by [ 📅 Date ])
       ctx.font = '700 20px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#cbd5e1';
       const meta = '📅 ' + (cardDateText || getSystemFormattedDate()) + (locationText ? ('  •  📍 ' + locationText) : '');
@@ -10896,20 +10951,21 @@ service cloud.firestore {
       ctx.font = '700 20px "Anek Malayalam", sans-serif';
       const featText = '📖 ' + (punchlineText || 'സ്പെഷ്യൽ ഫീച്ചർ');
       const fW = ctx.measureText(featText).width + 24;
-      const badgeX = cardX + 24 + dateOffsetX;
-      const curBadgeY = badgeY + dateOffsetY;
+      const badgeX = cardX + 24;
 
+      // Special Feature Heading Badge (Fixed position - never moves with Date!)
       ctx.fillStyle = '#0284c7';
       ctx.beginPath();
-      ctx.roundRect(badgeX, curBadgeY - 24, fW, 32, 6);
+      ctx.roundRect(badgeX, badgeY - 24, fW, 32, 6);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.fillText(featText, badgeX + 12, curBadgeY - 1);
+      ctx.fillText(featText, badgeX + 12, badgeY - 1);
 
+      // Date & Location (Moved strictly by [ 📅 Date ])
       ctx.font = '600 19px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#cbd5e1';
       const meta = '📅 ' + (cardDateText || getSystemFormattedDate()) + (locationText ? ('  •  📍 ' + locationText) : '');
-      ctx.fillText(meta, badgeX + fW + 14, curBadgeY - 1);
+      ctx.fillText(meta, badgeX + fW + 14 + dateOffsetX, badgeY - 1 + dateOffsetY);
 
       ctx.font = '800 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const innerW = cardW - 48;
@@ -10992,15 +11048,17 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      const deskX = 145 + dateOffsetX;
-      const deskY = 68 + dateOffsetY;
+      const deskX = 145;
+      const deskY = 68;
       ctx.font = '800 21px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#38bdf8';
-      // Positioned cleanly beside the 80px corner logo badge (zero overlap!)
+      // Fact Check Desk Title (Fixed header - never moves with Date!)
       ctx.fillText('🔍 KOZHIKODE VISION FACT CHECK DESK', deskX, deskY);
+      
+      // Date (Moved strictly by [ 📅 Date ])
       ctx.font = '600 19px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText('📅 ' + (cardDateText || getSystemFormattedDate()), deskX, deskY + 26);
+      ctx.fillText('📅 ' + (cardDateText || getSystemFormattedDate()), deskX + dateOffsetX, deskY + 26 + dateOffsetY);
 
       const stampType = factCheckStamp || 'true';
       let stampText = '✅ സത്യം (TRUE)';
@@ -11017,8 +11075,9 @@ service cloud.firestore {
       }
 
       ctx.save();
-      const stampCX = W - 180 + dateOffsetX;
-      const stampCY = 110 + dateOffsetY;
+      // Stamp is fixed in position so it never shifts unexpectedly
+      const stampCX = W - 180;
+      const stampCY = 110;
       ctx.translate(stampCX, stampCY);
       ctx.rotate(-7 * Math.PI / 180);
 
@@ -11790,14 +11849,15 @@ service cloud.firestore {
       }
 
       // =====================================
-      // 4. OFFICIAL LOGO IN WHITE BOX WITH RED STRIPE
+      // 4. OFFICIAL LOGO IN WHITE BOX WITH RED STRIPE (MANDATORY & 100% VISIBLE)
       // =====================================
-      if (logoImg.complete && logoImg.naturalWidth > 0) {
+      {
         ctx.save();
-        // Modern, perfectly proportioned broadcast TV badge (zero overlap with text!)
+        // Enforce safe scale so logo cannot be shrunken into oblivion
+        const safeScale = Math.max(0.75, Math.min(1.6, logoScale || 1.0));
         const isFactOrQuote = (typeof newsCardModel !== 'undefined' && (newsCardModel === 'factcheck' || newsCardModel === 'quote'));
-        const baseBoxW = (isFactOrQuote ? 80 : 100) * logoScale;
-        const baseBoxH = (isFactOrQuote ? 92 : 115) * logoScale;
+        const baseBoxW = (isFactOrQuote ? 80 : 100) * safeScale;
+        const baseBoxH = (isFactOrQuote ? 92 : 115) * safeScale;
         let boxX = 40;
         let boxY = isFactOrQuote ? 35 : 40;
 
@@ -11814,6 +11874,16 @@ service cloud.firestore {
 
         boxX += logoPosX;
         boxY += logoPosY;
+
+        // STRICT MANDATORY CLAMPING: Channel Logo MUST always be 100% fully visible inside the card!
+        // No user is allowed to push the logo off-screen or hide it.
+        const minBoxX = 20;
+        const maxBoxX = W - baseBoxW - 20;
+        const minBoxY = 20;
+        const maxBoxY = H - baseBoxH - 52; // Above bottom social footer bar (H - 48)
+
+        boxX = Math.max(minBoxX, Math.min(maxBoxX, boxX));
+        boxY = Math.max(minBoxY, Math.min(maxBoxY, boxY));
 
         // Store calculated bounds for interactive hit-testing
         logoCalculatedBounds = { x: boxX, y: boxY, w: baseBoxW, h: baseBoxH };
@@ -11839,12 +11909,24 @@ service cloud.firestore {
         ctx.shadowColor = 'transparent';
 
         // Draw Official Logo inside White Box
-        const padX = 14 * logoScale;
-        const padY = 12 * logoScale;
+        const padX = 14 * safeScale;
+        const padY = 12 * safeScale;
         const logoTargetW = baseBoxW - padX * 2;
         const logoTargetH = baseBoxH - padY * 2;
 
-        ctx.drawImage(logoImg, boxX + padX + 2, boxY + padY, logoTargetW, logoTargetH);
+        if (logoImg.complete && logoImg.naturalWidth > 0) {
+          ctx.drawImage(logoImg, boxX + padX + 2, boxY + padY, logoTargetW, logoTargetH);
+        } else {
+          // Fallback crisp vector logo: guarantees channel brand is ALWAYS 100% visible on every card!
+          ctx.fillStyle = '#dc2626';
+          ctx.font = '900 ' + Math.round(18 * safeScale) + 'px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('KV', boxX + baseBoxW / 2 + 2, boxY + baseBoxH / 2);
+          ctx.font = '800 ' + Math.round(9 * safeScale) + 'px sans-serif';
+          ctx.fillStyle = '#0f172a';
+          ctx.fillText('VISION', boxX + baseBoxW / 2 + 2, boxY + baseBoxH / 2 + 14 * safeScale);
+          ctx.textAlign = 'left';
+        }
         ctx.restore();
       }
 
