@@ -10,12 +10,12 @@
   <meta http-equiv="Expires" content="0">
   <script>
     // === AUTO-UPDATE & PWA ENGINE v8.4.0 ===
-    var KV_LATEST_BUILD = '8.4.2';
+    var KV_LATEST_BUILD = '8.4.3';
     (function() {
       try {
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js?v=8.4.2').then(function(reg) {
+            navigator.serviceWorker.register('sw.js?v=8.4.3').then(function(reg) {
               console.log('KV PWA ServiceWorker active');
             }).catch(function(err) {
               console.log('SW registration note:', err);
@@ -4556,14 +4556,14 @@ service cloud.firestore {
                 <span style="font-size:12px; font-weight:700; color:#e2e8f0;">Show Big Quotes (“ ”):</span>
                 <input id="chkShowTextQuotes" type="checkbox" style="width:18px; height:18px; accent-color:#38bdf8; cursor:pointer;">
               </div>
-            
+            </div><!-- close textCardControlsWrap -->
 
           <!-- Bottom Navigation Row -->
           <div class="step-nav-row" style="margin-top:auto;">
             <button type="button" class="btn-step-next" id="btnNextToPhoto">Next: Photo ➔</button>
           </div>
-        </div>
-      </div>
+        </div><!-- close col-card -->
+      </div><!-- close paneTemplate -->
 
       <!-- ==============================================
            STEP 2: PHOTO & MEDIA STUDIO (Option 1 Guided Flow)
@@ -4913,9 +4913,7 @@ service cloud.firestore {
             </div>
           </div>
 
-        </div>
-
-                  <!-- Right Column: Video Upload & Controls (For Video Mode) -->
+          <!-- Right Column: Video Upload & Controls (For Video Mode) -->
           <div id="videoUploadCol" class="col-card" style="display:none;">
             <div class="col-title">
               <span>🎥 Add &amp; Control Video</span>
@@ -5023,7 +5021,6 @@ service cloud.firestore {
             <button id="btnToStep2" type="button">Next Step</button>
             <div id="step1View"></div>
           </div>
-        </div><!-- close photoUploadCol -->
       </div><!-- close panePhoto -->
 
     <!-- ==============================================
