@@ -10,12 +10,12 @@
   <meta http-equiv="Expires" content="0">
   <script>
     // === AUTO-UPDATE & PWA ENGINE v8.4.0 ===
-    var KV_LATEST_BUILD = '8.5.2';
+    var KV_LATEST_BUILD = '8.5.5';
     (function() {
       try {
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js?v=8.5.2').then(function(reg) {
+            navigator.serviceWorker.register('sw.js?v=8.5.5').then(function(reg) {
               console.log('KV PWA ServiceWorker active');
             }).catch(function(err) {
               console.log('SW registration note:', err);
@@ -10359,7 +10359,8 @@ service cloud.firestore {
       ctx.font = '700 21px "Anek Malayalam", sans-serif';
       const quoteBadgeText = '💬 ' + (punchlineText || 'പ്രസ്താവന');
       const qbW = ctx.measureText(quoteBadgeText).width + 28;
-      const badgeX = 50;
+      // Positioned cleanly beside the 80px broadcast logo badge (zero overlap!)
+      const badgeX = 135;
       
       // Quote Heading Badge (Moved strictly by [ ⚡ Badge ])
       const curBadgeX = badgeX + badgeOffsetX;
