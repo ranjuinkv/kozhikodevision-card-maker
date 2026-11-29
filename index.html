@@ -10,12 +10,12 @@
   <meta http-equiv="Expires" content="0">
   <script>
     // === AUTO-UPDATE & PWA ENGINE v8.4.0 ===
-    var KV_LATEST_BUILD = '8.5.5';
+    var KV_LATEST_BUILD = '8.5.6';
     (function() {
       try {
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js?v=8.5.5').then(function(reg) {
+            navigator.serviceWorker.register('sw.js?v=8.5.6').then(function(reg) {
               console.log('KV PWA ServiceWorker active');
             }).catch(function(err) {
               console.log('SW registration note:', err);
@@ -39,6 +39,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KV News Studio">
+  <link rel="icon" type="image/png" sizes="192x192" href="logo.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="logo.png">
+  <link rel="shortcut icon" type="image/png" href="logo.png">
   <link rel="apple-touch-icon" href="logo.png">
 
   <!-- Google Fonts for Malayalam -->
@@ -6255,7 +6260,7 @@ service cloud.firestore {
         <span class="dev-badge-icon">⚡</span>
         <span class="dev-title">Developed by <span class="dev-name">Ranju</span></span>
         <span class="dev-sep">•</span>
-        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.5</span>
+        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.6</span>
       </div>
       <div class="dev-copyright-text">
         &copy; 2026 Kozhikode Vision News &amp; Entertainment. All Rights Reserved.
@@ -10046,12 +10051,13 @@ service cloud.firestore {
       ctx.font = '600 20px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#94a3b8';
       ctx.textAlign = 'right';
-      ctx.fillText(topMeta, W - 40, 65);
+      ctx.fillText(topMeta, W - 40 + dateOffsetX, 65 + dateOffsetY);
       ctx.textAlign = 'left';
 
       // Category / Alert Badge (Moved strictly by [ ⚡ Badge ])
       const badgeLabel = (textCardBadge || '🔴 ഫ്ലാഷ് ന്യൂസ്').trim();
-      const badgeY = Math.max(260, Math.floor(H * 0.25)) + badgeOffsetY;
+      const baseBadgeY = Math.max(260, Math.floor(H * 0.25));
+      const badgeY = baseBadgeY + badgeOffsetY;
       ctx.font = 'bold 24px "Anek Malayalam", sans-serif';
       const badgeMetrics = ctx.measureText(badgeLabel);
       const badgeW = badgeMetrics.width + 36;
