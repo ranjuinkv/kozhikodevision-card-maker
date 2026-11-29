@@ -10,12 +10,12 @@
   <meta http-equiv="Expires" content="0">
   <script>
     // === AUTO-UPDATE & PWA ENGINE v8.4.0 ===
-    var KV_LATEST_BUILD = '8.4.0';
+    var KV_LATEST_BUILD = '8.4.2';
     (function() {
       try {
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js').then(function(reg) {
+            navigator.serviceWorker.register('sw.js?v=8.4.2').then(function(reg) {
               console.log('KV PWA ServiceWorker active');
             }).catch(function(err) {
               console.log('SW registration note:', err);
@@ -4569,9 +4569,8 @@ service cloud.firestore {
            STEP 2: PHOTO & MEDIA STUDIO (Option 1 Guided Flow)
            ============================================== -->
       <div id="panePhoto" class="inspector-pane" data-tab="photo">
-        <div id="step1View" class="step-view active" style="display:contents;">
-          <!-- Right Column: Photo Upload (For News/Obit) -->
-          <div id="photoUploadCol" class="col-card" style="display:flex; flex-direction:column; gap:10px;">
+        <!-- Right Column: Photo Upload (For News/Obit) -->
+        <div id="photoUploadCol" class="col-card" style="display:flex; flex-direction:column; gap:10px;">
             <div class="col-title">
               <span>📷 Add &amp; Adjust Photo</span>
               <button id="btnRemovePhoto" type="button" class="btn-tactile" style="font-size:9px; font-weight:800; color:#f87171; background:#450a0a; border:1px solid #7f1d1d; padding:2px 7px; border-radius:6px;">
@@ -5020,16 +5019,18 @@ service cloud.firestore {
             <button type="button" class="btn-step-next" id="btnNextToText">Next: Text ➔</button>
           </div>
           <!-- Hidden legacy compatibility button -->
-          <div style="display:none !important;"><button id="btnToStep2" type="button">Next Step</button></div>
-        </div><!-- close step1View -->
+          <div style="display:none !important;">
+            <button id="btnToStep2" type="button">Next Step</button>
+            <div id="step1View"></div>
+          </div>
+        </div><!-- close photoUploadCol -->
       </div><!-- close panePhoto -->
 
     <!-- ==============================================
          PANE 2: TEXT STUDIO (Inside inspectorDeck!)
          ============================================== -->
     <div id="paneText" class="inspector-pane" data-tab="text">
-      <div id="step2View" class="step-view" style="display:contents;">
-        <div class="two-col-grid">
+      <div class="two-col-grid">
 
           <!-- Left Column: Details -->
           <div class="col-card">
@@ -5540,8 +5541,8 @@ service cloud.firestore {
         <div style="display:none !important;">
           <button id="btnBackToStep1" type="button">Prev</button>
           <button id="btnToStep3" type="button">Next</button>
+          <div id="step2View"></div>
         </div>
-      </div><!-- close step2View -->
     </div><!-- close paneText -->
 
     <!-- ==============================================
