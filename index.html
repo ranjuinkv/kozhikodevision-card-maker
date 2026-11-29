@@ -1400,12 +1400,10 @@
 
     /* STEP VIEW CONTAINERS */
     .step-view {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
+      display: contents !important;
     }
     .step-view.active {
-      display: flex;
+      display: contents !important;
     }
 
     /* DOWNLOAD / SAVE MODAL OVERLAY */
@@ -4573,7 +4571,7 @@ service cloud.firestore {
       <div id="panePhoto" class="inspector-pane" data-tab="photo">
         <div id="step1View" class="step-view active" style="display:contents;">
           <!-- Right Column: Photo Upload (For News/Obit) -->
-          <div id="photoUploadCol" class="col-card">
+          <div id="photoUploadCol" class="col-card" style="display:flex; flex-direction:column; gap:10px;">
             <div class="col-title">
               <span>📷 Add &amp; Adjust Photo</span>
               <button id="btnRemovePhoto" type="button" class="btn-tactile" style="font-size:9px; font-weight:800; color:#f87171; background:#450a0a; border:1px solid #7f1d1d; padding:2px 7px; border-radius:6px;">
@@ -6431,32 +6429,10 @@ service cloud.firestore {
     // ==========================================
     function setStep(stepNum) {
       currentStep = stepNum;
-      
-      const tab1 = document.getElementById('tabStep1');
-      const tab2 = document.getElementById('tabStep2');
-      const tab3 = document.getElementById('tabStep3');
-      const view1 = document.getElementById('step1View');
-      const view2 = document.getElementById('step2View');
-      const view3 = document.getElementById('step3View');
-
-      [tab1, tab2, tab3].forEach((t, i) => {
-        t.classList.remove('active');
-        if (i + 1 < stepNum) t.classList.add('completed');
-        else t.classList.remove('completed');
-      });
-
-      [view1, view2, view3].forEach(v => v.classList.remove('active'));
-
-      if (stepNum === 1) {
-        tab1.classList.add('active');
-        view1.classList.add('active');
-      } else if (stepNum === 2) {
-        tab2.classList.add('active');
-        view2.classList.add('active');
-      } else if (stepNum === 3) {
-        tab3.classList.add('active');
-        view3.classList.add('active');
-      }
+      if (stepNum === 1) switchInspectorTab('template');
+      else if (stepNum === 2) switchInspectorTab('photo');
+      else if (stepNum === 3) switchInspectorTab('text');
+      else if (stepNum === 4) switchInspectorTab('export');
     }
 
     document.getElementById('tabStep1').addEventListener('click', () => setStep(1));
