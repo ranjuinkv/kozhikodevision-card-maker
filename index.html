@@ -10,12 +10,12 @@
   <meta http-equiv="Expires" content="0">
   <script>
     // === AUTO-UPDATE & PWA ENGINE v8.4.0 ===
-    var KV_LATEST_BUILD = '8.5.1';
+    var KV_LATEST_BUILD = '8.5.2';
     (function() {
       try {
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js?v=8.5.1').then(function(reg) {
+            navigator.serviceWorker.register('sw.js?v=8.5.2').then(function(reg) {
               console.log('KV PWA ServiceWorker active');
             }).catch(function(err) {
               console.log('SW registration note:', err);
@@ -6244,7 +6244,7 @@ service cloud.firestore {
         <span class="dev-badge-icon">⚡</span>
         <span class="dev-title">Developed by <span class="dev-name">Ranju</span></span>
         <span class="dev-sep">•</span>
-        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.1</span>
+        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.2</span>
       </div>
       <div class="dev-copyright-text">
         &copy; 2026 Kozhikode Vision News &amp; Entertainment. All Rights Reserved.
@@ -10961,14 +10961,14 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      const deskY = 70;
+      const deskY = 68;
       ctx.font = '800 21px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#38bdf8';
-      // Positioned cleanly beside the corner logo badge (zero overlap!)
-      ctx.fillText('🔍 KOZHIKODE VISION FACT CHECK DESK', 160 + headlineOffsetX, deskY);
+      // Positioned cleanly beside the 80px corner logo badge (zero overlap!)
+      ctx.fillText('🔍 KOZHIKODE VISION FACT CHECK DESK', 145 + headlineOffsetX, deskY);
       ctx.font = '600 19px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText('📅 ' + (cardDateText || getSystemFormattedDate()), 160 + headlineOffsetX, deskY + 28);
+      ctx.fillText('📅 ' + (cardDateText || getSystemFormattedDate()), 145 + headlineOffsetX, deskY + 26);
 
       const stampType = factCheckStamp || 'true';
       let stampText = '✅ സത്യം (TRUE)';
@@ -11015,10 +11015,10 @@ service cloud.firestore {
       ctx.textBaseline = 'alphabetic';
 
       const box1X = 50 + headlineOffsetX;
-      // box1 starts at Y=175 below the logo badge (100% clean clearance!)
-      const box1Y = 175 + headlineOffsetY;
+      // box1 starts at Y=195 giving 68px clearance below logo (zero overlap with claim badge!)
+      const box1Y = 195 + headlineOffsetY;
       const boxW = W - 100;
-      const box1H = Math.max(150, Math.floor(H * 0.27));
+      const box1H = Math.max(145, Math.floor(H * 0.26));
 
       ctx.save();
       ctx.fillStyle = 'rgba(69, 10, 10, 0.45)';
@@ -11049,7 +11049,7 @@ service cloud.firestore {
 
       window.headlineBounds = { y1: box1Y, y2: box1Y + box1H };
 
-      const baseBox2Y = 175 + box1H + 26;
+      const baseBox2Y = 195 + box1H + 28;
       const box2X = 50 + summaryOffsetX;
       const box2Y = baseBox2Y + summaryOffsetY;
       const box2H = Math.max(170, Math.floor(H * 0.30));
@@ -11763,11 +11763,11 @@ service cloud.firestore {
       if (logoImg.complete && logoImg.naturalWidth > 0) {
         ctx.save();
         // Modern, perfectly proportioned broadcast TV badge (zero overlap with text!)
-        const isFactOrQuote = (typeof currentNewsModel !== 'undefined' && (currentNewsModel === 'factcheck' || currentNewsModel === 'quote'));
-        const baseBoxW = (isFactOrQuote ? 96 : 105) * logoScale;
-        const baseBoxH = (isFactOrQuote ? 112 : 122) * logoScale;
+        const isFactOrQuote = (typeof newsCardModel !== 'undefined' && (newsCardModel === 'factcheck' || newsCardModel === 'quote'));
+        const baseBoxW = (isFactOrQuote ? 80 : 100) * logoScale;
+        const baseBoxH = (isFactOrQuote ? 92 : 115) * logoScale;
         let boxX = 40;
-        let boxY = isFactOrQuote ? 32 : 40;
+        let boxY = isFactOrQuote ? 35 : 40;
 
         if (logoPositionPreset === 'center') {
           boxX = (W - baseBoxW) / 2;
