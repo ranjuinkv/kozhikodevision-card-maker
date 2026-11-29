@@ -2991,8 +2991,10 @@
   }
 
   .btn-template-chip {
-    display: flex;
-    flex-direction: column;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center;
     padding: 9px 10px;
     border-radius: 9px;
     background: #0f172a;
@@ -3913,6 +3915,9 @@ html, body {
       align-items: center;
       gap: 4px;
       flex: 1;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     .btn-target-pill {
@@ -4666,6 +4671,9 @@ service cloud.firestore {
           <button type="button" class="btn-target-pill" data-target="summaryText" id="pillTargetSummary" title="Move Summary Position">
             <span>📝</span> Summary
           </button>
+          <button type="button" class="btn-target-pill" data-target="date" id="pillTargetDate" title="Move Date / Category Badge">
+            <span>📅</span> Date
+          </button>
           <button type="button" class="btn-target-pill" data-target="reporter" id="pillTargetReporter" title="Move Reporter Tagline">
             <span>🏷️</span> Reporter
           </button>
@@ -4774,15 +4782,15 @@ service cloud.firestore {
               <span class="chip-title">🔍 Fact Check</span>
               <span class="chip-desc">True / Fake / Alert stamp</span>
             </button>
-            <button id="optTypeObit" type="button" class="btn-template-chip btn-tactile">
+            <button id="optTypeObit" type="button" class="btn-template-chip">
               <span class="chip-title">🕯️ Obituary Tribute</span>
               <span class="chip-desc">Remembrance tribute with lamp</span>
             </button>
-            <button id="optTypeVideo" type="button" class="btn-template-chip btn-tactile">
+            <button id="optTypeVideo" type="button" class="btn-template-chip">
               <span class="chip-title">🎥 Video Studio</span>
               <span class="chip-desc">Live overlay &amp; video recorder</span>
             </button>
-            <button id="optTypeText" type="button" class="btn-template-chip btn-tactile">
+            <button id="optTypeText" type="button" class="btn-template-chip">
               <span class="chip-title">📄 Flash Text</span>
               <span class="chip-desc">Text card without photo</span>
             </button>
@@ -6244,7 +6252,7 @@ service cloud.firestore {
         <span class="dev-badge-icon">⚡</span>
         <span class="dev-title">Developed by <span class="dev-name">Ranju</span></span>
         <span class="dev-sep">•</span>
-        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.2</span>
+        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.3</span>
       </div>
       <div class="dev-copyright-text">
         &copy; 2026 Kozhikode Vision News &amp; Entertainment. All Rights Reserved.
@@ -6674,6 +6682,10 @@ service cloud.firestore {
     let summaryOffsetX = 0;
     let reporterOffsetX = 0;
     let reporterOffsetY = 0;
+    let dateOffsetX = 0;
+    let dateOffsetY = 0;
+    let initDateX = 0;
+    let initDateY = 0;
     let overlayStyle = 'gradient';
     let customNewsColor = '#1e3a8a'; // 'gradient', 'red', 'solid'
 
@@ -6769,6 +6781,7 @@ service cloud.firestore {
         case 'photo': return '🖼️ Photo';
         case 'headlineText': return '📰 Headline';
         case 'summaryText': return '📝 Summary';
+        case 'date': return '📅 Date';
         case 'reporter': return '🏷️ Reporter';
         case 'logo': return '📺 Logo';
         case 'video': return '🎥 Video';
@@ -6783,6 +6796,7 @@ service cloud.firestore {
         case 'photo': return { x: photoPosX, y: photoPosY };
         case 'headlineText': return { x: headlineOffsetX, y: headlineOffsetY };
         case 'summaryText': return { x: summaryOffsetX, y: summaryOffsetY };
+        case 'date': return { x: dateOffsetX, y: dateOffsetY };
         case 'reporter': return { x: reporterOffsetX, y: reporterOffsetY };
         case 'logo': return { x: logoPosX, y: logoPosY };
         case 'video': return { x: videoPosX, y: videoPosY };
@@ -6864,6 +6878,9 @@ service cloud.firestore {
         const sumYBadge = document.getElementById('summaryYValBadge') || document.getElementById('textYValBadge');
         if (sumXBadge) sumXBadge.textContent = summaryOffsetX + 'px';
         if (sumYBadge) sumYBadge.textContent = summaryOffsetY + 'px';
+      } else if (activeMoveTarget === 'date') {
+        dateOffsetX += dx;
+        dateOffsetY += dy;
       } else if (activeMoveTarget === 'reporter') {
         reporterOffsetX += dx;
         reporterOffsetY += dy;
@@ -6895,6 +6912,8 @@ service cloud.firestore {
         headlineOffsetX = 0; headlineOffsetY = 0;
       } else if (activeMoveTarget === 'summaryText') {
         summaryOffsetX = 0; summaryOffsetY = 0;
+      } else if (activeMoveTarget === 'date') {
+        dateOffsetX = 0; dateOffsetY = 0;
       } else if (activeMoveTarget === 'reporter') {
         reporterOffsetX = 0; reporterOffsetY = 0;
       } else if (activeMoveTarget === 'logo') {
@@ -6966,6 +6985,8 @@ service cloud.firestore {
       initSummaryY = summaryOffsetY;
       initReporterX = reporterOffsetX;
       initReporterY = reporterOffsetY;
+      initDateX = dateOffsetX;
+      initDateY = dateOffsetY;
       initTribX = tributePosX;
       initTribY = tributePosY;
       initObitTextX = obitDetailsOffsetX;
@@ -7010,6 +7031,9 @@ service cloud.firestore {
         const sumYBadge = document.getElementById('summaryYValBadge') || document.getElementById('textYValBadge');
         if (sumXBadge) sumXBadge.textContent = summaryOffsetX + 'px';
         if (sumYBadge) sumYBadge.textContent = summaryOffsetY + 'px';
+      } else if (dragTarget === 'date') {
+        dateOffsetX = Math.round(initDateX + deltaX);
+        dateOffsetY = Math.round(initDateY + deltaY);
       } else if (dragTarget === 'reporter') {
         reporterOffsetX = Math.round(initReporterX + deltaX);
         reporterOffsetY = Math.round(initReporterY + deltaY);
@@ -9733,13 +9757,13 @@ service cloud.firestore {
       ctx.fillRect(0, strapY - 80, W, strapH + 80);
 
       // Date & Location Badges
-      const badgeY = strapY + 15;
+      const badgeY = strapY + 15 + dateOffsetY;
       const displayDate = '📅 ' + (cardDateText || getSystemFormattedDate());
       ctx.font = 'bold 22px "Anek Malayalam", sans-serif';
       const dateMetrics = ctx.measureText(displayDate);
       const dateBadgeW = dateMetrics.width + 26;
       const dateBadgeH = 38;
-      const dateBadgeX = 50 + headlineOffsetX;
+      const dateBadgeX = 50 + dateOffsetX;
 
       const themeColor = (overlayStyle === 'custom') ? (customNewsColor || '#dc2626') : '#dc2626';
 
@@ -9955,17 +9979,17 @@ service cloud.firestore {
 
       // Category / Alert Badge
       const badgeLabel = (textCardBadge || '🔴 ഫ്ലാഷ് ന്യൂസ്').trim();
-      const badgeY = Math.max(260, Math.floor(H * 0.25)) + headlineOffsetY;
+      const badgeY = Math.max(260, Math.floor(H * 0.25)) + dateOffsetY;
       ctx.font = 'bold 24px "Anek Malayalam", sans-serif';
       const badgeMetrics = ctx.measureText(badgeLabel);
       const badgeW = badgeMetrics.width + 36;
       const badgeH = 46;
       
-      let badgeX = 50 + headlineOffsetX;
+      let badgeX = 50 + dateOffsetX;
       if (headlineAlign === 'center') {
-        badgeX = (W - badgeW) / 2 + headlineOffsetX;
+        badgeX = (W - badgeW) / 2 + dateOffsetX;
       } else if (headlineAlign === 'right') {
-        badgeX = W - badgeW - 50 + headlineOffsetX;
+        badgeX = W - badgeW - 50 + dateOffsetX;
       }
 
       ctx.save();
@@ -10261,18 +10285,20 @@ service cloud.firestore {
       ctx.font = '700 21px "Anek Malayalam", sans-serif';
       const quoteBadgeText = '💬 ' + (punchlineText || 'പ്രസ്താവന');
       const qbW = ctx.measureText(quoteBadgeText).width + 28;
+      const badgeX = 50 + dateOffsetX;
+      const curBadgeY = badgeY + dateOffsetY;
       
       ctx.fillStyle = '#f59e0b';
       ctx.beginPath();
-      ctx.roundRect(50 + headlineOffsetX, badgeY - 26, qbW, 36, 8);
+      ctx.roundRect(badgeX, curBadgeY - 26, qbW, 36, 8);
       ctx.fill();
       ctx.fillStyle = '#0f172a';
-      ctx.fillText(quoteBadgeText, 64 + headlineOffsetX, badgeY - 1);
+      ctx.fillText(quoteBadgeText, badgeX + 14, curBadgeY - 1);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '600 20px "Anek Malayalam", sans-serif';
       const locStr = locationText ? ('  •  📍 ' + locationText) : '';
-      ctx.fillText(displayDate + locStr, 50 + headlineOffsetX + qbW + 14, badgeY - 1);
+      ctx.fillText(displayDate + locStr, badgeX + qbW + 14, curBadgeY - 1);
 
       ctx.save();
       ctx.font = '900 170px Georgia, serif';
@@ -10392,11 +10418,11 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      // Broadcast Breaking News Strap (Fixed baseline position)
-      const strapY = Math.floor(H * 0.54);
+      // Broadcast Breaking News Strap (Independent date & strap position)
+      const strapY = Math.floor(H * 0.54) + dateOffsetY;
       const strapH = 50;
       const strapW = Math.min(380, W - 120);
-      const strapX = 50;
+      const strapX = 50 + dateOffsetX;
 
       ctx.save();
       ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
@@ -10609,21 +10635,22 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      const topBadgeY = 75 + headlineOffsetY;
+      const topBadgeY = 75 + dateOffsetY;
       ctx.font = '800 20px "Anek Malayalam", sans-serif';
       const debLabel = '⚖️ നേർക്കുനേർ (DEBATE)';
       const dW = ctx.measureText(debLabel).width + 30;
+      const topBadgeX = (W - dW)/2 + dateOffsetX;
       ctx.fillStyle = '#0f172a';
       ctx.beginPath();
-      ctx.roundRect((W - dW)/2, topBadgeY - 25, dW, 36, 8);
+      ctx.roundRect(topBadgeX, topBadgeY - 25, dW, 36, 8);
       ctx.fill();
       ctx.strokeStyle = '#fbbf24';
       ctx.lineWidth = 1.5;
       ctx.stroke();
       ctx.fillStyle = '#fbbf24';
-      ctx.fillText(debLabel, (W - dW)/2 + 15, topBadgeY);
+      ctx.fillText(debLabel, topBadgeX + 15, topBadgeY);
 
-      const textPlateY = Math.floor(H * 0.58) + headlineOffsetY;
+      const textPlateY = Math.floor(H * 0.58);
       const bGrad = ctx.createLinearGradient(0, textPlateY - 40, 0, H);
       bGrad.addColorStop(0, 'rgba(5, 10, 24, 0)');
       bGrad.addColorStop(0.3, 'rgba(5, 10, 24, 0.94)');
@@ -10634,7 +10661,7 @@ service cloud.firestore {
       ctx.font = '700 20px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#cbd5e1';
       const meta = '📅 ' + (cardDateText || getSystemFormattedDate()) + (locationText ? ('  •  📍 ' + locationText) : '');
-      ctx.fillText(meta, 55 + headlineOffsetX, textPlateY - 8);
+      ctx.fillText(meta, 55 + dateOffsetX, textPlateY - 8 + dateOffsetY);
 
       ctx.font = '800 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const maxTextW = W - 110;
@@ -10718,7 +10745,9 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
+      const tagX = 60 + dateOffsetX;
       const tagY = Math.floor(H * 0.53);
+      const curTagY = tagY + dateOffsetY;
       const catText = '✦ ' + (punchlineText || 'പ്രത്യേകം') + '  |  ' + (cardDateText || getSystemFormattedDate());
       ctx.font = '700 19px "Anek Malayalam", sans-serif';
       const catW = ctx.measureText(catText).width + 26;
@@ -10727,21 +10756,21 @@ service cloud.firestore {
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.roundRect(60 + headlineOffsetX, tagY - 24, catW, 34, 6);
+      ctx.roundRect(tagX, curTagY - 24, catW, 34, 6);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = '#38bdf8';
-      ctx.fillText(catText, 73 + headlineOffsetX, tagY);
+      ctx.fillText(catText, tagX + 13, curTagY);
 
       if (locationText) {
         ctx.fillStyle = '#94a3b8';
         ctx.font = '600 19px "Anek Malayalam", sans-serif';
-        ctx.fillText('📍 ' + locationText, 60 + headlineOffsetX + catW + 14, tagY);
+        ctx.fillText('📍 ' + locationText, tagX + catW + 14, curTagY);
       }
 
       ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(60 + headlineOffsetX, tagY + 22, 45, 3.5);
+      ctx.fillRect(tagX, curTagY + 22, 45, 3.5);
 
       ctx.font = '800 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const maxTextW = W - 120;
@@ -10829,7 +10858,7 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      const cardX = 40 + headlineOffsetX;
+      const cardX = 40;
       const cardY = Math.floor(H * 0.48);
       const cardW = W - 80;
       const cardH = (H * 0.45);
@@ -10867,18 +10896,20 @@ service cloud.firestore {
       ctx.font = '700 20px "Anek Malayalam", sans-serif';
       const featText = '📖 ' + (punchlineText || 'സ്പെഷ്യൽ ഫീച്ചർ');
       const fW = ctx.measureText(featText).width + 24;
+      const badgeX = cardX + 24 + dateOffsetX;
+      const curBadgeY = badgeY + dateOffsetY;
 
       ctx.fillStyle = '#0284c7';
       ctx.beginPath();
-      ctx.roundRect(cardX + 24, badgeY - 24, fW, 32, 6);
+      ctx.roundRect(badgeX, curBadgeY - 24, fW, 32, 6);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
-      ctx.fillText(featText, cardX + 36, badgeY - 1);
+      ctx.fillText(featText, badgeX + 12, curBadgeY - 1);
 
       ctx.font = '600 19px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#cbd5e1';
       const meta = '📅 ' + (cardDateText || getSystemFormattedDate()) + (locationText ? ('  •  📍 ' + locationText) : '');
-      ctx.fillText(meta, cardX + 24 + fW + 14, badgeY - 1);
+      ctx.fillText(meta, badgeX + fW + 14, curBadgeY - 1);
 
       ctx.font = '800 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const innerW = cardW - 48;
@@ -10961,14 +10992,15 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      const deskY = 68;
+      const deskX = 145 + dateOffsetX;
+      const deskY = 68 + dateOffsetY;
       ctx.font = '800 21px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#38bdf8';
       // Positioned cleanly beside the 80px corner logo badge (zero overlap!)
-      ctx.fillText('🔍 KOZHIKODE VISION FACT CHECK DESK', 145 + headlineOffsetX, deskY);
+      ctx.fillText('🔍 KOZHIKODE VISION FACT CHECK DESK', deskX, deskY);
       ctx.font = '600 19px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#94a3b8';
-      ctx.fillText('📅 ' + (cardDateText || getSystemFormattedDate()), 145 + headlineOffsetX, deskY + 26);
+      ctx.fillText('📅 ' + (cardDateText || getSystemFormattedDate()), deskX, deskY + 26);
 
       const stampType = factCheckStamp || 'true';
       let stampText = '✅ സത്യം (TRUE)';
@@ -10985,8 +11017,8 @@ service cloud.firestore {
       }
 
       ctx.save();
-      const stampCX = W - 180 + photoPosX;
-      const stampCY = 110 + photoPosY;
+      const stampCX = W - 180 + dateOffsetX;
+      const stampCY = 110 + dateOffsetY;
       ctx.translate(stampCX, stampCY);
       ctx.rotate(-7 * Math.PI / 180);
 
@@ -11340,13 +11372,13 @@ service cloud.firestore {
 
         // DATE BADGE IN PLACE OF CATEGORY
         const baseBadgeY = (isDuo ? Math.max(240, Math.floor(H * 0.22)) : (H * 0.58));
-        const badgeY = baseBadgeY;
+        const badgeY = baseBadgeY + dateOffsetY;
         ctx.font = 'bold 24px "Anek Malayalam", sans-serif';
         const displayDate = '📅 ' + (cardDateText || getSystemFormattedDate());
         const badgeMetrics = ctx.measureText(displayDate);
         const badgeW = badgeMetrics.width + 30;
         const badgeH = 42;
-        const badgeX = 50 + headlineOffsetX;
+        const badgeX = 50 + dateOffsetX;
 
         // Badge background (Red with white text)
         ctx.fillStyle = (overlayStyle === 'custom') ? (customNewsColor || '#dc2626') : '#dc2626';

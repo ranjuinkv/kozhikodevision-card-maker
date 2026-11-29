@@ -1,5 +1,5 @@
 ﻿// Service Worker for Kozhikode Vision Studio PWA
-const CACHE_NAME = 'kv-studio-cache-v852';
+const CACHE_NAME = 'kv-studio-cache-v853';
 const STATIC_ASSETS = [
   './',
   './index.html',
