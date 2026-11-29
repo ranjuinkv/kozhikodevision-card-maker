@@ -10,12 +10,12 @@
   <meta http-equiv="Expires" content="0">
   <script>
     // === AUTO-UPDATE & PWA ENGINE v8.4.0 ===
-    var KV_LATEST_BUILD = '8.4.3';
+    var KV_LATEST_BUILD = '8.5.0';
     (function() {
       try {
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js?v=8.4.3').then(function(reg) {
+            navigator.serviceWorker.register('sw.js?v=8.5.0').then(function(reg) {
               console.log('KV PWA ServiceWorker active');
             }).catch(function(err) {
               console.log('SW registration note:', err);
@@ -2770,7 +2770,7 @@
   }
 
   .inspector-deck-tabs {
-    display: none;
+    display: flex;
   }
 
   .inspector-pane {
@@ -3287,6 +3287,9 @@
   .drag-control-toolbar {
     display: none;
   }
+  .studio-move-bar {
+    display: flex !important;
+  }
 
   .inspector-deck {
     flex: 1;
@@ -3302,7 +3305,7 @@
   }
 
   .inspector-deck-tabs {
-    display: none;
+    display: flex;
   }
 
   .inspector-pane {
@@ -3436,17 +3439,7 @@
     font-weight: 600;
   }
 
-  .inspector-deck.edit-locked input[type="range"],
-  .inspector-deck.edit-locked .btn-icon-fmt,
-  .inspector-deck.edit-locked .btn-stepper,
-  .inspector-deck.edit-locked .btn-filter-pill,
-  .inspector-deck.edit-locked .dpad-pill,
-  .inspector-deck.edit-locked select,
-  .inspector-deck.edit-locked input[type="checkbox"],
-  .inspector-deck.edit-locked input[type="color"] {
-    pointer-events: none !important;
-    opacity: 0.82 !important;
-  }
+  /* Edit lock rules eliminated - controls always freely responsive */
 
   details.advanced-settings-box {
     background: rgba(15, 23, 42, 0.85);
@@ -3854,7 +3847,240 @@ html, body {
   background: #0284c7;
   color: #fff;
 }
-</style>
+
+    /* ==========================================================================
+       🌟 STUDIO PRECISION MOVE & NUDGE BAR (FRESH MODERN BROADCAST STUDIO LOOK)
+       ========================================================================== */
+    .studio-move-bar {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.96);
+      border-top: 1px solid rgba(56, 189, 248, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .move-bar-row-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .move-bar-row-top::-webkit-scrollbar { display: none; }
+
+    .move-mode-toggle-group {
+      display: flex;
+      background: #090e1a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    .btn-move-mode {
+      padding: 5px 9px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-move-mode.active#btnMoveLock {
+      background: #059669;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.4);
+    }
+
+    .btn-move-mode.active#btnMoveUnlock {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.4);
+    }
+
+    .move-target-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .btn-target-pill {
+      padding: 5px 8px;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 7px;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-target-pill:hover {
+      background: rgba(56, 189, 248, 0.15);
+      color: #e2e8f0;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .btn-target-pill.active {
+      background: rgba(2, 132, 199, 0.3);
+      border: 1.5px solid #38bdf8;
+      color: #38bdf8;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
+      font-weight: 800;
+    }
+
+    .move-bar-row-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 6px;
+    }
+
+    .nudge-status-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    .nudge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 6px #38bdf8;
+    }
+
+    .nudge-coord-pill {
+      font-family: monospace;
+      font-size: 10px;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+
+    .nudge-action-buttons {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .btn-nudge-dir {
+      width: 32px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      color: #e2e8f0;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      user-select: none;
+    }
+
+    .btn-nudge-dir:active {
+      background: #0284c7;
+      transform: scale(0.92);
+      border-color: #38bdf8;
+    }
+
+    .btn-nudge-reset {
+      padding: 3px 8px;
+      height: 28px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 6px;
+      color: #fca5a5;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-nudge-reset:hover {
+      background: rgba(239, 68, 68, 0.3);
+      color: #ffffff;
+    }
+
+    /* FRESH LOOK: INSPECTOR DECK TABS POLISH */
+    .inspector-deck-tabs {
+      background: rgba(10, 16, 32, 0.98);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 5px 8px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+    }
+    .inspector-deck-tabs::-webkit-scrollbar { display: none; }
+
+    .deck-tab-btn {
+      flex: 1;
+      min-width: 78px;
+      padding: 8px 6px;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .deck-tab-btn:hover {
+      background: rgba(56, 189, 248, 0.12);
+      color: #e2e8f0;
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .deck-tab-btn.active {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border: 1px solid #38bdf8;
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.45);
+      font-weight: 800;
+    }
+
+  </style>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -4367,26 +4593,63 @@ service cloud.firestore {
       </div>
     </div>
 
-    <!-- Drag Target Selector Toolbar (Desktop stage bottom / hidden on mobile) -->
-    <div class="drag-control-toolbar" id="dragControlToolbar">
-      <div class="drag-toolbar-head">
-        <div style="display:flex;align-items:center;gap:5px;">
-          <span id="dragLockStatusIcon">🔒</span>
-          <span style="font-weight:700;">Canvas Control:</span>
-          <span id="dragStatusLabel" style="color:#34d399; font-size:9.5px; font-weight:800;">🔒 Locked (Safe Mobile Scroll)</span>
+    <!-- Studio Precision Move & Nudge Bar (Visible & Active on All Devices) -->
+    <div class="studio-move-bar" id="studioMoveBar">
+      <div class="move-bar-row-top">
+        <div class="move-mode-toggle-group">
+          <button id="btnMoveLock" type="button" class="btn-move-mode active" title="Lock Canvas (Safe Touch Scroll)">
+            <span>🔒</span> <span class="mode-text">Lock</span>
+          </button>
+          <button id="btnMoveUnlock" type="button" class="btn-move-mode" title="Enable Canvas Drag / Move">
+            <span>🔓</span> <span class="mode-text">Move</span>
+          </button>
         </div>
-        <span style="font-size:9px;color:#94a3b8;">Accidental Move Protection ON</span>
+
+        <div class="move-target-pills" id="moveTargetPills">
+          <button type="button" class="btn-target-pill" data-target="photo" id="pillTargetPhoto" title="Move Photo Position">
+            <span>🖼️</span> Photo
+          </button>
+          <button type="button" class="btn-target-pill active" data-target="headlineText" id="pillTargetHeadline" title="Move Headline Position">
+            <span>📰</span> Headline
+          </button>
+          <button type="button" class="btn-target-pill" data-target="summaryText" id="pillTargetSummary" title="Move Summary Position">
+            <span>📝</span> Summary
+          </button>
+          <button type="button" class="btn-target-pill" data-target="reporter" id="pillTargetReporter" title="Move Reporter Tagline">
+            <span>🏷️</span> Reporter
+          </button>
+          <button type="button" class="btn-target-pill" data-target="logo" id="pillTargetLogo" title="Move Channel Logo">
+            <span>📺</span> Logo
+          </button>
+        </div>
+
+        <!-- Hidden Compatibility Aliases -->
+        <div style="display:none !important;">
+          <button id="dragPillLock"></button>
+          <button id="dragPillAuto"></button>
+          <button id="dragPillPhoto"></button>
+          <button id="dragPillLogo"></button>
+          <button id="dragPillText"></button>
+          <span id="dragLockStatusIcon"></span>
+          <span id="dragStatusLabel"></span>
+        </div>
       </div>
-      <div class="drag-target-pills">
-        <button id="dragPillLock" type="button" class="btn-tactile drag-pill-btn lock active" style="font-weight:800;">
-          🔒 Lock (Safe Scroll)
-        </button>
-        <button id="dragPillAuto" type="button" class="btn-tactile drag-pill-btn" title="Touch/Drag freely">
-          🔓 Move Mode
-        </button>
-        <button id="dragPillPhoto" type="button" class="btn-tactile drag-pill-btn">📷 Photo</button>
-        <button id="dragPillLogo" type="button" class="btn-tactile drag-pill-btn">🏷️ Logo</button>
-        <button id="dragPillText" type="button" class="btn-tactile drag-pill-btn">✍️ Text</button>
+
+      <div class="move-bar-row-bottom" id="moveNudgeControlsRow">
+        <div class="nudge-status-badge">
+          <span class="nudge-dot"></span>
+          <span style="font-size:11px; color:#94a3b8;">Selected:</span>
+          <span id="nudgeTargetName" style="font-weight:800; color:#38bdf8;">Headline</span>
+          <span id="nudgeCoordsText" class="nudge-coord-pill">(0px, 0px)</span>
+        </div>
+
+        <div class="nudge-action-buttons">
+          <button type="button" class="btn-nudge-dir" id="btnNudgeLeft" title="Nudge Left 5px">⬅️</button>
+          <button type="button" class="btn-nudge-dir" id="btnNudgeUp" title="Nudge Up 5px">⬆️</button>
+          <button type="button" class="btn-nudge-dir" id="btnNudgeDown" title="Nudge Down 5px">⬇️</button>
+          <button type="button" class="btn-nudge-dir" id="btnNudgeRight" title="Nudge Right 5px">➡️</button>
+          <button type="button" class="btn-nudge-reset" id="btnNudgeReset" title="Reset this element position to (0,0)">↺ Reset</button>
+        </div>
       </div>
     </div>
   </section>
@@ -4401,14 +4664,7 @@ service cloud.firestore {
       <button type="button" class="deck-tab-btn" data-tab="export" id="deckTabExport">4. Export</button>
     </div>
 
-    <!-- 🔒 EDIT LOCK BAR (Default ON on mobile to protect scrolling) -->
-    <div class="edit-lock-bar" id="editLockBar">
-      <button type="button" class="btn-edit-lock" id="btnEditLock" title="Toggle Edit Lock">
-        <span id="lblEditLockIcon">🔒</span>
-        <span id="lblEditLockText">Edit Lock: ON</span>
-      </button>
-      <span class="edit-lock-hint" id="editLockHint">Scroll Protected</span>
-    </div>
+
 
       <!-- Hidden Step Indicator Compatibility -->
       <div class="step-progress-row" style="display:none !important;">
@@ -5937,7 +6193,7 @@ service cloud.firestore {
         <span class="dev-badge-icon">⚡</span>
         <span class="dev-title">Developed by <span class="dev-name">Ranju</span></span>
         <span class="dev-sep">•</span>
-        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.4.0</span>
+        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.0</span>
       </div>
       <div class="dev-copyright-text">
         &copy; 2026 Kozhikode Vision News &amp; Entertainment. All Rights Reserved.
@@ -6442,75 +6698,187 @@ service cloud.firestore {
     document.getElementById('btnToStep3').addEventListener('click', () => setStep(3));
     document.getElementById('btnBackToStep2').addEventListener('click', () => setStep(2));
 
-    // ==========================================
-    // DRAG MODE SELECTOR & STATUS (SAFE MOBILE LOCK)
-    // ==========================================
-    const dragPillLock = document.getElementById('dragPillLock');
-    const dragPillAuto = document.getElementById('dragPillAuto');
-    const dragPillPhoto = document.getElementById('dragPillPhoto');
-    const dragPillLogo = document.getElementById('dragPillLogo');
-    const dragPillText = document.getElementById('dragPillText');
-    const dragStatusLabel = document.getElementById('dragStatusLabel');
-    const dragLockStatusIcon = document.getElementById('dragLockStatusIcon');
+    // ==========================================================================
+    // 🌟 STUDIO PRECISION MOVE & NUDGE ENGINE (100% INDEPENDENT MOVEMENT)
+    // ==========================================================================
+    let activeMoveTarget = 'headlineText'; // 'headlineText', 'summaryText', 'reporter', 'photo', 'logo'
+    const btnMoveLock = document.getElementById('btnMoveLock');
+    const btnMoveUnlock = document.getElementById('btnMoveUnlock');
     const canvasQuickLockBadge = document.getElementById('canvasQuickLockBadge');
+    const nudgeTargetName = document.getElementById('nudgeTargetName');
+    const nudgeCoordsText = document.getElementById('nudgeCoordsText');
+    const btnNudgeLeft = document.getElementById('btnNudgeLeft');
+    const btnNudgeUp = document.getElementById('btnNudgeUp');
+    const btnNudgeDown = document.getElementById('btnNudgeDown');
+    const btnNudgeRight = document.getElementById('btnNudgeRight');
+    const btnNudgeReset = document.getElementById('btnNudgeReset');
 
-    function setDragMode(mode, btn, labelText) {
-      dragMode = mode;
-      [dragPillLock, dragPillAuto, dragPillPhoto, dragPillLogo, dragPillText].forEach(b => {
-        if (b) b.classList.remove('active');
-      });
-      if (btn) btn.classList.add('active');
+    function getTargetLabel(target) {
+      switch(target) {
+        case 'photo': return '🖼️ Photo';
+        case 'headlineText': return '📰 Headline';
+        case 'summaryText': return '📝 Summary';
+        case 'reporter': return '🏷️ Reporter';
+        case 'logo': return '📺 Logo';
+        case 'video': return '🎥 Video';
+        case 'tribute': return '🕊️ Tribute';
+        case 'obitText': return '✍️ Details';
+        default: return '📰 Headline';
+      }
+    }
 
-      if (mode === 'lock') {
-        canvas.style.touchAction = 'pan-y'; // Mobile safe scrolling!
-        if (dragLockStatusIcon) dragLockStatusIcon.textContent = '🔒';
-        if (dragStatusLabel) {
-          dragStatusLabel.style.color = '#34d399';
-          dragStatusLabel.textContent = '🔒 Locked (Safe Mobile Scroll)';
-        }
-        if (canvasQuickLockBadge) {
-          canvasQuickLockBadge.textContent = '🔒 Locked';
-          canvasQuickLockBadge.style.background = '#059669';
-          canvasQuickLockBadge.style.borderColor = '#34d399';
-        }
-      } else {
-        canvas.style.touchAction = 'none'; // Drag mode enabled
-        if (dragLockStatusIcon) dragLockStatusIcon.textContent = '🔓';
-        if (dragStatusLabel) {
-          dragStatusLabel.style.color = '#fbbf24';
-          dragStatusLabel.textContent = labelText;
-        }
+    function getTargetCoords(target) {
+      switch(target) {
+        case 'photo': return { x: photoPosX, y: photoPosY };
+        case 'headlineText': return { x: headlineOffsetX, y: headlineOffsetY };
+        case 'summaryText': return { x: summaryOffsetX, y: summaryOffsetY };
+        case 'reporter': return { x: reporterOffsetX, y: reporterOffsetY };
+        case 'logo': return { x: logoPosX, y: logoPosY };
+        case 'video': return { x: videoPosX, y: videoPosY };
+        case 'tribute': return { x: tributePosX, y: tributePosY };
+        case 'obitText': return { x: obitDetailsOffsetX, y: obitDetailsOffsetY };
+        default: return { x: 0, y: 0 };
+      }
+    }
+
+    function updateNudgeCoordsDisplay() {
+      const coords = getTargetCoords(activeMoveTarget);
+      if (nudgeTargetName) nudgeTargetName.textContent = getTargetLabel(activeMoveTarget).replace(/^[^s]+s*/, '');
+      if (nudgeCoordsText) nudgeCoordsText.textContent = '(' + coords.x + 'px, ' + coords.y + 'px)';
+    }
+
+    function setMoveMode(isMove) {
+      dragMode = isMove ? 'move' : 'lock';
+      if (btnMoveLock) btnMoveLock.classList.toggle('active', !isMove);
+      if (btnMoveUnlock) btnMoveUnlock.classList.toggle('active', isMove);
+
+      if (isMove) {
+        canvas.style.touchAction = 'none';
         if (canvasQuickLockBadge) {
           canvasQuickLockBadge.textContent = '🔓 Move Mode';
           canvasQuickLockBadge.style.background = '#d97706';
           canvasQuickLockBadge.style.borderColor = '#fbbf24';
         }
-      }
-      if (typeof showToast === 'function') showToast(labelText);
-    }
-
-    if (dragPillLock) dragPillLock.addEventListener('click', () => setDragMode('lock', dragPillLock, '🔒 Locked (Safe Mobile Scroll)'));
-    if (dragPillAuto) dragPillAuto.addEventListener('click', () => setDragMode('auto', dragPillAuto, '🔓 Move Mode (Touch/Drag)'));
-    if (dragPillPhoto) dragPillPhoto.addEventListener('click', () => setDragMode('photo', dragPillPhoto, '📷 Move Photo'));
-    if (dragPillLogo) dragPillLogo.addEventListener('click', () => setDragMode('logo', dragPillLogo, '🏷️ Move Logo'));
-    if (dragPillText) dragPillText.addEventListener('click', () => setDragMode('text', dragPillText, '✍️ Move Text'));
-
-    if (canvasQuickLockBadge) {
-      canvasQuickLockBadge.addEventListener('click', () => {
-        if (dragMode === 'lock') {
-          setDragMode('auto', dragPillAuto, '🔓 Move Mode (Touch/Drag)');
-        } else {
-          setDragMode('lock', dragPillLock, '🔒 Locked (Safe Mobile Scroll)');
+        updateNudgeCoordsDisplay();
+        if (typeof showToast === 'function') showToast('🔓 Move Mode: ' + getTargetLabel(activeMoveTarget) + ' active');
+      } else {
+        canvas.style.touchAction = 'pan-y'; // Mobile safe scrolling!
+        if (canvasQuickLockBadge) {
+          canvasQuickLockBadge.textContent = '🔒 Locked';
+          canvasQuickLockBadge.style.background = '#059669';
+          canvasQuickLockBadge.style.borderColor = '#34d399';
         }
-      });
+        if (typeof showToast === 'function') showToast('🔒 Canvas Locked (Safe Mobile Scroll)');
+      }
     }
+
+    function setActiveMoveTarget(target) {
+      activeMoveTarget = target;
+      document.querySelectorAll('.btn-target-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-target') === target);
+      });
+      if (dragMode === 'lock') {
+        setMoveMode(true);
+      } else {
+        updateNudgeCoordsDisplay();
+        if (typeof showToast === 'function') showToast('Selected: ' + getTargetLabel(target));
+      }
+    }
+
+    function nudgeTarget(dx, dy) {
+      if (dragMode === 'lock') setMoveMode(true);
+
+      if (activeMoveTarget === 'photo') {
+        photoPosX += dx;
+        photoPosY += dy;
+        const posXRange = document.getElementById('posXRange');
+        const posYRange = document.getElementById('posYRange');
+        const posXVal = document.getElementById('posXVal');
+        const posYVal = document.getElementById('posYVal');
+        if (posXRange) posXRange.value = photoPosX;
+        if (posYRange) posYRange.value = photoPosY;
+        if (posXVal) posXVal.textContent = photoPosX + 'px';
+        if (posYVal) posYVal.textContent = photoPosY + 'px';
+      } else if (activeMoveTarget === 'headlineText') {
+        headlineOffsetX += dx;
+        headlineOffsetY += dy;
+        const headXBadge = document.getElementById('headXValBadge');
+        const headYBadge = document.getElementById('headYValBadge');
+        if (headXBadge) headXBadge.textContent = headlineOffsetX + 'px';
+        if (headYBadge) headYBadge.textContent = headlineOffsetY + 'px';
+      } else if (activeMoveTarget === 'summaryText') {
+        summaryOffsetX += dx;
+        summaryOffsetY += dy;
+        const sumXBadge = document.getElementById('summaryXValBadge') || document.getElementById('textXValBadge');
+        const sumYBadge = document.getElementById('summaryYValBadge') || document.getElementById('textYValBadge');
+        if (sumXBadge) sumXBadge.textContent = summaryOffsetX + 'px';
+        if (sumYBadge) sumYBadge.textContent = summaryOffsetY + 'px';
+      } else if (activeMoveTarget === 'reporter') {
+        reporterOffsetX += dx;
+        reporterOffsetY += dy;
+        const repXBadge = document.getElementById('repXValBadge');
+        const repYBadge = document.getElementById('repYValBadge');
+        if (repXBadge) repXBadge.textContent = reporterOffsetX + 'px';
+        if (repYBadge) repYBadge.textContent = reporterOffsetY + 'px';
+      } else if (activeMoveTarget === 'logo') {
+        logoPosX += dx;
+        logoPosY += dy;
+        const logoXRange = document.getElementById('logoXRange');
+        const logoYRange = document.getElementById('logoYRange');
+        const logoXVal = document.getElementById('logoXVal');
+        const logoYVal = document.getElementById('logoYVal');
+        if (logoXRange) logoXRange.value = logoPosX;
+        if (logoYRange) logoYRange.value = logoPosY;
+        if (logoXVal) logoXVal.textContent = logoPosX + 'px';
+        if (logoYVal) logoYVal.textContent = logoPosY + 'px';
+      }
+
+      updateNudgeCoordsDisplay();
+      renderCard();
+    }
+
+    function resetTargetOffset() {
+      if (activeMoveTarget === 'photo') {
+        photoPosX = 0; photoPosY = 0;
+      } else if (activeMoveTarget === 'headlineText') {
+        headlineOffsetX = 0; headlineOffsetY = 0;
+      } else if (activeMoveTarget === 'summaryText') {
+        summaryOffsetX = 0; summaryOffsetY = 0;
+      } else if (activeMoveTarget === 'reporter') {
+        reporterOffsetX = 0; reporterOffsetY = 0;
+      } else if (activeMoveTarget === 'logo') {
+        logoPosX = 0; logoPosY = 0;
+      }
+      updateNudgeCoordsDisplay();
+      renderCard();
+      if (typeof showToast === 'function') {
+        showToast('↺ ' + getTargetLabel(activeMoveTarget) + ' position reset to (0,0)');
+      }
+    }
+
+    if (btnMoveLock) btnMoveLock.addEventListener('click', () => setMoveMode(false));
+    if (btnMoveUnlock) btnMoveUnlock.addEventListener('click', () => setMoveMode(true));
+    if (canvasQuickLockBadge) {
+      canvasQuickLockBadge.addEventListener('click', () => setMoveMode(dragMode === 'lock'));
+    }
+
+    document.querySelectorAll('.btn-target-pill').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const target = this.getAttribute('data-target');
+        if (target) setActiveMoveTarget(target);
+      });
+    });
+
+    if (btnNudgeLeft) btnNudgeLeft.addEventListener('click', () => nudgeTarget(-5, 0));
+    if (btnNudgeRight) btnNudgeRight.addEventListener('click', () => nudgeTarget(5, 0));
+    if (btnNudgeUp) btnNudgeUp.addEventListener('click', () => nudgeTarget(0, -5));
+    if (btnNudgeDown) btnNudgeDown.addEventListener('click', () => nudgeTarget(0, 5));
+    if (btnNudgeReset) btnNudgeReset.addEventListener('click', () => resetTargetOffset());
 
     // Initialize in Safe Lock Mode on load
     if (canvas) canvas.style.touchAction = 'pan-y';
 
-    // ==========================================
-    // INTERACTIVE TOUCH & MOUSE DRAGGING ON CANVAS
-    // ==========================================
+    // Touch & Mouse Canvas Coordinates
     function getCanvasCoordinates(e) {
       const rect = canvas.getBoundingClientRect();
       let clientX, clientY;
@@ -6530,12 +6898,7 @@ service cloud.firestore {
     }
 
     function onPointerDown(e) {
-      // SAFE MOBILE LOCK: If locked, NEVER move elements and do NOT prevent default scroll!
-      if (dragMode === 'lock') {
-        isDragging = false;
-        dragTarget = null;
-        return;
-      }
+      if (dragMode === 'lock') return; // Safe mobile scrolling!
 
       const pos = getCanvasCoordinates(e);
       dragStartX = pos.x;
@@ -6556,146 +6919,11 @@ service cloud.firestore {
       initTribY = tributePosY;
       initObitTextX = obitDetailsOffsetX;
       initObitTextY = obitDetailsOffsetY;
-      initFrameX = obitFramePosX;
-      initFrameY = obitFramePosY;
       initVideoX = videoPosX;
       initVideoY = videoPosY;
 
-      if (dragMode === 'auto') {
-        const lb = logoCalculatedBounds;
-        const pad = 40;
-        // 1. Logo Hit Test
-        if (pos.x >= lb.x - pad && pos.x <= lb.x + lb.w + pad &&
-            pos.y >= lb.y - pad && pos.y <= lb.y + lb.h + pad) {
-          dragTarget = 'logo';
-          dragStatusLabel.textContent = '🏷️ Moving Logo';
-        }
-        // 2. Obituary Mode Hit Test
-        else if (cardType === 'obituary') {
-          // Tribute Title ("ആദരാഞ്ജലികൾ"): Top Area
-          if (pos.y <= canvas.height * 0.24 + tributePosY + 30) {
-            dragTarget = 'tribute';
-            dragStatusLabel.textContent = '✍️ Moving Tribute Title';
-          }
-          // Deceased Details (Name, Age, Place, Date, Funeral, Message): Below the frame
-          else if (pos.y >= canvas.height * 0.48) {
-            dragTarget = 'obitText';
-            dragStatusLabel.textContent = '✍️ Moving Obituary Details';
-          }
-          // Photo inside frame
-          else {
-            dragTarget = 'photo';
-            dragStatusLabel.textContent = '📷 Moving Photo';
-          }
-        }
-        // 2b. Video Mode Hit Test
-        else if (cardType === 'video') {
-          if (window.reporterBounds && pos.y >= window.reporterBounds.y1 - 15 && pos.y <= window.reporterBounds.y2 + 15) {
-            dragTarget = 'reporter';
-            dragStatusLabel.textContent = '🏷️ Moving Reporter Tagline';
-          } else if (window.summaryBounds && pos.y >= window.summaryBounds.y1 - 15 && pos.y <= window.summaryBounds.y2 + 20) {
-            dragTarget = 'summaryText';
-            dragStatusLabel.textContent = '📄 Moving Summary Text';
-          } else if (window.headlineBounds && pos.y >= window.headlineBounds.y1 - 25 && pos.y <= window.headlineBounds.y2 + 20) {
-            dragTarget = 'headlineText';
-            dragStatusLabel.textContent = '📰 Moving Headline Text';
-          } else if (pos.y >= canvas.height * 0.55) {
-            dragTarget = 'headlineText';
-            dragStatusLabel.textContent = '📰 Moving Headline Text';
-          } else {
-            dragTarget = 'video';
-            dragStatusLabel.textContent = '🎥 Moving Video Frame';
-          }
-        }
-        // 2c. Text-Only Mode Hit Test
-        else if (cardType === 'text') {
-          if (window.reporterBounds && pos.y >= window.reporterBounds.y1 - 15 && pos.y <= window.reporterBounds.y2 + 15) {
-            dragTarget = 'reporter';
-            dragStatusLabel.textContent = '🏷️ Moving Reporter Tagline';
-          } else if (window.summaryBounds && pos.y >= window.summaryBounds.y1 - 20 && pos.y <= window.summaryBounds.y2 + 20) {
-            dragTarget = 'summaryText';
-            dragStatusLabel.textContent = '📄 Moving Summary Text';
-          } else if (window.headlineBounds && pos.y >= window.headlineBounds.y1 - 25 && pos.y <= window.headlineBounds.y2 + 20) {
-            dragTarget = 'headlineText';
-            dragStatusLabel.textContent = '📰 Moving Headline Text';
-          } else if (pos.y >= canvas.height * 0.55) {
-            dragTarget = 'summaryText';
-            dragStatusLabel.textContent = '📄 Moving Summary Text';
-          } else {
-            dragTarget = 'headlineText';
-            dragStatusLabel.textContent = '📰 Moving Headline Text';
-          }
-        }
-        // 3. News Mode Hit Test (Using precise bounding boxes!)
-        else {
-          if (window.reporterBounds && pos.y >= window.reporterBounds.y1 - 15 && pos.y <= window.reporterBounds.y2 + 15) {
-            dragTarget = 'reporter';
-            dragStatusLabel.textContent = '🏷️ Moving Reporter Tagline';
-          } else if (window.summaryBounds && pos.y >= window.summaryBounds.y1 - 12 && pos.y <= window.summaryBounds.y2 + 20) {
-            dragTarget = 'summaryText';
-            dragStatusLabel.textContent = '📄 Moving Summary Text';
-          } else if (window.headlineBounds && pos.y >= window.headlineBounds.y1 - 25 && pos.y <= window.headlineBounds.y2 + 15) {
-            dragTarget = 'headlineText';
-            dragStatusLabel.textContent = '📰 Moving Headline Text';
-          } else {
-            // Fallback estimation
-            const headTop = window.headlineBounds ? window.headlineBounds.y1 : (canvas.height * 0.52 + headlineOffsetY);
-            const summaryEstimatedTop = window.summaryBounds ? window.summaryBounds.y1 : (canvas.height * 0.70 + summaryOffsetY);
-            if (pos.y >= canvas.height * 0.90 && reporterText) {
-              dragTarget = 'reporter';
-              dragStatusLabel.textContent = '🏷️ Moving Reporter Tagline';
-            } else if (pos.y >= summaryEstimatedTop - 20) {
-              dragTarget = 'summaryText';
-              dragStatusLabel.textContent = '📄 Moving Summary Text';
-            } else if (pos.y >= headTop - 50 || pos.y >= canvas.height * 0.45) {
-              dragTarget = 'headlineText';
-              dragStatusLabel.textContent = '📰 Moving Headline Text';
-            } else {
-              dragTarget = 'photo';
-              dragStatusLabel.textContent = '📷 Moving Photo';
-            }
-          }
-        }
-      } else {
-        // Specific mode chosen from toolbar pills
-        if (dragMode === 'text') {
-          if (cardType === 'obituary') {
-            if (pos.y <= canvas.height * 0.28) {
-              dragTarget = 'tribute';
-              dragStatusLabel.textContent = '✍️ Move Title';
-            } else {
-              dragTarget = 'obitText';
-              dragStatusLabel.textContent = '✍️ Move Details';
-            }
-          } else {
-            // Smart hit-testing between Reporter Byline, Summary, and Headline
-            if (window.reporterBounds && pos.y >= window.reporterBounds.y1 - 15 && pos.y <= window.reporterBounds.y2 + 15) {
-              dragTarget = 'reporter';
-              dragStatusLabel.textContent = '🏷️ Move Reporter Tagline';
-            } else if (window.summaryBounds && pos.y >= window.summaryBounds.y1 - 15 && pos.y <= window.summaryBounds.y2 + 20) {
-              dragTarget = 'summaryText';
-              dragStatusLabel.textContent = '📄 Move Summary Text';
-            } else if (window.headlineBounds && pos.y >= window.headlineBounds.y1 - 25 && pos.y <= window.headlineBounds.y2 + 15) {
-              dragTarget = 'headlineText';
-              dragStatusLabel.textContent = '📰 Move Headline Text';
-            } else {
-              const midSplit = window.summaryBounds ? window.summaryBounds.y1 : (canvas.height * 0.68);
-              if (pos.y >= canvas.height * 0.90 && reporterText) {
-                dragTarget = 'reporter';
-                dragStatusLabel.textContent = '🏷️ Move Reporter Tagline';
-              } else if (pos.y >= midSplit - 15) {
-                dragTarget = 'summaryText';
-                dragStatusLabel.textContent = '📄 Move Summary Text';
-              } else {
-                dragTarget = 'headlineText';
-                dragStatusLabel.textContent = '📰 Move Headline Text';
-              }
-            }
-          }
-        } else {
-          dragTarget = dragMode;
-        }
-      }
+      // Assign strictly to the chosen target - 100% independent!
+      dragTarget = activeMoveTarget;
 
       if (e.cancelable) e.preventDefault();
     }
@@ -6705,21 +6933,6 @@ service cloud.firestore {
       const pos = getCanvasCoordinates(e);
       const deltaX = pos.x - dragStartX;
       const deltaY = pos.y - dragStartY;
-
-      if (dragTarget === 'video' || (dragTarget === 'photo' && cardType === 'video')) {
-        videoPosX = Math.round(initVideoX + deltaX);
-        videoPosY = Math.round(initVideoY + deltaY);
-        const posXRange = document.getElementById('videoPosXRange');
-        const posYRange = document.getElementById('videoPosYRange');
-        const posXVal = document.getElementById('videoPosXVal');
-        const posYVal = document.getElementById('videoPosYVal');
-        if (posXRange) posXRange.value = videoPosX;
-        if (posYRange) posYRange.value = videoPosY;
-        if (posXVal) posXVal.textContent = videoPosX + 'px';
-        if (posYVal) posYVal.textContent = videoPosY + 'px';
-        renderCard();
-        return;
-      }
 
       if (dragTarget === 'photo') {
         photoPosX = Math.round(initPhotoX + deltaX);
@@ -6732,35 +6945,9 @@ service cloud.firestore {
         if (posYRange) posYRange.value = photoPosY;
         if (posXVal) posXVal.textContent = photoPosX + 'px';
         if (posYVal) posYVal.textContent = photoPosY + 'px';
-      } else if (dragTarget === 'logo') {
-        logoPosX = Math.round(initLogoX + deltaX);
-        logoPosY = Math.round(initLogoY + deltaY);
-        const logoXRange = document.getElementById('logoXRange');
-        const logoYRange = document.getElementById('logoYRange');
-        const logoXVal = document.getElementById('logoXVal');
-        const logoYVal = document.getElementById('logoYVal');
-        if (logoXRange) logoXRange.value = logoPosX;
-        if (logoYRange) logoYRange.value = logoPosY;
-        if (logoXVal) logoXVal.textContent = logoPosX + 'px';
-        if (logoYVal) logoYVal.textContent = logoPosY + 'px';
-      } else if (dragTarget === 'tribute') {
-        tributePosX = Math.round(initTribX + deltaX);
-        tributePosY = Math.round(initTribY + deltaY);
-        const tributeYRange = document.getElementById('tributeYRange');
-        const tributeYVal = document.getElementById('tributeYVal');
-        if (tributeYRange) tributeYRange.value = tributePosY;
-        if (tributeYVal) tributeYVal.textContent = tributePosY + 'px';
-      } else if (dragTarget === 'headlineText' || dragTarget === 'text') {
+      } else if (dragTarget === 'headlineText') {
         headlineOffsetX = Math.round(initTextX + deltaX);
         headlineOffsetY = Math.round(initTextY + deltaY);
-        const headYRange = document.getElementById('headYRange');
-        const headYVal = document.getElementById('headYVal');
-        const headXRange = document.getElementById('headXRange');
-        const headXVal = document.getElementById('headXVal');
-        if (headYRange) headYRange.value = headlineOffsetY;
-        if (headYVal) headYVal.textContent = headlineOffsetY + 'px';
-        if (headXRange) headXRange.value = headlineOffsetX;
-        if (headXVal) headXVal.textContent = headlineOffsetX + 'px';
         const headXBadge = document.getElementById('headXValBadge');
         const headYBadge = document.getElementById('headYValBadge');
         if (headXBadge) headXBadge.textContent = headlineOffsetX + 'px';
@@ -6768,14 +6955,6 @@ service cloud.firestore {
       } else if (dragTarget === 'summaryText') {
         summaryOffsetX = Math.round(initSummaryX + deltaX);
         summaryOffsetY = Math.round(initSummaryY + deltaY);
-        const sumYRange = document.getElementById('summaryYRange');
-        const sumYVal = document.getElementById('summaryYVal');
-        const sumXRange = document.getElementById('summaryXRange');
-        const sumXVal = document.getElementById('summaryXVal');
-        if (sumYRange) sumYRange.value = summaryOffsetY;
-        if (sumYVal) sumYVal.textContent = summaryOffsetY + 'px';
-        if (sumXRange) sumXRange.value = summaryOffsetX;
-        if (sumXVal) sumXVal.textContent = summaryOffsetX + 'px';
         const sumXBadge = document.getElementById('summaryXValBadge') || document.getElementById('textXValBadge');
         const sumYBadge = document.getElementById('summaryYValBadge') || document.getElementById('textYValBadge');
         if (sumXBadge) sumXBadge.textContent = summaryOffsetX + 'px';
@@ -6787,26 +6966,29 @@ service cloud.firestore {
         const repYBadge = document.getElementById('repYValBadge');
         if (repXBadge) repXBadge.textContent = reporterOffsetX + 'px';
         if (repYBadge) repYBadge.textContent = reporterOffsetY + 'px';
+      } else if (dragTarget === 'logo') {
+        logoPosX = Math.round(initLogoX + deltaX);
+        logoPosY = Math.round(initLogoY + deltaY);
+        const logoXRange = document.getElementById('logoXRange');
+        const logoYRange = document.getElementById('logoYRange');
+        const logoXVal = document.getElementById('logoXVal');
+        const logoYVal = document.getElementById('logoYVal');
+        if (logoXRange) logoXRange.value = logoPosX;
+        if (logoYRange) logoYRange.value = logoPosY;
+        if (logoXVal) logoXVal.textContent = logoPosX + 'px';
+        if (logoYVal) logoYVal.textContent = logoPosY + 'px';
+      } else if (dragTarget === 'video') {
+        videoPosX = Math.round(initVideoX + deltaX);
+        videoPosY = Math.round(initVideoY + deltaY);
+      } else if (dragTarget === 'tribute') {
+        tributePosX = Math.round(initTribX + deltaX);
+        tributePosY = Math.round(initTribY + deltaY);
       } else if (dragTarget === 'obitText') {
         obitDetailsOffsetX = Math.round(initObitTextX + deltaX);
         obitDetailsOffsetY = Math.round(initObitTextY + deltaY);
-        const obitDetailsYRange = document.getElementById('obitDetailsYRange');
-        const obitDetailsYVal = document.getElementById('obitDetailsYVal');
-        if (obitDetailsYRange) obitDetailsYRange.value = obitDetailsOffsetY;
-        if (obitDetailsYVal) obitDetailsYVal.textContent = obitDetailsOffsetY + 'px';
-      } else if (dragTarget === 'frame') {
-        obitFramePosX = Math.round(initFrameX + deltaX);
-        obitFramePosY = Math.round(initFrameY + deltaY);
-        const frameXRange = document.getElementById('frameXRange');
-        const frameYRange = document.getElementById('frameYRange');
-        const frameXVal = document.getElementById('frameXVal');
-        const frameYVal = document.getElementById('frameYVal');
-        if (frameXRange) frameXRange.value = obitFramePosX;
-        if (frameYRange) frameYRange.value = obitFramePosY;
-        if (frameXVal) frameXVal.textContent = obitFramePosX + 'px';
-        if (frameYVal) frameYVal.textContent = obitFramePosY + 'px';
       }
 
+      updateNudgeCoordsDisplay();
       renderCard();
       if (e.cancelable) e.preventDefault();
     }
@@ -6815,9 +6997,7 @@ service cloud.firestore {
       if (isDragging) {
         isDragging = false;
         dragTarget = null;
-        if (dragMode === 'auto') {
-          dragStatusLabel.textContent = 'Auto Detect';
-        }
+        updateNudgeCoordsDisplay();
       }
     }
 
@@ -10025,7 +10205,7 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      const badgeY = 95 + headlineOffsetY;
+      const badgeY = 95;
       const displayDate = '📅 ' + (cardDateText || getSystemFormattedDate());
       ctx.font = '700 21px "Anek Malayalam", sans-serif';
       const quoteBadgeText = '💬 ' + (punchlineText || 'പ്രസ്താവന');
@@ -10046,13 +10226,14 @@ service cloud.firestore {
       ctx.save();
       ctx.font = '900 170px Georgia, serif';
       ctx.fillStyle = 'rgba(245, 158, 11, 0.20)';
-      ctx.fillText('“', 45 + headlineOffsetX, H * 0.36 + headlineOffsetY);
+      ctx.fillText('“', 45, H * 0.36);
       ctx.restore();
 
       ctx.font = '800 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const maxTextW = W - 120;
       const startX = 60 + headlineOffsetX;
-      const quoteStartY = Math.max(260, Math.floor(H * 0.33)) + headlineOffsetY;
+      const baseQuoteStartY = Math.max(260, Math.floor(H * 0.33));
+      const quoteStartY = baseQuoteStartY + headlineOffsetY;
       const hlLineH = headlineFontSize * headlineLineHeightMult;
       const rawHL = (headlineText || 'പ്രസ്താവനയുടെ ഉള്ളടക്കം ഇവിടെ നൽകാം...').replace(/^["“]+|["”]+$/g, '').trim();
       const fullQuoteText = '“' + rawHL + '”';
@@ -10078,7 +10259,9 @@ service cloud.firestore {
 
       if (summaryText || reporterText) {
         const sumLineH = summaryFontSize * summaryLineHeightMult;
-        const attrY = curHY + 25 + summaryOffsetY;
+        const summaryX = 85 + summaryOffsetX;
+        const baseAttrY = baseQuoteStartY + (Math.max(1, hlLines.length) * hlLineH) + 25;
+        const attrY = baseAttrY + summaryOffsetY;
         ctx.font = '600 ' + summaryFontSize + 'px "' + selectedSummaryFont + '", "Anek Malayalam", sans-serif';
         const smLines = getHeadlineLines(ctx, summaryText, maxTextW, summaryMaxLines);
 
@@ -10090,8 +10273,8 @@ service cloud.firestore {
         let curSY = attrY;
         for (let i = 0; i < smLines.length; i++) {
           const lw = ctx.measureText(smLines[i]).width;
-          const lx = (summaryAlign === 'center') ? (startX + (maxTextW - lw)/2) :
-                     (summaryAlign === 'right') ? (startX + (maxTextW - lw)) : (startX + 40);
+          const lx = (summaryAlign === 'center') ? (summaryX + (maxTextW - lw)/2) :
+                     (summaryAlign === 'right') ? (summaryX + (maxTextW - lw)) : summaryX;
           ctx.fillText(smLines[i], lx, curSY);
           curSY += sumLineH;
         }
@@ -10158,10 +10341,11 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      const strapY = (H * 0.54) + headlineOffsetY;
+      // Broadcast Breaking News Strap (Fixed baseline position)
+      const strapY = Math.floor(H * 0.54);
       const strapH = 50;
       const strapW = Math.min(380, W - 120);
-      const strapX = 50 + headlineOffsetX;
+      const strapX = 50;
 
       ctx.save();
       ctx.shadowColor = 'rgba(0, 0, 0, 0.9)';
@@ -10204,10 +10388,12 @@ service cloud.firestore {
       const metaStr = '📅 ' + (cardDateText || getSystemFormattedDate()) + (locationText ? ('  |  📍 ' + locationText) : '');
       ctx.fillText(metaStr, strapX + strapW + 16, strapY + 34);
 
+      // Main Headline (100% independent - moving headline never moves summary or card!)
       ctx.font = '900 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const textStartX = 55 + headlineOffsetX;
       const maxTextW = W - 110;
-      const hlY = strapY + strapH + 28 + headlineFontSize * 0.8;
+      const baseHlY = strapY + strapH + 28 + headlineFontSize * 0.8;
+      const hlY = baseHlY + headlineOffsetY;
       const hlLineH = headlineFontSize * headlineLineHeightMult;
       const hlLines = getHeadlineLines(ctx, headlineText || 'ബ്രേക്കിംഗ് ന്യൂസ് തലക്കെട്ട് ഇവിടെ നൽകാം', maxTextW, 4);
 
@@ -10227,14 +10413,17 @@ service cloud.firestore {
       ctx.shadowColor = 'transparent';
 
       window.headlineBounds = {
-        y1: strapY,
+        y1: hlY - headlineFontSize,
         y2: curHY
       };
 
+      // Summary Text (100% independent - derived from baseHlY without headlineOffsetY)
       if (summaryText) {
         ctx.font = '600 ' + summaryFontSize + 'px "' + selectedSummaryFont + '", "Anek Malayalam", sans-serif';
         const sumLineH = summaryFontSize * summaryLineHeightMult;
-        const sumY = curHY + 16 + summaryOffsetY;
+        const summaryX = 55 + summaryOffsetX;
+        const baseSumY = baseHlY + (Math.max(1, hlLines.length) * hlLineH) + 16;
+        const sumY = baseSumY + summaryOffsetY;
         const smLines = getHeadlineLines(ctx, summaryText, maxTextW, summaryMaxLines);
 
         ctx.fillStyle = summaryTextColor || '#f8fafc';
@@ -10243,8 +10432,8 @@ service cloud.firestore {
         let curSY = sumY;
         for (let i = 0; i < smLines.length; i++) {
           const lw = ctx.measureText(smLines[i]).width;
-          const lx = (summaryAlign === 'center') ? (textStartX + (maxTextW - lw)/2) :
-                     (summaryAlign === 'right') ? (textStartX + (maxTextW - lw)) : textStartX;
+          const lx = (summaryAlign === 'center') ? (summaryX + (maxTextW - lw)/2) :
+                     (summaryAlign === 'right') ? (summaryX + (maxTextW - lw)) : summaryX;
           ctx.fillText(smLines[i], lx, curSY);
           curSY += sumLineH;
         }
@@ -10478,7 +10667,7 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      const tagY = (H * 0.53) + headlineOffsetY;
+      const tagY = Math.floor(H * 0.53);
       const catText = '✦ ' + (punchlineText || 'പ്രത്യേകം') + '  |  ' + (cardDateText || getSystemFormattedDate());
       ctx.font = '700 19px "Anek Malayalam", sans-serif';
       const catW = ctx.measureText(catText).width + 26;
@@ -10506,7 +10695,8 @@ service cloud.firestore {
       ctx.font = '800 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const maxTextW = W - 120;
       const textStartX = 60 + headlineOffsetX;
-      const hlY = tagY + 45 + headlineFontSize;
+      const baseHlY = tagY + 45 + headlineFontSize;
+      const hlY = baseHlY + headlineOffsetY;
       const hlLineH = headlineFontSize * headlineLineHeightMult;
       const hlLines = getHeadlineLines(ctx, headlineText || 'മിനിമൽ എഡിറ്റോറിയൽ തലക്കെട്ട്', maxTextW, 4);
 
@@ -10525,13 +10715,15 @@ service cloud.firestore {
       if (summaryText) {
         ctx.font = '400 ' + summaryFontSize + 'px "' + selectedSummaryFont + '", "Anek Malayalam", sans-serif';
         const sumLineH = summaryFontSize * summaryLineHeightMult;
-        const sumY = curHY + 16 + summaryOffsetY;
+        const summaryX = 60 + summaryOffsetX;
+        const baseSumY = baseHlY + (Math.max(1, hlLines.length) * hlLineH) + 16;
+        const sumY = baseSumY + summaryOffsetY;
         const smLines = getHeadlineLines(ctx, summaryText, maxTextW, summaryMaxLines);
         ctx.fillStyle = summaryTextColor || '#cbd5e1';
         let curSY = sumY;
         for (let i = 0; i < smLines.length; i++) {
           const lw = ctx.measureText(smLines[i]).width;
-          const lx = (summaryAlign === 'center') ? (textStartX + (maxTextW - lw)/2) :
+          const lx = (summaryAlign === 'center') ? (summaryX + (maxTextW - lw)/2) :
                      (summaryAlign === 'right') ? (textStartX + (maxTextW - lw)) : textStartX;
           ctx.fillText(smLines[i], lx, curSY);
           curSY += sumLineH;
@@ -10587,7 +10779,7 @@ service cloud.firestore {
       drawSelectivePrivacyMask(W, H);
 
       const cardX = 40 + headlineOffsetX;
-      const cardY = (H * 0.48) + headlineOffsetY;
+      const cardY = Math.floor(H * 0.48);
       const cardW = W - 80;
       const cardH = (H * 0.45);
       const cardR = 18;
@@ -10639,8 +10831,9 @@ service cloud.firestore {
 
       ctx.font = '800 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const innerW = cardW - 48;
-      const textStartX = cardX + 24;
-      const hlY = badgeY + 28 + headlineFontSize * 0.85;
+      const textStartX = cardX + 24 + headlineOffsetX;
+      const baseHlY = badgeY + 28 + headlineFontSize * 0.85;
+      const hlY = baseHlY + headlineOffsetY;
       const hlLineH = headlineFontSize * headlineLineHeightMult;
       const hlLines = getHeadlineLines(ctx, headlineText || 'മാഗസിൻ ഫീച്ചർ തലക്കെട്ട്', innerW, 3);
 
@@ -10662,14 +10855,16 @@ service cloud.firestore {
       if (summaryText) {
         ctx.font = '500 ' + summaryFontSize + 'px "' + selectedSummaryFont + '", sans-serif';
         const sumLineH = summaryFontSize * summaryLineHeightMult;
-        const sumY = curHY + 14 + summaryOffsetY;
+        const summaryX = cardX + 24 + summaryOffsetX;
+        const baseSumY = baseHlY + (Math.max(1, hlLines.length) * hlLineH) + 14;
+        const sumY = baseSumY + summaryOffsetY;
         const smLines = getHeadlineLines(ctx, summaryText, innerW, summaryMaxLines);
         ctx.fillStyle = summaryTextColor || '#e2e8f0';
         let curSY = sumY;
         for (let i = 0; i < smLines.length; i++) {
           const lw = ctx.measureText(smLines[i]).width;
-          const lx = (summaryAlign === 'center') ? (textStartX + (innerW - lw)/2) :
-                     (summaryAlign === 'right') ? (textStartX + (innerW - lw)) : textStartX;
+          const lx = (summaryAlign === 'center') ? (summaryX + (innerW - lw)/2) :
+                     (summaryAlign === 'right') ? (summaryX + (innerW - lw)) : summaryX;
           ctx.fillText(smLines[i], lx, curSY);
           curSY += sumLineH;
         }
@@ -10715,7 +10910,7 @@ service cloud.firestore {
 
       drawSelectivePrivacyMask(W, H);
 
-      const deskY = 70 + headlineOffsetY;
+      const deskY = 70;
       ctx.font = '800 21px "Anek Malayalam", sans-serif';
       ctx.fillStyle = '#38bdf8';
       ctx.fillText('🔍 KOZHIKODE VISION FACT CHECK DESK', 50 + headlineOffsetX, deskY);
@@ -10801,7 +10996,9 @@ service cloud.firestore {
 
       window.headlineBounds = { y1: box1Y, y2: box1Y + box1H };
 
-      const box2Y = box1Y + box1H + 28 + summaryOffsetY;
+      const baseBox2Y = 170 + box1H + 28;
+      const box2X = 50 + summaryOffsetX;
+      const box2Y = baseBox2Y + summaryOffsetY;
       const box2H = Math.max(180, Math.floor(H * 0.32));
 
       ctx.save();
@@ -10809,24 +11006,24 @@ service cloud.firestore {
       ctx.strokeStyle = '#10b981';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.roundRect(box1X, box2Y, boxW, box2H, 12);
+      ctx.roundRect(box2X, box2Y, boxW, box2H, 12);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = '#10b981';
       ctx.beginPath();
-      ctx.roundRect(box1X + 16, box2Y - 14, 240, 28, 6);
+      ctx.roundRect(box2X + 16, box2Y - 14, 240, 28, 6);
       ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.font = '800 16px "Anek Malayalam", sans-serif';
-      ctx.fillText('🔍 യഥാർത്ഥ വസ്തുത (VERIFIED FACT)', box1X + 26, box2Y + 5);
+      ctx.fillText('🔍 യഥാർത്ഥ വസ്തുത (VERIFIED FACT)', box2X + 26, box2Y + 5);
 
       ctx.font = '600 ' + summaryFontSize + 'px "' + selectedSummaryFont + '", sans-serif';
       const factLines = getHeadlineLines(ctx, summaryText || 'വസ്തുതാ പരിശോധനയിൽ കണ്ടെത്തിയ വിവരങ്ങൾ ഇവിടെ ചേർക്കുക...', boxW - 36, summaryMaxLines);
       ctx.fillStyle = '#d1fae5';
       let fY = box2Y + 45;
       for (let i = 0; i < factLines.length; i++) {
-        ctx.fillText(factLines[i], box1X + 18, fY);
+        ctx.fillText(factLines[i], box2X + 18, fY);
         fY += summaryFontSize * summaryLineHeightMult;
       }
       ctx.restore();
@@ -11089,7 +11286,8 @@ service cloud.firestore {
         }
 
         // DATE BADGE IN PLACE OF CATEGORY
-        const badgeY = (isDuo ? Math.max(240, Math.floor(H * 0.22)) : (H * 0.58)) + headlineOffsetY;
+        const baseBadgeY = (isDuo ? Math.max(240, Math.floor(H * 0.22)) : (H * 0.58));
+        const badgeY = baseBadgeY;
         ctx.font = 'bold 24px "Anek Malayalam", sans-serif';
         const displayDate = '📅 ' + (cardDateText || getSystemFormattedDate());
         const badgeMetrics = ctx.measureText(displayDate);
@@ -11123,7 +11321,6 @@ service cloud.firestore {
         ctx.font = '800 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
         const textStartX = 72 + headlineOffsetX;
         const maxTextWidth = W - 144;
-        const baseBadgeY = (isDuo ? Math.max(240, Math.floor(H * 0.22)) : (H * 0.58));
         const baseHeadlineY = baseBadgeY + 34 + headlineFontSize;
         const headlineY = baseHeadlineY + headlineOffsetY;
         const headlineLineHeight = headlineFontSize * headlineLineHeightMult;
@@ -14553,7 +14750,7 @@ service cloud.firestore {
     const lblEditLockText = document.getElementById('lblEditLockText');
     const editLockHint = document.getElementById('editLockHint');
 
-    let isControlsLocked = window.innerWidth < 768; // Default ON on mobile
+    let isControlsLocked = false; // Default ON on mobile
     if (inspectorDeck) {
       inspectorDeck.classList.toggle('edit-locked', isControlsLocked);
       if (btnEditLock) {
