@@ -10,12 +10,12 @@
   <meta http-equiv="Expires" content="0">
   <script>
     // === AUTO-UPDATE & PWA ENGINE v8.4.0 ===
-    var KV_LATEST_BUILD = '8.5.7';
+    var KV_LATEST_BUILD = '8.5.8';
     (function() {
       try {
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js?v=8.5.7').then(function(reg) {
+            navigator.serviceWorker.register('sw.js?v=8.5.8').then(function(reg) {
               console.log('KV PWA ServiceWorker active');
             }).catch(function(err) {
               console.log('SW registration note:', err);
@@ -39,13 +39,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KV News Studio">
-  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=8.5.7">
-  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=8.5.7">
-  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=8.5.7">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=8.5.7">
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=8.5.7">
-  <link rel="shortcut icon" type="image/png" href="favicon.png?v=8.5.7">
-  <link rel="apple-touch-icon" href="favicon.png?v=8.5.7">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=8.5.8">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=8.5.8">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=8.5.8">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=8.5.8">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=8.5.8">
+  <link rel="shortcut icon" type="image/png" href="favicon.png?v=8.5.8">
+  <link rel="apple-touch-icon" href="favicon.png?v=8.5.8">
 
   <!-- Google Fonts for Malayalam -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -6261,7 +6261,7 @@ service cloud.firestore {
         <span class="dev-badge-icon">⚡</span>
         <span class="dev-title">Developed by <span class="dev-name">Ranju</span></span>
         <span class="dev-sep">•</span>
-        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.7</span>
+        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.8</span>
       </div>
       <div class="dev-copyright-text">
         &copy; 2026 Kozhikode Vision News &amp; Entertainment. All Rights Reserved.
@@ -6675,6 +6675,73 @@ service cloud.firestore {
       const m = months[now.getMonth()];
       const y = now.getFullYear();
       return d + ' ' + m + ' ' + y;
+    }
+
+    // Broadcast-grade Vector Calendar Icon (replaces 📅 emoji which shows fake "17" on Android/iOS/Windows!)
+    function drawCleanCalendarIcon(targetCtx, x, baselineY, size, color) {
+      const s = size || 20;
+      const topY = baselineY - s + Math.round(s * 0.14);
+      targetCtx.save();
+      targetCtx.strokeStyle = color || '#ffffff';
+      targetCtx.fillStyle = color || '#ffffff';
+      targetCtx.lineWidth = Math.max(1.8, s * 0.095);
+      targetCtx.lineCap = 'round';
+      targetCtx.lineJoin = 'round';
+
+      const bodyY = topY + s * 0.16;
+      const bodyH = s * 0.80;
+      const r = Math.max(2, s * 0.16);
+      targetCtx.beginPath();
+      targetCtx.roundRect(x, bodyY, s, bodyH, r);
+      targetCtx.stroke();
+
+      // Solid top header band
+      targetCtx.beginPath();
+      targetCtx.roundRect(x, bodyY, s, bodyH * 0.30, [r, r, 0, 0]);
+      targetCtx.fill();
+
+      // Two top calendar binding rings
+      targetCtx.beginPath();
+      targetCtx.moveTo(x + s * 0.28, topY);
+      targetCtx.lineTo(x + s * 0.28, bodyY + s * 0.12);
+      targetCtx.moveTo(x + s * 0.72, topY);
+      targetCtx.lineTo(x + s * 0.72, bodyY + s * 0.12);
+      targetCtx.stroke();
+
+      // Clean 3x2 grid dots inside (never shows a hardcoded "17"!)
+      const dotR = Math.max(1.15, s * 0.072);
+      const cols = [0.26, 0.50, 0.74];
+      const rows = [0.55, 0.78];
+      for (let ri = 0; ri < rows.length; ri++) {
+        for (let ci = 0; ci < cols.length; ci++) {
+          targetCtx.beginPath();
+          targetCtx.arc(x + s * cols[ci], bodyY + bodyH * rows[ri], dotR, 0, Math.PI * 2);
+          targetCtx.fill();
+        }
+      }
+      targetCtx.restore();
+    }
+
+    function drawDateWithIcon(targetCtx, text, x, baselineY, iconSize, color, align) {
+      const s = iconSize || 20;
+      const gap = Math.round(s * 0.42);
+      const col = color || targetCtx.fillStyle || '#ffffff';
+      const cleanText = String(text || '').replace(/^[📅📆🗓️️]+s*/u, '');
+      targetCtx.save();
+      targetCtx.fillStyle = col;
+      if (align === 'right') {
+        targetCtx.textAlign = 'left';
+        const tw = targetCtx.measureText(cleanText).width;
+        const totalW = s + gap + tw;
+        const startX = x - totalW;
+        drawCleanCalendarIcon(targetCtx, startX, baselineY, s, col);
+        targetCtx.fillText(cleanText, startX + s + gap, baselineY);
+      } else {
+        targetCtx.textAlign = 'left';
+        drawCleanCalendarIcon(targetCtx, x, baselineY, s, col);
+        targetCtx.fillText(cleanText, x + s + gap, baselineY);
+      }
+      targetCtx.restore();
     }
 
     const todaySystemDate = getSystemFormattedDate();
@@ -9834,12 +9901,14 @@ service cloud.firestore {
       ctx.fillStyle = lowerGrad;
       ctx.fillRect(0, strapY - 80, W, strapH + 80);
 
-      // Date & Location Badges
+      // Date & Location Badges (Clean Vector Calendar Icon — no fake "17"!)
       const badgeY = strapY + 15 + dateOffsetY;
-      const displayDate = '📅 ' + (cardDateText || getSystemFormattedDate());
+      const displayDate = (cardDateText || getSystemFormattedDate()).replace(/^[📅📆🗓️️]+s*/u, '');
       ctx.font = 'bold 22px "Anek Malayalam", sans-serif';
+      const dateIconSize = 20;
+      const dateIconGap = 8;
       const dateMetrics = ctx.measureText(displayDate);
-      const dateBadgeW = dateMetrics.width + 26;
+      const dateBadgeW = dateIconSize + dateIconGap + dateMetrics.width + 26;
       const dateBadgeH = 38;
       const dateBadgeX = 50 + dateOffsetX;
 
@@ -9851,9 +9920,7 @@ service cloud.firestore {
       ctx.roundRect(dateBadgeX, badgeY, dateBadgeW, dateBadgeH, 8);
       ctx.fill();
 
-      ctx.fillStyle = '#ffffff';
-      ctx.textAlign = 'left';
-      ctx.fillText(displayDate, dateBadgeX + 13, badgeY + 26);
+      drawDateWithIcon(ctx, displayDate, dateBadgeX + 13, badgeY + 26, dateIconSize, '#ffffff', 'left');
 
       // Location Tag next to Date
       if (locationText) {
@@ -10045,14 +10112,12 @@ service cloud.firestore {
       }
       ctx.restore();
 
-      // Top Date & Location metadata
-      const dateStr = '📅 ' + (cardDateText || getSystemFormattedDate());
+      // Top Date & Location metadata (Clean Vector Calendar Icon — no fake "17"!)
+      const dateStr = (cardDateText || getSystemFormattedDate()).replace(/^[📅📆🗓️️]+s*/u, '');
       const locStr = locationText ? ('  •  📍 ' + locationText) : '';
       const topMeta = dateStr + locStr;
       ctx.font = '600 20px "Anek Malayalam", sans-serif';
-      ctx.fillStyle = '#94a3b8';
-      ctx.textAlign = 'right';
-      ctx.fillText(topMeta, W - 40 + dateOffsetX, 65 + dateOffsetY);
+      drawDateWithIcon(ctx, topMeta, W - 40 + dateOffsetX, 65 + dateOffsetY, 18, '#94a3b8', 'right');
       ctx.textAlign = 'left';
 
       // Category / Alert Badge (Moved strictly by [ ⚡ Badge ])
@@ -10362,7 +10427,7 @@ service cloud.firestore {
       drawSelectivePrivacyMask(W, H);
 
       const badgeY = 95;
-      const displayDate = '📅 ' + (cardDateText || getSystemFormattedDate());
+      const displayDate = (cardDateText || getSystemFormattedDate()).replace(/^[📅📆🗓️️]+s*/u, '');
       ctx.font = '700 21px "Anek Malayalam", sans-serif';
       const quoteBadgeText = '💬 ' + (punchlineText || 'പ്രസ്താവന');
       const qbW = ctx.measureText(quoteBadgeText).width + 28;
@@ -10379,11 +10444,10 @@ service cloud.firestore {
       ctx.fillStyle = '#0f172a';
       ctx.fillText(quoteBadgeText, curBadgeX + 14, curBadgeY - 1);
 
-      // Date & Location (Moved strictly by [ 📅 Date ])
-      ctx.fillStyle = '#94a3b8';
+      // Date & Location (Moved strictly by [ 📅 Date ], Clean Vector Calendar Icon)
       ctx.font = '600 20px "Anek Malayalam", sans-serif';
       const locStr = locationText ? ('  •  📍 ' + locationText) : '';
-      ctx.fillText(displayDate + locStr, badgeX + qbW + 14 + dateOffsetX, badgeY - 1 + dateOffsetY);
+      drawDateWithIcon(ctx, displayDate + locStr, badgeX + qbW + 14 + dateOffsetX, badgeY - 1 + dateOffsetY, 18, '#94a3b8', 'left');
 
       ctx.save();
       ctx.font = '900 170px Georgia, serif';
@@ -10546,11 +10610,10 @@ service cloud.firestore {
       ctx.fillText(strapTitle, strapX + 34, strapY + 34);
       ctx.shadowColor = 'transparent';
 
-      // Date & Location (Moved strictly by [ 📅 Date ])
+      // Date & Location (Moved strictly by [ 📅 Date ], Clean Vector Calendar Icon)
       ctx.font = '700 20px "Anek Malayalam", sans-serif';
-      ctx.fillStyle = '#fca5a5';
-      const metaStr = '📅 ' + (cardDateText || getSystemFormattedDate()) + (locationText ? ('  |  📍 ' + locationText) : '');
-      ctx.fillText(metaStr, 50 + strapW + 16 + dateOffsetX, baseStrapY + 34 + dateOffsetY);
+      const metaStr = (cardDateText || getSystemFormattedDate()).replace(/^[📅📆🗓️️]+s*/u, '') + (locationText ? ('  |  📍 ' + locationText) : '');
+      drawDateWithIcon(ctx, metaStr, 50 + strapW + 16 + dateOffsetX, baseStrapY + 34 + dateOffsetY, 18, '#fca5a5', 'left');
 
       // Main Headline (Fixed baseline from baseStrapY - moving Badge or Date NEVER moves Headline!)
       ctx.font = '900 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
@@ -10746,11 +10809,10 @@ service cloud.firestore {
       ctx.fillStyle = bGrad;
       ctx.fillRect(0, textPlateY - 40, W, H - (textPlateY - 40));
 
-      // Date & Location (Moved strictly by [ 📅 Date ])
+      // Date & Location (Moved strictly by [ 📅 Date ], Clean Vector Calendar Icon)
       ctx.font = '700 20px "Anek Malayalam", sans-serif';
-      ctx.fillStyle = '#cbd5e1';
-      const meta = '📅 ' + (cardDateText || getSystemFormattedDate()) + (locationText ? ('  •  📍 ' + locationText) : '');
-      ctx.fillText(meta, 55 + dateOffsetX, textPlateY - 8 + dateOffsetY);
+      const meta = (cardDateText || getSystemFormattedDate()).replace(/^[📅📆🗓️️]+s*/u, '') + (locationText ? ('  •  📍 ' + locationText) : '');
+      drawDateWithIcon(ctx, meta, 55 + dateOffsetX, textPlateY - 8 + dateOffsetY, 18, '#cbd5e1', 'left');
 
       ctx.font = '800 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const maxTextW = W - 110;
@@ -10997,11 +11059,10 @@ service cloud.firestore {
       ctx.fillStyle = '#ffffff';
       ctx.fillText(featText, curFeatX + 12, curFeatY - 1);
 
-      // Date & Location (Moved strictly by [ 📅 Date ])
+      // Date & Location (Moved strictly by [ 📅 Date ], Clean Vector Calendar Icon)
       ctx.font = '600 19px "Anek Malayalam", sans-serif';
-      ctx.fillStyle = '#cbd5e1';
-      const meta = '📅 ' + (cardDateText || getSystemFormattedDate()) + (locationText ? ('  •  📍 ' + locationText) : '');
-      ctx.fillText(meta, badgeX + fW + 14 + dateOffsetX, badgeY - 1 + dateOffsetY);
+      const meta = (cardDateText || getSystemFormattedDate()).replace(/^[📅📆🗓️️]+s*/u, '') + (locationText ? ('  •  📍 ' + locationText) : '');
+      drawDateWithIcon(ctx, meta, badgeX + fW + 14 + dateOffsetX, badgeY - 1 + dateOffsetY, 17, '#cbd5e1', 'left');
 
       ctx.font = '800 ' + headlineFontSize + 'px "' + selectedHeadlineFont + '", "Anek Malayalam", sans-serif';
       const innerW = cardW - 48;
@@ -11091,10 +11152,9 @@ service cloud.firestore {
       // Fact Check Desk Title (Moved strictly by [ ⚡ Badge ])
       ctx.fillText('🔍 KOZHIKODE VISION FACT CHECK DESK', deskX + badgeOffsetX, deskY + badgeOffsetY);
       
-      // Date (Moved strictly by [ 📅 Date ])
+      // Date (Moved strictly by [ 📅 Date ], Clean Vector Calendar Icon)
       ctx.font = '600 19px "Anek Malayalam", sans-serif';
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText('📅 ' + (cardDateText || getSystemFormattedDate()), deskX + dateOffsetX, deskY + 26 + dateOffsetY);
+      drawDateWithIcon(ctx, cardDateText || getSystemFormattedDate(), deskX + dateOffsetX, deskY + 26 + dateOffsetY, 17, '#94a3b8', 'left');
 
       const stampType = factCheckStamp || 'true';
       let stampText = '✅ സത്യം (TRUE)';
@@ -11465,13 +11525,15 @@ service cloud.firestore {
           ctx.restore();
         }
 
-        // DATE BADGE IN PLACE OF CATEGORY
+        // DATE BADGE IN PLACE OF CATEGORY (Clean Vector Calendar Icon — zero fake "17"!)
         const baseBadgeY = (isDuo ? Math.max(240, Math.floor(H * 0.22)) : (H * 0.58));
         const badgeY = baseBadgeY + dateOffsetY;
         ctx.font = 'bold 24px "Anek Malayalam", sans-serif';
-        const displayDate = '📅 ' + (cardDateText || getSystemFormattedDate());
+        const displayDate = (cardDateText || getSystemFormattedDate()).replace(/^[📅📆🗓️️]+s*/u, '');
+        const dateIconSize = 21;
+        const dateIconGap = 9;
         const badgeMetrics = ctx.measureText(displayDate);
-        const badgeW = badgeMetrics.width + 30;
+        const badgeW = dateIconSize + dateIconGap + badgeMetrics.width + 30;
         const badgeH = 42;
         const badgeX = 50 + dateOffsetX;
 
@@ -11481,8 +11543,7 @@ service cloud.firestore {
         ctx.roundRect(badgeX, badgeY - 30, badgeW, badgeH, 8);
         ctx.fill();
 
-        ctx.fillStyle = '#ffffff';
-        ctx.fillText(displayDate, badgeX + 15, badgeY);
+        drawDateWithIcon(ctx, displayDate, badgeX + 15, badgeY, dateIconSize, '#ffffff', 'left');
 
         // Location Tag next to Date Badge
         if (locationText) {
