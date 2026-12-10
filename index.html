@@ -10,12 +10,12 @@
   <meta http-equiv="Expires" content="0">
   <script>
     // === AUTO-UPDATE & PWA ENGINE v8.4.0 ===
-    var KV_LATEST_BUILD = '8.5.6';
+    var KV_LATEST_BUILD = '8.5.7';
     (function() {
       try {
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js?v=8.5.6').then(function(reg) {
+            navigator.serviceWorker.register('sw.js?v=8.5.7').then(function(reg) {
               console.log('KV PWA ServiceWorker active');
             }).catch(function(err) {
               console.log('SW registration note:', err);
@@ -39,12 +39,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KV News Studio">
-  <link rel="icon" type="image/png" sizes="192x192" href="logo.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="logo.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="logo.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="logo.png">
-  <link rel="shortcut icon" type="image/png" href="logo.png">
-  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=8.5.7">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=8.5.7">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=8.5.7">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=8.5.7">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=8.5.7">
+  <link rel="shortcut icon" type="image/png" href="favicon.png?v=8.5.7">
+  <link rel="apple-touch-icon" href="favicon.png?v=8.5.7">
 
   <!-- Google Fonts for Malayalam -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5166,7 +5167,7 @@ service cloud.firestore {
                     <span class="radio-onair-pill" style="font-size:8.5px;padding:1px 6px;">🔴 LIVE RADIO</span>
                   </div>
                   <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                    <img id="kvMiniRadioLogoImg" class="radio-logo-img" style="width:28px;height:28px;" alt="Logo">
+                    <img id="kvMiniRadioLogoImg" class="radio-logo-img" style="width:28px;height:28px;background:#ffffff;border-radius:6px;padding:2px;object-fit:contain;" alt="Logo">
                     <div>
                       <div style="font-size:10px;font-weight:900;color:#fff;">KOZHIKODE VISION</div>
                       <div style="font-size:8px;color:#38bdf8;">LIVE RADIO STREAM</div>
@@ -6260,7 +6261,7 @@ service cloud.firestore {
         <span class="dev-badge-icon">⚡</span>
         <span class="dev-title">Developed by <span class="dev-name">Ranju</span></span>
         <span class="dev-sep">•</span>
-        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.6</span>
+        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.7</span>
       </div>
       <div class="dev-copyright-text">
         &copy; 2026 Kozhikode Vision News &amp; Entertainment. All Rights Reserved.
@@ -6341,7 +6342,7 @@ service cloud.firestore {
             <!-- Speaker Grille with Brand Logo & Equalizer Waves -->
             <div class="radio-speaker-section">
               <div class="radio-brand-badge">
-                <img id="kvRadioLogoImg" class="radio-logo-img" alt="Kozhikode Vision">
+                <img id="kvRadioLogoImg" class="radio-logo-img" style="background:#ffffff;border-radius:8px;padding:3px;object-fit:contain;" alt="Kozhikode Vision">
                 <div>
                   <div style="font-size:13px;font-weight:900;color:#ffffff;letter-spacing:0.5px;">KOZHIKODE VISION</div>
                   <div style="font-size:10px;color:#38bdf8;font-weight:700;">OFFICIAL BROADCAST RADIO</div>
@@ -12206,29 +12207,48 @@ service cloud.firestore {
           return;
         }
 
+        // Load permanently deleted usernames list so deleted users NEVER come back!
+        let permDeletedSnap = [];
+        try {
+          permDeletedSnap = JSON.parse(localStorage.getItem('kv_perm_deleted_users') || '[]');
+          if (!Array.isArray(permDeletedSnap)) permDeletedSnap = [];
+          permDeletedSnap = permDeletedSnap.filter(function(x) { return x !== 'admin' && x !== 'ranju'; });
+        } catch(e) { permDeletedSnap = []; }
+
         const cloudUsers = [];
         snapshot.forEach(function(doc) {
           const data = doc.data();
           if (data && (data.uid || data.username)) {
-            if (!data.uid) data.uid = 'u-' + (data.username || Math.random()).toLowerCase().replace(/[^a-z0-9]/g, '');
+            data._docId = doc.id;
+            if (!data.uid) data.uid = doc.id;
+            const dUname = norm(data.username || extractUsername(data.email) || '');
+            // If this user was permanently deleted by Admin, remove stale cloud doc and skip
+            if (dUname && dUname !== 'admin' && dUname !== 'ranju' && permDeletedSnap.includes(dUname)) {
+              firebaseDb.collection('kv_users').doc(doc.id).delete().catch(function(){});
+              return;
+            }
             cloudUsers.push(data);
           }
         });
 
         if (cloudUsers.length > 0) {
-          // Smart merge: merge cloudUsers with existing local users so nothing is lost
+          // Smart merge: cloud is authoritative; respect permDeleted so deleted users stay deleted
           const localList = getDemoUsers();
           const userMap = {};
 
-          // Seed defaults
+          // Seed ONLY non-permanently-deleted defaults
           DEFAULT_USERS.forEach(function(def) {
-            userMap[norm(def.username)] = Object.assign({}, def);
+            const dk = norm(def.username);
+            if (!permDeletedSnap.includes(dk)) {
+              userMap[dk] = Object.assign({}, def);
+            }
           });
 
-          // Overlay local users
+          // Overlay local users (skip permDeleted)
           localList.forEach(function(u) {
             if (u && (u.username || u.name)) {
               const k = norm(u.username || u.name);
+              if (k !== 'admin' && k !== 'ranju' && permDeletedSnap.includes(k)) return;
               userMap[k] = Object.assign(userMap[k] || {}, u);
             }
           });
@@ -12237,20 +12257,20 @@ service cloud.firestore {
           cloudUsers.forEach(function(u) {
             if (u && (u.username || u.name)) {
               const k = norm(u.username || u.name);
+              if (k !== 'admin' && k !== 'ranju' && permDeletedSnap.includes(k)) return;
               userMap[k] = Object.assign(userMap[k] || {}, u);
             }
           });
 
-          // Safeguard: Ensure core default accounts (admin, ranju, reporter1, reporter2, staff) are NEVER deleted or inactive
+          // Safeguard: Protect ONLY master admin accounts (admin, ranju) from accidental lockout.
+          // Reporters, staff, and all other users CAN be freely deleted by Admin!
           Object.keys(userMap).forEach(function(k) {
             const u = userMap[k];
             const muname = norm(u.username || extractUsername(u.email) || '');
-            if (muname === 'admin' || muname === 'ranju' || muname === 'reporter1' || muname === 'reporter2' || muname === 'staff') {
+            if (muname === 'admin' || muname === 'ranju') {
               u.deleted = false;
               u.active = true;
-              if (u.uid && firebaseDb) {
-                firebaseDb.collection('kv_users').doc(u.uid).update({ deleted: false, active: true }).catch(function(){});
-              }
+              u.role = 'admin';
             }
           });
 
@@ -12258,15 +12278,19 @@ service cloud.firestore {
 
           inMemoryUsers = merged;
           saveDemoUsers(merged);
-          refreshDemoAdminList();
+          refreshDemoAdminList(false);
           renderQuickUserPills();
 
-          // If local had custom users not yet in cloud, upload them to cloud
+          // Upload ONLY active/non-deleted custom users that don't exist in cloud yet
           const cloudUidMap = {};
-          cloudUsers.forEach(function(cu) { if (cu.uid) cloudUidMap[cu.uid] = true; });
+          cloudUsers.forEach(function(cu) {
+            if (cu.uid) cloudUidMap[cu.uid] = true;
+            if (cu._docId) cloudUidMap[cu._docId] = true;
+          });
           merged.forEach(function(mu) {
-            if (!cloudUidMap[mu.uid]) {
-              firebaseDb.collection('kv_users').doc(mu.uid).set(mu, { merge: true }).catch(function(){});
+            const muname = norm(mu.username || extractUsername(mu.email) || '');
+            if (!cloudUidMap[mu.uid] && !cloudUidMap[mu._docId] && !permDeletedSnap.includes(muname)) {
+              firebaseDb.collection('kv_users').doc(mu._docId || mu.uid).set(mu, { merge: true }).catch(function(){});
             }
           });
 
@@ -12506,25 +12530,25 @@ service cloud.firestore {
       }
     }
 
-    // 1. Seed defaults first
+    // 1. Seed defaults first (lowest priority)
     DEFAULT_USERS.forEach(ingestUser);
 
-    // 2. Scan ALL specific historical storage keys
-    const historicalKeys = [
-      STORE_KEY_V3,
-      STORE_KEY_V2,
-      'kv_studio_demo_users_v1',
-      'kv_studio_demo_users',
-      STORE_KEY_BACKUP,
+    // 2. Scan legacy/historical keys FIRST so authoritative STORE_KEY_V3 ALWAYS wins at the end!
+    const legacyKeys = [
+      'kozhikode_vision_users',
+      'kv_active_users',
+      'kv_demo_users',
+      'kv_users',
       'kv_users_v1',
       'kv_users_v2',
-      'kv_users',
-      'kv_demo_users',
-      'kv_active_users',
-      'kozhikode_vision_users'
+      'kv_studio_demo_users',
+      'kv_studio_demo_users_v1',
+      'kv_all_registered_users',
+      STORE_KEY_BACKUP,
+      STORE_KEY_V2
     ];
 
-    historicalKeys.forEach(function(k) {
+    legacyKeys.forEach(function(k) {
       try {
         const raw = localStorage.getItem(k);
         if (raw) {
@@ -12534,31 +12558,14 @@ service cloud.firestore {
       } catch (e) {}
     });
 
-    // 3. Dynamic scan of ALL keys in localStorage matching 'user' or 'kv_'
+    // 3. Scan window.name & sessionStorage
     try {
-      for (let i = 0; i < localStorage.length; i++) {
-        const key = localStorage.key(i);
-        if (key && (key.toLowerCase().includes('user') || key.startsWith('kv_'))) {
-          try {
-            const raw = localStorage.getItem(key);
-            if (raw && (raw.indexOf('[') === 0 || raw.indexOf('{') === 0)) {
-              const parsed = JSON.parse(raw);
-              if (Array.isArray(parsed)) {
-                parsed.forEach(function(item) {
-                  if (item && (item.username || item.password || item.uid)) ingestUser(item);
-                });
-              } else if (parsed && typeof parsed === 'object') {
-                if (Array.isArray(parsed.kv_users)) parsed.kv_users.forEach(ingestUser);
-                if (Array.isArray(parsed.users)) parsed.users.forEach(ingestUser);
-                if (parsed.username && parsed.password) ingestUser(parsed);
-              }
-            }
-          } catch(e) {}
-        }
+      if (window.name && window.name.indexOf('kv_users') !== -1) {
+        const wObj = JSON.parse(window.name);
+        if (wObj && Array.isArray(wObj.kv_users)) wObj.kv_users.forEach(ingestUser);
       }
-    } catch(e) {}
+    } catch (e) {}
 
-    // 4. Scan sessionStorage
     try {
       const sRaw = sessionStorage.getItem(STORE_KEY_V3) || sessionStorage.getItem(STORE_KEY_V2);
       if (sRaw) {
@@ -12567,11 +12574,12 @@ service cloud.firestore {
       }
     } catch (e) {}
 
-    // 5. Scan window.name
+    // 4. Authoritative STORE_KEY_V3 read LAST so deletions/blocks/edits NEVER get overwritten by stale keys!
     try {
-      if (window.name && window.name.indexOf('kv_users') !== -1) {
-        const wObj = JSON.parse(window.name);
-        if (wObj && Array.isArray(wObj.kv_users)) wObj.kv_users.forEach(ingestUser);
+      const v3Raw = localStorage.getItem(STORE_KEY_V3);
+      if (v3Raw) {
+        const parsedV3 = JSON.parse(v3Raw);
+        if (Array.isArray(parsedV3)) parsedV3.forEach(ingestUser);
       }
     } catch (e) {}
 
@@ -12589,10 +12597,11 @@ service cloud.firestore {
     window.KV_GLOBAL_USERS = list;
     const json = JSON.stringify(list);
 
-    // Save to all layers simultaneously
+    // Save to ALL storage layers simultaneously so NO stale key can ever resurrect a deleted user!
     try { localStorage.setItem(STORE_KEY_V3, json); } catch (e) {}
     try { localStorage.setItem(STORE_KEY_V2, json); } catch (e) {}
     try { localStorage.setItem(STORE_KEY_BACKUP, json); } catch (e) {}
+    try { localStorage.setItem('kv_all_registered_users', json); } catch (e) {}
     try { sessionStorage.setItem(STORE_KEY_V3, json); } catch (e) {}
     try {
       window.name = JSON.stringify({ kv_users: list });
@@ -13044,14 +13053,35 @@ service cloud.firestore {
           actions.appendChild(btnBlock);
         }
 
-        // Delete Button
-        if (!isSelf && handlers.onDelete) {
+        // Delete Button (Two-click inline confirm — works reliably in Chrome & Android WebView!)
+        const uNormDel = (u.username || extractUsername(u.email) || '').toLowerCase();
+        const isProtectedMaster = (uNormDel === 'admin' || uNormDel === 'ranju');
+        if (!isSelf && !isProtectedMaster && handlers.onDelete) {
           const btnDel = document.createElement('button');
           btnDel.type = 'button';
           btnDel.className = 'kv-act-btn del';
           btnDel.textContent = '\u{1F5D1}\uFE0F Delete';
-          btnDel.addEventListener('click', function() {
-            if (confirm('Delete user "' + (u.name || u.username) + '"? (Can be restored anytime from Recycle Bin)')) {
+          btnDel.dataset.armed = '0';
+          btnDel.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (btnDel.dataset.armed !== '1') {
+              btnDel.dataset.armed = '1';
+              btnDel.textContent = '\u26A0\uFE0F Confirm Delete?';
+              btnDel.style.background = '#dc2626';
+              btnDel.style.color = '#ffffff';
+              btnDel.style.boxShadow = '0 0 10px rgba(239,68,68,0.65)';
+              setTimeout(function() {
+                if (btnDel && btnDel.dataset.armed === '1') {
+                  btnDel.dataset.armed = '0';
+                  btnDel.textContent = '\u{1F5D1}\uFE0F Delete';
+                  btnDel.style.background = '';
+                  btnDel.style.color = '';
+                  btnDel.style.boxShadow = '';
+                }
+              }, 4500);
+            } else {
+              btnDel.dataset.armed = '0';
               handlers.onDelete(u);
             }
           });
@@ -13089,8 +13119,25 @@ service cloud.firestore {
             handlers.onRestore(du);
           });
           const permDelBtn = dRow.querySelector('button.del');
-          permDelBtn.addEventListener('click', function() {
-            if (confirm('Permanently remove user "' + (du.name || du.username) + '" from the system? This cannot be undone.')) {
+          permDelBtn.dataset.armed = '0';
+          permDelBtn.addEventListener('click', function(ev) {
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (permDelBtn.dataset.armed !== '1') {
+              permDelBtn.dataset.armed = '1';
+              permDelBtn.textContent = '\u26A0\uFE0F Tap Again to Remove';
+              permDelBtn.style.background = '#991b1b';
+              permDelBtn.style.boxShadow = '0 0 10px rgba(239,68,68,0.8)';
+              setTimeout(function() {
+                if (permDelBtn && permDelBtn.dataset.armed === '1') {
+                  permDelBtn.dataset.armed = '0';
+                  permDelBtn.textContent = '\u274C Delete Forever';
+                  permDelBtn.style.background = '#dc2626';
+                  permDelBtn.style.boxShadow = '';
+                }
+              }, 4500);
+            } else {
+              permDelBtn.dataset.armed = '0';
               if (handlers.onPermanentDelete) handlers.onPermanentDelete(du);
             }
           });
@@ -13168,10 +13215,15 @@ service cloud.firestore {
         }
       },
       onDelete: function(u) {
-        const list = getDemoUsers();
         const uname = (u.username || extractUsername(u.email) || '').toLowerCase();
+        if (uname === 'admin' || uname === 'ranju') {
+          showAdminStatus('Master administrator cannot be deleted!', true);
+          return;
+        }
+        const list = getDemoUsers(false);
         const item = list.find(function(x) { 
-          return x.uid === u.uid || (x.username && x.username.toLowerCase() === uname);
+          const xUname = (x.username || extractUsername(x.email) || '').toLowerCase();
+          return x.uid === u.uid || (uname && xUname === uname);
         });
         if (item) {
           item.active = false;
@@ -13179,9 +13231,13 @@ service cloud.firestore {
           item.isNew = false;
           saveDemoUsers(list);
           if (firebaseDb && isFirebaseLive) {
-            firebaseDb.collection('kv_users').doc(item.uid).update({ active: false, deleted: true, isNew: false }).catch(function(){});
+            const docId = item._docId || item.uid;
+            firebaseDb.collection('kv_users').doc(docId).set({ active: false, deleted: true, isNew: false }, { merge: true }).catch(function(){});
+            if (item._docId && item.uid && item._docId !== item.uid) {
+              firebaseDb.collection('kv_users').doc(item.uid).set({ active: false, deleted: true, isNew: false }, { merge: true }).catch(function(){});
+            }
           }
-          refreshDemoAdminList(true);
+          refreshDemoAdminList(false);
           renderQuickUserPills();
           showAdminStatus('\u{1F5D1}\uFE0F "' + (item.name || item.username) + '" moved to Recycle Bin.', false);
           if (typeof showToast === 'function') {
@@ -13192,7 +13248,7 @@ service cloud.firestore {
       onPermanentDelete: function(u) {
         const uname = (u.username || extractUsername(u.email) || '').toLowerCase();
         if (uname === 'admin' || uname === 'ranju') {
-          alert('Master administrator (' + (u.name || uname) + ') cannot be deleted!');
+          showAdminStatus('Master administrator cannot be deleted!', true);
           return;
         }
         let permList = [];
@@ -13204,32 +13260,49 @@ service cloud.firestore {
           permList.push(uname);
           try { localStorage.setItem('kv_perm_deleted_users', JSON.stringify(permList)); } catch(e) {}
         }
-        let list = getDemoUsers(true).filter(function(x) {
+        const list = getDemoUsers(false).filter(function(x) {
           const xUname = (x.username || extractUsername(x.email) || '').toLowerCase();
           return x.uid !== u.uid && xUname !== uname;
         });
         saveDemoUsers(list);
         if (firebaseDb && isFirebaseLive) {
-          firebaseDb.collection('kv_users').doc(u.uid).delete().catch(function(){});
+          const docId = u._docId || u.uid;
+          if (docId) firebaseDb.collection('kv_users').doc(docId).delete().catch(function(){});
+          if (u._docId && u.uid && u._docId !== u.uid) {
+            firebaseDb.collection('kv_users').doc(u.uid).delete().catch(function(){});
+          }
         }
-        refreshDemoAdminList(true);
+        refreshDemoAdminList(false);
         renderQuickUserPills();
-        showAdminStatus('\u274C User permanently deleted.', false);
+        showAdminStatus('\u274C "' + (u.name || u.username) + '" permanently deleted.', false);
         if (typeof showToast === 'function') {
           showToast('\u274C Permanently deleted: ' + (u.name || u.username));
         }
       },
       onRestore: function(u) {
-        const list = getDemoUsers();
-        const item = list.find(function(x) { return x.uid === u.uid; });
+        const uname = (u.username || extractUsername(u.email) || '').toLowerCase();
+        // Remove from permDeleted just in case
+        try {
+          let permList = JSON.parse(localStorage.getItem('kv_perm_deleted_users') || '[]');
+          if (Array.isArray(permList) && uname) {
+            permList = permList.filter(function(x) { return x !== uname; });
+            localStorage.setItem('kv_perm_deleted_users', JSON.stringify(permList));
+          }
+        } catch(e) {}
+        const list = getDemoUsers(false);
+        const item = list.find(function(x) {
+          const xUname = (x.username || extractUsername(x.email) || '').toLowerCase();
+          return x.uid === u.uid || (uname && xUname === uname);
+        });
         if (item) {
           item.deleted = false;
           item.active = true;
           saveDemoUsers(list);
           if (firebaseDb && isFirebaseLive) {
-            firebaseDb.collection('kv_users').doc(item.uid).update({ active: true, deleted: false }).catch(function(){});
+            const docId = item._docId || item.uid;
+            firebaseDb.collection('kv_users').doc(docId).set({ active: true, deleted: false }, { merge: true }).catch(function(){});
           }
-          refreshDemoAdminList();
+          refreshDemoAdminList(false);
           renderQuickUserPills();
           showAdminStatus('\u267B\uFE0F "' + item.name + '" restored successfully!', false);
           if (typeof showToast === 'function') {
