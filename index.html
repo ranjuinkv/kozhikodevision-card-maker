@@ -10,12 +10,12 @@
   <meta http-equiv="Expires" content="0">
   <script>
     // === AUTO-UPDATE & PWA ENGINE v8.4.0 ===
-    var KV_LATEST_BUILD = '8.6.0';
+    var KV_LATEST_BUILD = '8.7.0';
     (function() {
       try {
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js?v=8.6.0').then(function(reg) {
+            navigator.serviceWorker.register('sw.js?v=8.7.0').then(function(reg) {
               console.log('KV PWA ServiceWorker active');
             }).catch(function(err) {
               console.log('SW registration note:', err);
@@ -39,18 +39,20 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KV News Studio">
-  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=8.6.0">
-  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=8.6.0">
-  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=8.6.0">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=8.6.0">
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=8.6.0">
-  <link rel="shortcut icon" type="image/png" href="favicon.png?v=8.6.0">
-  <link rel="apple-touch-icon" href="favicon.png?v=8.6.0">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=8.7.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=8.7.0">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=8.7.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=8.7.0">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=8.7.0">
+  <link rel="shortcut icon" type="image/png" href="favicon.png?v=8.7.0">
+  <link rel="apple-touch-icon" href="favicon.png?v=8.7.0">
 
   <!-- Google Fonts for Malayalam -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@300;400;500;600;700;800;900&family=Baloo+Chettan+2:wght@500;600;700;800&family=Gayathri:wght@400;700&family=Manjari:wght@400;700;900&family=Noto+Sans+Malayalam:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@300;400;500;600;700;800;900&family=Baloo+Chettan+2:wght@500;600;700;800&family=Chilanka&family=Gayathri:wght@400;700&family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@400;600;700;800;900&family=Noto+Serif+Malayalam:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- SMC Open-Source Malayalam Broadcast & Poster Web Fonts (Dyuthi, Rachana, Meera, Karumbi, Uroob, Suruma, Keraleeyam) -->
+  <link href="https://cdn.jsdelivr.net/npm/malayalam-fonts@latest/fonts.min.css" rel="stylesheet">
 
   <style>
     * {
@@ -4142,7 +4144,7 @@ html, body {
       white-space: normal !important;
     }
 
-    /* === v8.6.0: PC & CUSTOM FONT LOADER BAR === */
+    /* === v8.7.0: PC & CUSTOM FONT LOADER BAR === */
     .kv-pc-font-bar {
       display: flex;
       align-items: center;
@@ -4197,8 +4199,56 @@ html, body {
       font-weight: 600;
       display: none;
     }
+    .kv-font-enc-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 4px;
+      padding: 6px 8px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 8px;
+      flex-wrap: wrap;
+    }
+    .kv-enc-pills {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .kv-enc-pill {
+      padding: 4px 7px;
+      font-size: 10px;
+      font-weight: 800;
+      border-radius: 5px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .kv-enc-pill.active {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border-color: #818cf8;
+      color: #ffffff;
+      box-shadow: 0 0 8px rgba(99, 102, 241, 0.45);
+    }
+    .kv-copy-mltt-btn {
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 800;
+      border-radius: 5px;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      cursor: pointer;
+    }
+    .kv-copy-mltt-btn:hover {
+      background: rgba(16, 185, 129, 0.32);
+      color: #ffffff;
+    }
 
-    /* === v8.6.0: DAY SPECIAL REMINDER BANNER & MODAL === */
+    /* === v8.7.0: DAY SPECIAL REMINDER BANNER & MODAL === */
     .kv-dayspecial-banner {
       display: flex;
       align-items: center;
@@ -4892,7 +4942,7 @@ service cloud.firestore {
         <button id="btnDismissNotice" type="button" class="notice-close-btn" title="Dismiss Notice">✕</button>
       </div>
 
-      <!-- 🎉 AUTOMATIC DAY SPECIAL REMINDER BANNER (v8.6.0) -->
+      <!-- 🎉 AUTOMATIC DAY SPECIAL REMINDER BANNER (v8.7.0) -->
       <div id="kvDaySpecialBanner" class="kv-dayspecial-banner kv-hidden" role="region" aria-label="Day Special Reminder">
         <div class="kv-ds-left">
           <span id="kvDsBannerPill" class="kv-ds-pill">🎉 DAY SPECIAL</span>
@@ -5736,11 +5786,24 @@ service cloud.firestore {
       <div>
         <label style="font-size:10px; color:#94a3b8; font-weight:700; display:block; margin-bottom:3px;">Font Family:</label>
         <select id="selUnifiedFont" class="form-input" style="padding:6px; font-size:11.5px; font-weight:700; background:#1e293b; border:1px solid #475569; color:#fff; width:100%; border-radius:6px;">
-          <option value="Anek Malayalam" selected>🅰️ Anek Malayalam</option>
-          <option value="Baloo Chettan 2">💥 Baloo Chettan 2</option>
-          <option value="Gayathri">📰 Gayathri</option>
-          <option value="Manjari">✒️ Manjari</option>
-          <option value="Noto Sans Malayalam">🌐 Noto Sans</option>
+          <optgroup label="🎬 Broadcast &amp; Modern Malayalam">
+            <option value="Anek Malayalam" selected>🅰️ Anek Malayalam (TV Bold)</option>
+            <option value="Baloo Chettan 2">💥 Baloo Chettan 2 (Heavy Breaking)</option>
+            <option value="Noto Serif Malayalam">🗞️ Noto Serif (Newspaper Serif)</option>
+            <option value="Noto Sans Malayalam">🌐 Noto Sans (Clean News)</option>
+            <option value="Manjari">✒️ Manjari (Soft Modern)</option>
+            <option value="Gayathri">📰 Gayathri (Sharp Editorial)</option>
+            <option value="Chilanka">✍️ Chilanka (Stylish Script)</option>
+          </optgroup>
+          <optgroup label="📜 Traditional &amp; Poster Malayalam">
+            <option value="Dyuthi">🔥 Dyuthi (Bold Poster Headline)</option>
+            <option value="Rachana">📖 Rachana (Classic Print Serif)</option>
+            <option value="Meera">📝 Meera (Traditional Clean)</option>
+            <option value="Karumbi">🎨 Karumbi (Calligraphy / Wishes)</option>
+            <option value="Uroob">⚡ Uroob (Strong Condensed)</option>
+            <option value="Suruma">✨ Suruma (Artistic Display)</option>
+            <option value="Keraleeyam">🏛️ Keraleeyam (Classic Bold)</option>
+          </optgroup>
         </select>
       </div>
       <div>
@@ -5765,6 +5828,19 @@ service cloud.firestore {
       </button>
       <input id="inpCustomFontFile" type="file" accept=".ttf,.otf,.woff,.woff2" multiple style="display:none;">
       <div id="kvPcFontStatus" class="kv-pc-font-status"></div>
+    </div>
+
+    <!-- Row 1.6: Automatic Unicode <-> ML-TT / FML Converter Controls -->
+    <div class="kv-font-enc-bar" id="kvFontEncBar" title="Automatic Unicode to ML-TT / FML converter for legacy Malayalam DTP/Photoshop fonts">
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span style="font-size:10px;font-weight:800;color:#a5b4fc;">🔄 Converter:</span>
+        <div class="kv-enc-pills">
+          <button type="button" class="kv-enc-pill active" data-enc="auto" id="btnEncAuto" title="Auto-detect ML-TT / FML fonts and convert automatically">Auto</button>
+          <button type="button" class="kv-enc-pill" data-enc="unicode" id="btnEncUnicode" title="Force standard Unicode Malayalam">Unicode</button>
+          <button type="button" class="kv-enc-pill" data-enc="mltt" id="btnEncMltt" title="Force Unicode -> ML-TT / FML conversion for any legacy font">ML-TT / FML</button>
+        </div>
+      </div>
+      <button type="button" id="btnCopyMlttText" class="kv-copy-mltt-btn" title="Convert current Headline & Summary to ML-TT/FML and copy to clipboard">📋 Copy ML-TT</button>
     </div>
 
         <!-- Row 2: Line Spacing (Left) & Active Text Mode (Right) -->
@@ -6584,7 +6660,7 @@ service cloud.firestore {
         <span class="dev-badge-icon">⚡</span>
         <span class="dev-title">Developed by <span class="dev-name">Ranju</span></span>
         <span class="dev-sep">•</span>
-        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.6.0</span>
+        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.7.0</span>
       </div>
       <div class="dev-copyright-text">
         &copy; 2026 Kozhikode Vision News &amp; Entertainment. All Rights Reserved.
@@ -6782,7 +6858,7 @@ service cloud.firestore {
   </div>
 
 
-<!-- 🎉 DAY SPECIAL CALENDAR, REMINDERS & 1-CLICK AUTO POSTER MODAL (v8.6.0) -->
+<!-- 🎉 DAY SPECIAL CALENDAR, REMINDERS & 1-CLICK AUTO POSTER MODAL (v8.7.0) -->
 <div id="kvDaySpecialModal" class="kv-ds-modal-overlay kv-hidden" role="dialog" aria-modal="true" aria-labelledby="kvDsModalTitle">
   <div class="kv-ds-modal-card">
     <div class="kv-ds-modal-header">
@@ -8723,23 +8799,35 @@ service cloud.firestore {
       });
     }
 
-    // Font selection change
+    // Font selection change (supports Web Fonts, PC Local Font blob() loading, & ML-TT/FML Auto-Detection!)
     if (selUnifiedFont) {
-      selUnifiedFont.addEventListener('change', function(e) {
+      selUnifiedFont.addEventListener('change', async function(e) {
         const val = e.target.value || 'Anek Malayalam';
         if (activeTextTarget === 'headline') {
           selectedHeadlineFont = val;
-          if (document.fonts && document.fonts.load) {
-            document.fonts.load('800 48px "' + val + '"').then(renderCard).catch(renderCard);
-          } else {
-            renderCard();
-          }
         } else {
           selectedSummaryFont = val;
-          if (document.fonts && document.fonts.load) {
-            document.fonts.load('500 28px "' + val + '"').then(renderCard).catch(renderCard);
-          } else {
-            renderCard();
+        }
+
+        // If this is a PC installed font discovered via queryLocalFonts(), load its binary blob into FontFace
+        // with weight '100 900' so Chrome Canvas renders the EXACT PC font immediately!
+        if (typeof window.__kvEnsurePcFontLoaded === 'function') {
+          await window.__kvEnsurePcFontLoaded(val);
+        }
+
+        if (document.fonts && document.fonts.load) {
+          Promise.all([
+            document.fonts.load('800 48px "' + val + '"'),
+            document.fonts.load('400 32px "' + val + '"')
+          ]).then(() => renderCard()).catch(() => renderCard());
+        } else {
+          renderCard();
+        }
+
+        // Inform user if ML-TT/FML auto-conversion kicked in
+        if (kvFontEncodingMode === 'auto' && isLegacyMlttFmlFontName(val)) {
+          if (typeof showToast === 'function') {
+            showToast('🔄 ML-TT / FML Auto-Converter Active for: ' + val);
           }
         }
       });
@@ -9855,11 +9943,144 @@ service cloud.firestore {
       return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
     }
 
+    // =========================================================================
+    // v8.7.0: OFFICIAL UNICODE -> ML-TT / FML MALAYALAM CONVERTER (SMC Standard)
+    // =========================================================================
+    let kvFontEncodingMode = 'auto'; // 'auto' | 'unicode' | 'mltt'
+    window.kvFontEncodingMode = kvFontEncodingMode;
+
+    const KV_MLTT_CONJUNCTS = [
+      ['ക്ക', '¡'], ['ക്ല', '¢'], ['ക്ഷ', '£'], ['ഗ്ഗ', '¤'], ['ഗ്ല', '¥'],
+      ['ങ്ക', '¦'], ['ങ്ങ', '§'], ['ച്ച', '¨'], ['ഞ്ച', '©'], ['ഞ്ഞ', 'ª'],
+      ['ട്ട', '«'], ['ണ്ട', '\u00AD'], ['ണ്ണ', '®'], ['ത്ത', '¯'], ['ത്ഥ', '°'],
+      ['ദ്ദ', '±'], ['ദ്ധ', '²'], ['ന്ത', '´'], ['ന്ദ', 'µ'], ['ന്ന', '¶'],
+      ['ന്മ', '·'], ['പ്പ', '¸'], ['പ്ല', '¹'], ['ബ്ബ', 'º'], ['ബ്ല', '»'],
+      ['മ്പ', '¼'], ['മ്മ', '½'], ['മ്ല', '¾'], ['യ്യ', '¿'], ['റ്റ', 'Á'],
+      ['ല്ല', 'Ã'], ['ള്ള', 'Å'], ['വ്വ', 'Æ'], ['ശ്ല', 'Ç'], ['ശ്ശ', 'È'],
+      ['സ്ല', 'É'], ['സ്സ', 'Ê'], ['ഹ്ല', 'Ë'], ['സ്റ്റ', 'Ì'], ['ഡ്ഡ', 'Í'],
+      ['ക്ട', 'Î'], ['ബ്ധ', 'Ï'], ['ബ്ദ', 'Ð'], ['ച്ഛ', 'Ñ'], ['ഹ്മ', 'Ò'],
+      ['ഹ്ന', 'Ó'], ['ന്ധ', 'Ô'], ['ത്സ', 'Õ'], ['ജ്ജ', 'Ö'], ['ണ്മ', '×'],
+      ['സ്ഥ', 'Ø'], ['ന്ഥ', 'Ù'], ['ജ്ഞ', 'Ú'], ['ത്ഭ', 'Û'], ['ഗ്മ', 'Ü'],
+      ['ശ്ച', 'Ý'], ['ണ്ഡ', 'Þ'], ['ത്മ', 'ß'], ['ക്ത', 'à'], ['ഗ്ന', 'á'],
+      ['ന്റ', 'â'], ['ഷ്ട', 'ã']
+    ].sort((a, b) => b[0].length - a[0].length);
+
+    const KV_MLTT_BASE = {
+      'ം': 'w', 'ഃ': 'x',
+      'അ': 'A', 'ആ': 'B', 'ഇ': 'C', 'ഈ': 'Cu', 'ഉ': 'D', 'ഊ': 'Du', 'ഋ': 'E', 'ഌ': '\\p',
+      'എ': 'F', 'ഏ': 'G', 'ഐ': 'sF', 'ഒ': 'H', 'ഓ': 'Hm', 'ഔ': 'Hu',
+      'ക': 'I', 'ഖ': 'J', 'ഗ': 'K', 'ഘ': 'L', 'ങ': 'M',
+      'ച': 'N', 'ഛ': 'O', 'ജ': 'P', 'ഝ': 'Q', 'ഞ': 'R',
+      'ട': 'S', 'ഠ': 'T', 'ഡ': 'U', 'ഢ': 'V', 'ണ': 'W',
+      'ത': 'X', 'ഥ': 'Y', 'ദ': 'Z', 'ധ': '[', 'ന': '\\',
+      'പ': ']', 'ഫ': '^', 'ബ': '_', 'ഭ': '`', 'മ': 'a',
+      'യ': 'b', 'ര': 'c', 'റ': 'd', 'ല': 'e', 'ള': 'f',
+      'ഴ': 'g', 'വ': 'h', 'ശ': 'i', 'ഷ': 'j', 'സ': 'k', 'ഹ': 'l',
+      'ൺ': '¬', 'ൻ': '³', 'ർ': 'À', 'ൽ': 'Â', 'ൾ': 'Ä',
+      'ാ': 'm', 'ി': 'n', 'ീ': 'o', 'ു': 'p', 'ൂ': 'q', 'ൃ': 'r',
+      'െ': 's', 'േ': 't', 'ൈ': 'ss', 'ൊ': 'sm', 'ോ': 'tm', 'ൌ': 'su', 'ൗ': 'u', '്': 'v'
+    };
+
+    function isLegacyMlttFmlFontName(fontFamily) {
+      if (!fontFamily) return false;
+      const f = String(fontFamily).trim();
+      // Matches ML-TT*, FML-*, MLW-TT*, ML-NILA, FML*, MLTT*, etc. (excludes Windows Unicode "Kartika")
+      return /(^|\s)(ml-|fml-|mlw-|mltt|fmltt|ml_|fml_|ism-|dv-tt|m-tt|f-tt)/i.test(f) ||
+             /ml-tt|fml-tt|mlw-tt|ml-nila|ml-kr|fml-leela|fml-padma|fml-revathi|fml-karthika/i.test(f);
+    }
+
+    function unicodeToMlttFml(input) {
+      if (!input || !/[\u0D00-\u0D7F]/.test(input)) return input || '';
+      let str = String(input)
+        .replace(/ണ്\u200d/g, 'ൺ')
+        .replace(/ന്\u200d/g, 'ൻ')
+        .replace(/ര്\u200d/g, 'ർ')
+        .replace(/ല്\u200d/g, 'ൽ')
+        .replace(/ള്\u200d/g, 'ൾ')
+        .replace(/[\u200c\u200d]/g, '');
+
+      let out = '';
+      let i = 0;
+      while (i < str.length) {
+        const code = str.charCodeAt(i);
+        if (code < 0x0D00 || code > 0x0D7F) {
+          out += str[i];
+          i++;
+          continue;
+        }
+        let baseGlyph = '';
+        let matchedLen = 0;
+        for (let c = 0; c < KV_MLTT_CONJUNCTS.length; c++) {
+          const key = KV_MLTT_CONJUNCTS[c][0];
+          if (str.startsWith(key, i)) {
+            baseGlyph = KV_MLTT_CONJUNCTS[c][1];
+            matchedLen = key.length;
+            break;
+          }
+        }
+        if (!matchedLen) {
+          const ch = str[i];
+          baseGlyph = KV_MLTT_BASE[ch] !== undefined ? KV_MLTT_BASE[ch] : ch;
+          matchedLen = 1;
+        }
+        i += matchedLen;
+
+        let hasRa = false;
+        let postMedials = '';
+        let safety = 0;
+        while (i < str.length && safety < 3) {
+          safety++;
+          if (str.startsWith('്ര', i)) { hasRa = true; i += 2; }
+          else if (str.startsWith('്യ', i)) { postMedials += 'y'; i += 2; }
+          else if (str.startsWith('്വ', i)) { postMedials += 'z'; i += 2; }
+          else break;
+        }
+
+        let preVowel = '';
+        let postVowel = '';
+        if (i < str.length) {
+          const m = str[i];
+          if (m === 'െ') { preVowel = 's'; i++; }
+          else if (m === 'േ') { preVowel = 't'; i++; }
+          else if (m === 'ൈ') { preVowel = 'ss'; i++; }
+          else if (m === 'ൊ') { preVowel = 's'; postVowel = 'm'; i++; }
+          else if (m === 'ോ') { preVowel = 't'; postVowel = 'm'; i++; }
+          else if (m === 'ൌ') { preVowel = 's'; postVowel = 'u'; i++; }
+          else if (m === 'ാ' || m === 'ി' || m === 'ീ' || m === 'ു' || m === 'ൂ' || m === 'ൃ' || m === 'ൗ' || m === '്') {
+            postVowel = KV_MLTT_BASE[m];
+            i++;
+          }
+        }
+        out += preVowel + (hasRa ? '{' : '') + baseGlyph + postMedials + postVowel;
+      }
+      return out;
+    }
+    window.unicodeToMlttFml = unicodeToMlttFml;
+
+    function getPrimaryFontFromCtx(context) {
+      if (!context || !context.font) return '';
+      const m = String(context.font).match(/px\s+["']?([^"',]+)/i);
+      return m ? m[1].trim() : '';
+    }
+
+    function maybeConvertForActiveFont(context, text) {
+      if (!text) return '';
+      const mode = kvFontEncodingMode || 'auto';
+      if (mode === 'unicode') return String(text);
+      if (mode === 'mltt') return unicodeToMlttFml(String(text));
+      const primaryFont = getPrimaryFontFromCtx(context);
+      if (isLegacyMlttFmlFontName(primaryFont)) {
+        return unicodeToMlttFml(String(text));
+      }
+      return String(text);
+    }
+
     function wrapMultilineText(context, text, x, y, maxWidth, lineHeight, maxLines = 4) {
       if (!text) return y;
+      const convertedText = maybeConvertForActiveFont(context, text);
 
       // Split into paragraphs by newline (\n) to preserve manual line breaks
-      const paragraphs = String(text).replace(/\r\n/g, '\n').split('\n');
+      const paragraphs = String(convertedText).replace(/\r\n/g, '\n').split('\n');
       let currentY = y;
       let totalLinesRendered = 0;
 
@@ -9922,7 +10143,8 @@ service cloud.firestore {
 
     function getHeadlineLines(context, text, maxWidth, maxLines) {
       if (!text) return [];
-      const paragraphs = String(text).replace(/\r\n/g, '\n').split('\n');
+      const convertedText = maybeConvertForActiveFont(context, text);
+      const paragraphs = String(convertedText).replace(/\r\n/g, '\n').split('\n');
       const lines = [];
       const limit = maxLines || 4;
 
@@ -12539,7 +12761,7 @@ service cloud.firestore {
     });
 
     // =========================================================================
-    // v8.6.0 ENGINE 1: PC INSTALLED FONTS & CUSTOM FONT UPLOADER (IndexedDB)
+    // v8.7.0 ENGINE 1: PC INSTALLED FONTS & CUSTOM FONT UPLOADER (IndexedDB)
     // =========================================================================
     (function initKvCustomAndPcFonts() {
       const selFont = document.getElementById('selUnifiedFont');
@@ -12676,7 +12898,28 @@ service cloud.firestore {
         otherFonts.forEach(f => addFontOption('optGrpPcSystem', '🖥️ PC Installed Fonts', f, '🖥️ '));
       }
 
-      // 1) Load PC Installed Fonts via Chrome/Edge Local Font Access API
+      const pcFontDataMap = {};
+      const pcFontLoadedSet = new Set();
+
+      window.__kvEnsurePcFontLoaded = async function(familyName) {
+        if (!familyName || pcFontLoadedSet.has(familyName)) return true;
+        const fData = pcFontDataMap[familyName];
+        if (!fData || typeof fData.blob !== 'function') return false;
+        try {
+          const blob = await fData.blob();
+          const buf = await blob.arrayBuffer();
+          const face = new FontFace(familyName, buf, { weight: '100 900', style: 'normal' });
+          await face.load();
+          document.fonts.add(face);
+          pcFontLoadedSet.add(familyName);
+          return true;
+        } catch (err) {
+          console.warn('PC font blob load note:', familyName, err);
+          return false;
+        }
+      };
+
+      // 1) Load PC Installed Fonts via Chrome/Edge Local Font Access API (with real blob() binary loading!)
       if (btnLoadPc) {
         btnLoadPc.addEventListener('click', async function() {
           if (typeof window.queryLocalFonts !== 'function') {
@@ -12690,7 +12933,21 @@ service cloud.firestore {
             const localFonts = await window.queryLocalFonts();
             const familySet = new Set();
             localFonts.forEach(f => {
-              if (f && f.family) familySet.add(f.family);
+              if (!f || !f.family) return;
+              familySet.add(f.family);
+              // Prefer Bold / SemiBold / Regular face for crisp news headlines
+              const st = (f.style || '').toLowerCase();
+              const existing = pcFontDataMap[f.family];
+              if (!existing) {
+                pcFontDataMap[f.family] = f;
+              } else {
+                const exSt = (existing.style || '').toLowerCase();
+                if ((st.includes('bold') && !st.includes('italic')) && !(exSt.includes('bold') && !exSt.includes('italic'))) {
+                  pcFontDataMap[f.family] = f;
+                } else if (st === 'regular' && exSt.includes('italic')) {
+                  pcFontDataMap[f.family] = f;
+                }
+              }
             });
             const families = Array.from(familySet);
             if (families.length === 0) {
@@ -12698,8 +12955,8 @@ service cloud.firestore {
             } else {
               populatePcFontsIntoDropdown(families);
               try { localStorage.setItem(PC_CACHE_KEY, JSON.stringify(families)); } catch (e) {}
-              setFontStatus('✅ Loaded ' + families.length + ' PC installed fonts! Select from Font Family dropdown above.', '#6ee7b7');
-              if (typeof showToast === 'function') showToast('🖥️ Loaded ' + families.length + ' PC fonts into Font Family list!');
+              setFontStatus('✅ Loaded ' + families.length + ' PC fonts (Unicode + ML-TT/FML supported!). Pick any font above.', '#6ee7b7');
+              if (typeof showToast === 'function') showToast('🖥️ Loaded ' + families.length + ' PC fonts! ML-TT / FML auto-converts automatically.');
             }
           } catch (err) {
             console.warn('queryLocalFonts error:', err);
@@ -12708,6 +12965,49 @@ service cloud.firestore {
           } finally {
             btnLoadPc.disabled = false;
             btnLoadPc.textContent = '🖥️ Load PC Fonts';
+          }
+        });
+      }
+
+      // Wire Converter Mode Pills (Auto / Unicode / ML-TT-FML) + Copy ML-TT button
+      document.querySelectorAll('.kv-enc-pill').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const mode = this.getAttribute('data-enc') || 'auto';
+          kvFontEncodingMode = mode;
+          window.kvFontEncodingMode = mode;
+          document.querySelectorAll('.kv-enc-pill').forEach(b => b.classList.toggle('active', b === this));
+          renderCard();
+          const labels = {
+            auto: '🔄 Auto Converter (Unicode + Auto ML-TT/FML)',
+            unicode: '🅰️ Unicode Mode Active',
+            mltt: '🔄 ML-TT / FML Converter FORCED ON'
+          };
+          setFontStatus(labels[mode] || '', mode === 'mltt' ? '#c4b5fd' : '#7dd3fc');
+          if (typeof showToast === 'function') showToast(labels[mode] || 'Mode updated');
+        });
+      });
+
+      const btnCopyMltt = document.getElementById('btnCopyMlttText');
+      if (btnCopyMltt) {
+        btnCopyMltt.addEventListener('click', async function() {
+          const hlConv = unicodeToMlttFml(headlineText || '');
+          const sumConv = summaryText ? unicodeToMlttFml(summaryText) : '';
+          const combined = sumConv ? (hlConv + '\n\n' + sumConv) : hlConv;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(combined);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = combined;
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            setFontStatus('📋 Copied ML-TT/FML text: ' + hlConv.slice(0, 40) + (hlConv.length > 40 ? '...' : ''), '#6ee7b7');
+            if (typeof showToast === 'function') showToast('📋 Converted ML-TT / FML text copied to clipboard!');
+          } catch (e) {
+            if (typeof showToast === 'function') showToast('⚠️ Copy failed — try selecting manually');
           }
         });
       }
@@ -12726,7 +13026,7 @@ service cloud.firestore {
               const rawName = file.name.replace(/.(ttf|otf|woff2?|eot)$/i, '').replace(/[_-]+/g, ' ').trim();
               const fontName = rawName || ('CustomFont_' + Date.now());
               const buf = await file.arrayBuffer();
-              const face = new FontFace(fontName, buf);
+              const face = new FontFace(fontName, buf, { weight: '100 900', style: 'normal' });
               await face.load();
               document.fonts.add(face);
               await saveUploadedFontToDb(fontName, buf);
@@ -12768,7 +13068,7 @@ service cloud.firestore {
         if (savedUploads.length > 0) {
           for (const item of savedUploads) {
             try {
-              const face = new FontFace(item.name, item.buffer);
+              const face = new FontFace(item.name, item.buffer, { weight: '100 900', style: 'normal' });
               await face.load();
               document.fonts.add(face);
               addFontOption('optGrpCustomUploaded', '⭐ Uploaded Custom Fonts', item.name, '⭐ ');
@@ -12787,7 +13087,7 @@ service cloud.firestore {
     })();
 
     // =========================================================================
-    // v8.6.0 ENGINE 2: DAY SPECIAL DAILY REMINDER & 1-CLICK AUTO POSTER CREATOR
+    // v8.7.0 ENGINE 2: DAY SPECIAL DAILY REMINDER & 1-CLICK AUTO POSTER CREATOR
     // =========================================================================
     (function initKvDaySpecialEngine() {
       const CUSTOM_DAYS_KEY = 'kv_custom_day_specials_v1';
