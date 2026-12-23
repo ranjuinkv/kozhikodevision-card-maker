@@ -10,12 +10,12 @@
   <meta http-equiv="Expires" content="0">
   <script>
     // === AUTO-UPDATE & PWA ENGINE v8.4.0 ===
-    var KV_LATEST_BUILD = '8.5.8';
+    var KV_LATEST_BUILD = '8.6.0';
     (function() {
       try {
         if ('serviceWorker' in navigator) {
           window.addEventListener('load', function() {
-            navigator.serviceWorker.register('sw.js?v=8.5.8').then(function(reg) {
+            navigator.serviceWorker.register('sw.js?v=8.6.0').then(function(reg) {
               console.log('KV PWA ServiceWorker active');
             }).catch(function(err) {
               console.log('SW registration note:', err);
@@ -39,13 +39,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="KV News Studio">
-  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=8.5.8">
-  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=8.5.8">
-  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=8.5.8">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=8.5.8">
-  <link rel="icon" type="image/x-icon" href="favicon.ico?v=8.5.8">
-  <link rel="shortcut icon" type="image/png" href="favicon.png?v=8.5.8">
-  <link rel="apple-touch-icon" href="favicon.png?v=8.5.8">
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png?v=8.6.0">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=8.6.0">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon.png?v=8.6.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png?v=8.6.0">
+  <link rel="icon" type="image/x-icon" href="favicon.ico?v=8.6.0">
+  <link rel="shortcut icon" type="image/png" href="favicon.png?v=8.6.0">
+  <link rel="apple-touch-icon" href="favicon.png?v=8.6.0">
 
   <!-- Google Fonts for Malayalam -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -4142,6 +4142,296 @@ html, body {
       white-space: normal !important;
     }
 
+    /* === v8.6.0: PC & CUSTOM FONT LOADER BAR === */
+    .kv-pc-font-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .kv-pc-font-btn {
+      flex: 1;
+      min-width: 112px;
+      padding: 6px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border-radius: 7px;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(30, 41, 59, 0.9));
+      color: #e0f2fe;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+    }
+    .kv-pc-font-btn:hover {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(2, 132, 199, 0.4));
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+    .kv-pc-font-btn.upload {
+      border-color: rgba(250, 204, 21, 0.45);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(30, 41, 59, 0.9));
+      color: #fef3c7;
+    }
+    .kv-pc-font-btn.upload:hover {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(217, 119, 6, 0.4));
+      border-color: #fbbf24;
+      color: #ffffff;
+    }
+    .kv-pc-font-btn.clear {
+      flex: 0 0 auto;
+      min-width: auto;
+      padding: 6px 8px;
+      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(127, 29, 29, 0.4);
+      color: #fca5a5;
+    }
+    .kv-pc-font-status {
+      width: 100%;
+      font-size: 10px;
+      color: #7dd3fc;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* === v8.6.0: DAY SPECIAL REMINDER BANNER & MODAL === */
+    .kv-dayspecial-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 14px;
+      background: linear-gradient(90deg, #451a03 0%, #7c2d12 40%, #1e1b4b 100%);
+      border-bottom: 1.5px solid rgba(251, 191, 36, 0.55);
+      color: #fef3c7;
+      font-size: 12px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      z-index: 40;
+    }
+    .kv-dayspecial-banner.kv-hidden {
+      display: none !important;
+    }
+    .kv-ds-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+      flex-wrap: wrap;
+    }
+    .kv-ds-pill {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+    }
+    .kv-ds-text {
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 12px;
+    }
+    .kv-ds-sub {
+      color: #fde68a;
+      font-weight: 600;
+      font-size: 11px;
+    }
+    .kv-ds-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .kv-ds-btn {
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 7px;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+      white-space: nowrap;
+    }
+    .kv-ds-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .kv-ds-btn.primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      box-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
+    }
+    .kv-ds-btn.secondary {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+    .kv-ds-btn.close {
+      background: transparent;
+      color: #fde68a;
+      padding: 4px 7px;
+      font-size: 13px;
+    }
+
+    .btn-stage-dayspecial {
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(180, 83, 9, 0.35));
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .btn-stage-dayspecial:hover {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+    }
+
+    /* Day Special Modal */
+    .kv-ds-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .kv-ds-modal-overlay.kv-hidden { display: none !important; }
+    .kv-ds-modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      background: #0b1120;
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: #f8fafc;
+    }
+    .kv-ds-modal-header {
+      padding: 14px 18px;
+      background: linear-gradient(90deg, #1e1b4b, #451a03);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .kv-ds-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 16px;
+      background: #0f172a;
+      border-bottom: 1px solid #1e293b;
+      overflow-x: auto;
+    }
+    .kv-ds-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .kv-ds-tab.active {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+    .kv-ds-modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .kv-ds-item {
+      background: #111a2e;
+      border: 1px solid #1e293b;
+      border-radius: 11px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .kv-ds-item.highlight {
+      border-color: #f59e0b;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(17, 26, 46, 0.96));
+    }
+    .kv-ds-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+      min-width: 210px;
+    }
+    .kv-ds-date-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fbbf24;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .kv-ds-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .kv-ds-desc {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+    .kv-ds-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kv-ds-form input, .kv-ds-form select, .kv-ds-form textarea {
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #ffffff;
+      border-radius: 7px;
+      padding: 7px 9px;
+      font-size: 12px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    @media (max-width: 600px) {
+      .kv-ds-form { grid-template-columns: 1fr; }
+      .kv-dayspecial-banner { padding: 6px 10px; }
+    }
+
   </style>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
@@ -4602,6 +4892,21 @@ service cloud.firestore {
         <button id="btnDismissNotice" type="button" class="notice-close-btn" title="Dismiss Notice">✕</button>
       </div>
 
+      <!-- 🎉 AUTOMATIC DAY SPECIAL REMINDER BANNER (v8.6.0) -->
+      <div id="kvDaySpecialBanner" class="kv-dayspecial-banner kv-hidden" role="region" aria-label="Day Special Reminder">
+        <div class="kv-ds-left">
+          <span id="kvDsBannerPill" class="kv-ds-pill">🎉 DAY SPECIAL</span>
+          <span id="kvDsBannerTitle" class="kv-ds-text">Today's Special Day</span>
+          <span id="kvDsBannerSub" class="kv-ds-sub"></span>
+        </div>
+        <div class="kv-ds-actions">
+          <button id="btnDsAutoCreateToday" type="button" class="kv-ds-btn primary">✨ Auto-Create Poster</button>
+          <button id="btnDsAutoCreateTomorrow" type="button" class="kv-ds-btn secondary kv-hidden">🔔 Tomorrow Poster</button>
+          <button id="btnDsBannerAllDays" type="button" class="kv-ds-btn secondary">📅 All Days</button>
+          <button id="btnDsDismissBanner" type="button" class="kv-ds-btn close" title="Dismiss Reminder">✕</button>
+        </div>
+      </div>
+
     
 
     <!-- 2. FIXED LIVE CARD PREVIEW AREA (Always Stays Here!) -->
@@ -4634,6 +4939,9 @@ service cloud.firestore {
           🔒 Locked
         </button>
         <div id="previewDimBadge" class="preview-res-badge">1:1 POST (1080 × 1080)</div>
+        <button id="btnOpenDaySpecial" type="button" class="btn-stage-dayspecial" title="Day Special Reminders & 1-Click Auto Poster">
+          🎉 Day Special
+        </button>
       </div>
       <div class="stage-zoom-controls" id="stageZoomControls">
         <button id="btnCanvasFit" type="button" class="btn-stage-ctrl" title="Fit to Screen">📐 Fit</button>
@@ -5415,7 +5723,7 @@ service cloud.firestore {
           <label class="form-label" style="font-size:10px; margin-bottom:0;">👤 Byline:</label>
           <button id="btnSyncMyByline" type="button" class="btn-tactile" style="font-size:9px; padding:1px 5px; background:rgba(56,189,248,0.2); border:1px solid #38bdf8; color:#38bdf8; border-radius:4px; cursor:pointer;">My Name</button>
         </div>
-        <input id="txtReporter" type="text" class="form-input" value="വിഷൻ ന്യൂസ് കോഴിക്കോട്" style="font-size:11px; padding:5px 7px;">
+        <input id="txtReporter" type="text" class="form-input" value="കോഴിക്കോട് വിഷൻ ന്യൂസ്" style="font-size:11px; padding:5px 7px;">
       </div>
     </div>
   </div>
@@ -5442,6 +5750,21 @@ service cloud.firestore {
         </div>
         <input id="headlineSizeRange" type="range" min="28" max="84" step="2" value="54" style="width:100%; accent-color:#38bdf8; cursor:pointer;">
       </div>
+    </div>
+
+    <!-- Row 1.5: PC Installed Fonts & Custom Font Upload (.ttf / .otf / .woff2) -->
+    <div class="kv-pc-font-bar" id="kvPcFontBar">
+      <button id="btnLoadPcFonts" type="button" class="kv-pc-font-btn" title="Load all fonts installed on your Windows/Mac PC into the Font dropdown">
+        🖥️ Load PC Fonts
+      </button>
+      <button id="btnUploadCustomFont" type="button" class="kv-pc-font-btn upload" title="Upload .ttf, .otf, or .woff2 font file from PC or Phone (saved permanently)">
+        ➕ Add Font (.ttf/.otf)
+      </button>
+      <button id="btnClearCustomFonts" type="button" class="kv-pc-font-btn clear kv-hidden" title="Remove uploaded custom fonts">
+        🗑️
+      </button>
+      <input id="inpCustomFontFile" type="file" accept=".ttf,.otf,.woff,.woff2" multiple style="display:none;">
+      <div id="kvPcFontStatus" class="kv-pc-font-status"></div>
     </div>
 
         <!-- Row 2: Line Spacing (Left) & Active Text Mode (Right) -->
@@ -6261,7 +6584,7 @@ service cloud.firestore {
         <span class="dev-badge-icon">⚡</span>
         <span class="dev-title">Developed by <span class="dev-name">Ranju</span></span>
         <span class="dev-sep">•</span>
-        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.5.8</span>
+        <span class="dev-studio-tag">Kozhikode Vision Official Media Studio v8.6.0</span>
       </div>
       <div class="dev-copyright-text">
         &copy; 2026 Kozhikode Vision News &amp; Entertainment. All Rights Reserved.
@@ -6457,6 +6780,36 @@ service cloud.firestore {
       </div>
     </div>
   </div>
+
+
+<!-- 🎉 DAY SPECIAL CALENDAR, REMINDERS & 1-CLICK AUTO POSTER MODAL (v8.6.0) -->
+<div id="kvDaySpecialModal" class="kv-ds-modal-overlay kv-hidden" role="dialog" aria-modal="true" aria-labelledby="kvDsModalTitle">
+  <div class="kv-ds-modal-card">
+    <div class="kv-ds-modal-header">
+      <div>
+        <div id="kvDsModalTitle" style="font-size:15px; font-weight:900; color:#fef08a; display:flex; align-items:center; gap:7px;">
+          🎉 Day Special — Reminders &amp; Auto Poster
+        </div>
+        <div style="font-size:11px; color:#cbd5e1; margin-top:2px;">
+          1-Click Automatic Malayalam Greeting Poster + Daily Advance Reminder
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button id="btnDsEnableNotify" type="button" class="kv-ds-btn secondary" title="Enable Chrome Reminder Notification">🔔 Alerts</button>
+        <button id="btnDsCloseModal" type="button" class="kv-ds-btn secondary" style="padding:5px 10px;">✕</button>
+      </div>
+    </div>
+
+    <div class="kv-ds-tabs" id="kvDsTabs">
+      <button type="button" class="kv-ds-tab active" data-dstab="upcoming">🔥 Today &amp; Upcoming</button>
+      <button type="button" class="kv-ds-tab" data-dstab="festivals">🪔 Kerala Festivals</button>
+      <button type="button" class="kv-ds-tab" data-dstab="all">📅 All 12 Months</button>
+      <button type="button" class="kv-ds-tab" data-dstab="custom">➕ Add Custom Day</button>
+    </div>
+
+    <div id="kvDsModalBody" class="kv-ds-modal-body"></div>
+  </div>
+</div>
 
   <!-- Toast Notification -->
   <div id="toastMsg">Card downloaded successfully!</div>
@@ -6751,7 +7104,7 @@ service cloud.firestore {
     let headlineText = 'കോഴിക്കോട് ബീച്ചിൽ പുതിയ ടൂറിസം പദ്ധതിക്ക് തുടക്കമായി';
     let summaryText = 'മന്ത്രി മുഹമ്മദ് റിയാസ് ഉദ്ഘാടനം ചെയ്തു; ആദ്യഘട്ടത്തിൽ 10 കോടിയുടെ സമഗ്ര വികസനം നടപ്പാക്കും.';
     let locationText = 'കോഴിക്കോട്'; window.locationText = locationText;
-    let reporterText = 'വിഷൻ ന്യൂസ് കോഴിക്കോട്';
+    let reporterText = 'കോഴിക്കോട് വിഷൻ ന്യൂസ്';
     let headlineOffsetX = 0;
     let headlineOffsetY = 0;
     let summaryOffsetY = 0;
@@ -10064,6 +10417,30 @@ service cloud.firestore {
         bgGrad.addColorStop(1, '#0a0201');
         accentColor = '#f97316';
         glowColor = 'rgba(249, 115, 22, 0.24)';
+      } else if (textCardTheme === 'festive') {
+        bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#7c2d12');
+        bgGrad.addColorStop(0.35, '#450a0a');
+        bgGrad.addColorStop(0.7, '#1e1b4b');
+        bgGrad.addColorStop(1, '#09061a');
+        accentColor = '#f59e0b';
+        glowColor = 'rgba(251, 191, 36, 0.28)';
+      } else if (textCardTheme === 'nature') {
+        bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, '#065f46');
+        bgGrad.addColorStop(0.35, '#064e3b');
+        bgGrad.addColorStop(0.7, '#022c22');
+        bgGrad.addColorStop(1, '#011712');
+        accentColor = '#10b981';
+        glowColor = 'rgba(16, 185, 129, 0.26)';
+      } else if (textCardTheme === 'patriotic') {
+        bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+        bgGrad.addColorStop(0, '#7c2d12');
+        bgGrad.addColorStop(0.35, '#0f172a');
+        bgGrad.addColorStop(0.72, '#064e3b');
+        bgGrad.addColorStop(1, '#021a14');
+        accentColor = '#f97316';
+        glowColor = 'rgba(249, 115, 22, 0.24)';
       } else if (textCardTheme === 'quote') {
         bgGrad = ctx.createLinearGradient(0, 0, 0, H);
         bgGrad.addColorStop(0, '#1e293b');
@@ -10085,6 +10462,38 @@ service cloud.firestore {
 
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
+
+      // Subtle festive ornamental border for Day Special posters
+      if (textCardTheme === 'festive' || textCardTheme === 'nature' || textCardTheme === 'patriotic') {
+        ctx.save();
+        ctx.strokeStyle = (textCardTheme === 'nature') ? 'rgba(52, 211, 153, 0.45)' : 'rgba(251, 191, 36, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(22, 22, W - 44, H - 82, 18);
+        ctx.stroke();
+
+        // Corner accent stars / sparkles
+        const sparkPts = [
+          [W - 65, 130], [W - 115, 175], [85, H - 140], [W - 90, H - 135]
+        ];
+        ctx.fillStyle = (textCardTheme === 'nature') ? 'rgba(110, 231, 183, 0.38)' : 'rgba(253, 224, 71, 0.42)';
+        sparkPts.forEach(function(pt) {
+          ctx.beginPath();
+          ctx.arc(pt[0], pt[1], 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Subtle tricolor ribbon on top edge for patriotic days
+        if (textCardTheme === 'patriotic') {
+          ctx.fillStyle = '#f97316';
+          ctx.fillRect(0, 0, W / 3, 7);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(W / 3, 0, W / 3, 7);
+          ctx.fillStyle = '#16a34a';
+          ctx.fillRect((W / 3) * 2, 0, W / 3, 7);
+        }
+        ctx.restore();
+      }
 
       // Subtle broadcast center glow
       const radialGlow = ctx.createRadialGradient(W / 2, H * 0.48, 20, W / 2, H * 0.48, W * 0.7);
@@ -12128,6 +12537,661 @@ service cloud.firestore {
       showTextCardQuotes = !!this.checked;
       renderCard();
     });
+
+    // =========================================================================
+    // v8.6.0 ENGINE 1: PC INSTALLED FONTS & CUSTOM FONT UPLOADER (IndexedDB)
+    // =========================================================================
+    (function initKvCustomAndPcFonts() {
+      const selFont = document.getElementById('selUnifiedFont');
+      const btnLoadPc = document.getElementById('btnLoadPcFonts');
+      const btnUpload = document.getElementById('btnUploadCustomFont');
+      const btnClear = document.getElementById('btnClearCustomFonts');
+      const inpFile = document.getElementById('inpCustomFontFile');
+      const statusEl = document.getElementById('kvPcFontStatus');
+
+      const DB_NAME = 'KV_CustomFontsDB';
+      const STORE_NAME = 'fonts';
+      const PC_CACHE_KEY = 'kv_pc_font_families_v1';
+
+      function setFontStatus(msg, color) {
+        if (!statusEl) return;
+        statusEl.textContent = msg;
+        statusEl.style.color = color || '#7dd3fc';
+        statusEl.style.display = msg ? 'block' : 'none';
+      }
+
+      function openFontDb() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function(ev) {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME, { keyPath: 'name' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveUploadedFontToDb(name, arrayBuffer) {
+        try {
+          const db = await openFontDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put({ name: name, buffer: arrayBuffer, addedAt: Date.now() });
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {
+          console.warn('Font DB save note:', e);
+        }
+      }
+
+      async function loadAllUploadedFontsFromDb() {
+        try {
+          const db = await openFontDb();
+          return await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function clearUploadedFontsDb() {
+        try {
+          const db = await openFontDb();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).clear();
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {}
+      }
+
+      function ensureOptGroup(id, label) {
+        if (!selFont) return null;
+        let grp = document.getElementById(id);
+        if (!grp) {
+          grp = document.createElement('optgroup');
+          grp.id = id;
+          grp.label = label;
+          selFont.appendChild(grp);
+        }
+        return grp;
+      }
+
+      function addFontOption(groupId, groupLabel, familyName, displayPrefix) {
+        if (!selFont || !familyName) return;
+        const grp = ensureOptGroup(groupId, groupLabel);
+        if (!grp) return;
+        const exists = Array.from(selFont.options).some(opt => opt.value === familyName);
+        if (exists) return;
+        const opt = document.createElement('option');
+        opt.value = familyName;
+        opt.textContent = (displayPrefix || '') + familyName;
+        opt.style.fontFamily = '"' + familyName + '", sans-serif';
+        grp.appendChild(opt);
+      }
+
+      function applySelectedFontImmediate(familyName) {
+        if (!familyName) return;
+        if (activeTextTarget === 'headline') {
+          selectedHeadlineFont = familyName;
+        } else {
+          selectedSummaryFont = familyName;
+        }
+        if (selFont) selFont.value = familyName;
+        if (document.fonts && document.fonts.load) {
+          Promise.all([
+            document.fonts.load('700 48px "' + familyName + '"'),
+            document.fonts.load('400 32px "' + familyName + '"')
+          ]).then(() => renderCard()).catch(() => renderCard());
+        } else {
+          renderCard();
+        }
+      }
+
+      function populatePcFontsIntoDropdown(families) {
+        if (!Array.isArray(families) || families.length === 0) return;
+        const indicRegex = /(malayalam|rachana|meera|chilanka|dyuthi|karumbi|uroob|manjari|gayathri|suruma|anjali|keraleeyam|nirmala|kartika|ml-|fml-|anek|baloo|noto|raghu|rit|panmana|sundar)/i;
+        const malFonts = [];
+        const otherFonts = [];
+
+        families.forEach(fam => {
+          if (indicRegex.test(fam)) malFonts.push(fam);
+          else otherFonts.push(fam);
+        });
+
+        malFonts.sort((a, b) => a.localeCompare(b));
+        otherFonts.sort((a, b) => a.localeCompare(b));
+
+        malFonts.forEach(f => addFontOption('optGrpPcMalayalam', '🇮🇳 PC Malayalam & Indic Fonts', f, '🇮🇳 '));
+        otherFonts.forEach(f => addFontOption('optGrpPcSystem', '🖥️ PC Installed Fonts', f, '🖥️ '));
+      }
+
+      // 1) Load PC Installed Fonts via Chrome/Edge Local Font Access API
+      if (btnLoadPc) {
+        btnLoadPc.addEventListener('click', async function() {
+          if (typeof window.queryLocalFonts !== 'function') {
+            setFontStatus('ℹ️ PC auto-scan works in Chrome/Edge Desktop. Use "➕ Add Font (.ttf/.otf)" on this device!', '#fde68a');
+            if (typeof showToast === 'function') showToast('ℹ️ Use "➕ Add Font (.ttf/.otf)" to load font files on this browser/phone');
+            return;
+          }
+          try {
+            btnLoadPc.disabled = true;
+            btnLoadPc.textContent = '⏳ Scanning PC...';
+            const localFonts = await window.queryLocalFonts();
+            const familySet = new Set();
+            localFonts.forEach(f => {
+              if (f && f.family) familySet.add(f.family);
+            });
+            const families = Array.from(familySet);
+            if (families.length === 0) {
+              setFontStatus('⚠️ No PC fonts returned. Please allow font access permission in Chrome.', '#fca5a5');
+            } else {
+              populatePcFontsIntoDropdown(families);
+              try { localStorage.setItem(PC_CACHE_KEY, JSON.stringify(families)); } catch (e) {}
+              setFontStatus('✅ Loaded ' + families.length + ' PC installed fonts! Select from Font Family dropdown above.', '#6ee7b7');
+              if (typeof showToast === 'function') showToast('🖥️ Loaded ' + families.length + ' PC fonts into Font Family list!');
+            }
+          } catch (err) {
+            console.warn('queryLocalFonts error:', err);
+            setFontStatus('⚠️ Font access denied or blocked. You can also use "➕ Add Font (.ttf/.otf)"!', '#fca5a5');
+            if (typeof showToast === 'function') showToast('⚠️ Please allow PC Font access or upload .ttf/.otf file');
+          } finally {
+            btnLoadPc.disabled = false;
+            btnLoadPc.textContent = '🖥️ Load PC Fonts';
+          }
+        });
+      }
+
+      // 2) Upload .ttf / .otf / .woff / .woff2 font files (works on PC, Mobile & Android APK)
+      if (btnUpload && inpFile) {
+        btnUpload.addEventListener('click', () => inpFile.click());
+        inpFile.addEventListener('change', async function(e) {
+          const files = Array.from(e.target.files || []);
+          if (files.length === 0) return;
+          let lastLoadedName = '';
+          let count = 0;
+
+          for (const file of files) {
+            try {
+              const rawName = file.name.replace(/.(ttf|otf|woff2?|eot)$/i, '').replace(/[_-]+/g, ' ').trim();
+              const fontName = rawName || ('CustomFont_' + Date.now());
+              const buf = await file.arrayBuffer();
+              const face = new FontFace(fontName, buf);
+              await face.load();
+              document.fonts.add(face);
+              await saveUploadedFontToDb(fontName, buf);
+              addFontOption('optGrpCustomUploaded', '⭐ Uploaded Custom Fonts', fontName, '⭐ ');
+              lastLoadedName = fontName;
+              count++;
+            } catch (err) {
+              console.error('Custom font load failed:', file.name, err);
+            }
+          }
+
+          inpFile.value = '';
+          if (count > 0) {
+            if (btnClear) btnClear.classList.remove('kv-hidden');
+            setFontStatus('✅ Saved & applied custom font: ' + lastLoadedName, '#fde68a');
+            applySelectedFontImmediate(lastLoadedName);
+            if (typeof showToast === 'function') showToast('⭐ Font added & applied: ' + lastLoadedName);
+          } else {
+            setFontStatus('❌ Could not load font file. Please pick a valid .ttf, .otf, or .woff2 file.', '#fca5a5');
+          }
+        });
+      }
+
+      if (btnClear) {
+        btnClear.addEventListener('click', async function() {
+          await clearUploadedFontsDb();
+          const grp = document.getElementById('optGrpCustomUploaded');
+          if (grp) grp.remove();
+          btnClear.classList.add('kv-hidden');
+          applySelectedFontImmediate('Anek Malayalam');
+          setFontStatus('🗑️ Removed uploaded custom fonts.', '#94a3b8');
+          if (typeof showToast === 'function') showToast('🗑️ Custom uploaded fonts cleared');
+        });
+      }
+
+      // Auto-restore saved uploaded fonts + cached PC fonts on startup
+      (async function restoreSavedFontsOnBoot() {
+        const savedUploads = await loadAllUploadedFontsFromDb();
+        if (savedUploads.length > 0) {
+          for (const item of savedUploads) {
+            try {
+              const face = new FontFace(item.name, item.buffer);
+              await face.load();
+              document.fonts.add(face);
+              addFontOption('optGrpCustomUploaded', '⭐ Uploaded Custom Fonts', item.name, '⭐ ');
+            } catch (e) {}
+          }
+          if (btnClear) btnClear.classList.remove('kv-hidden');
+        }
+
+        try {
+          const cachedPc = JSON.parse(localStorage.getItem(PC_CACHE_KEY) || '[]');
+          if (Array.isArray(cachedPc) && cachedPc.length > 0) {
+            populatePcFontsIntoDropdown(cachedPc);
+          }
+        } catch (e) {}
+      })();
+    })();
+
+    // =========================================================================
+    // v8.6.0 ENGINE 2: DAY SPECIAL DAILY REMINDER & 1-CLICK AUTO POSTER CREATOR
+    // =========================================================================
+    (function initKvDaySpecialEngine() {
+      const CUSTOM_DAYS_KEY = 'kv_custom_day_specials_v1';
+      const MONTHS_SHORT = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+      // Comprehensive Kerala, National & International Annual Day Specials (mm-dd)
+      const BUILTIN_DAY_SPECIALS = [
+        { mm: 1, dd: 1,  title: 'New Year (പുതുവത്സരം)', badge: '✨ പുതുവത്സരാശംസകൾ', headline: 'ഏവർക്കും ഹൃദയം നിറഞ്ഞ പുതുവത്സരാശംസകൾ!', summary: 'സ്നേഹവും സമാധാനവും സമൃദ്ധിയും നിറഞ്ഞ ഒരു മനോഹര പുതുവർഷം ആശംസിക്കുന്നു — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'festive' },
+        { mm: 1, dd: 12, title: 'National Youth Day (ദേശീയ യുവജന ദിനം)', badge: '🔥 ദേശീയ യുവജന ദിനം', headline: 'ദേശീയ യുവജന ദിനാശംസകൾ!', summary: 'സ്വാമി വിവേകാനന്ദന്റെ ജന്മദിനത്തിൽ നാടിന്റെ കരുത്തായ യുവതലമുറയ്ക്ക് ഹൃദയം നിറഞ്ഞ ആശംസകൾ.', theme: 'alert' },
+        { mm: 1, dd: 15, title: 'Indian Army Day (കരസേനാ ദിനം)', badge: '🇮🇳 കരസേനാ ദിനം', headline: 'രാജ്യത്തിന്റെ കാവൽഭടന്മാർക്ക് സല്യൂട്ട്!', summary: 'ഇന്ത്യൻ കരസേനാ ദിനത്തിൽ ധീരജവാന്മാർക്ക് കോഴിക്കോട് വിഷൻ ന്യൂസിന്റെ ആദരവും ആശംസകളും.', theme: 'patriotic' },
+        { mm: 1, dd: 26, title: 'Republic Day (റിപ്പബ്ലിക് ദിനം)', badge: '🇮🇳 റിപ്പബ്ലിക് ദിനാശംസകൾ', headline: 'ഏവർക്കും ഹൃദയം നിറഞ്ഞ റിപ്പബ്ലിക് ദിനാശംസകൾ!', summary: 'ഭരണഘടനയുടെ മൂല്യങ്ങളും രാജ്യത്തിന്റെ ഐക്യവും കാത്തുസൂക്ഷിക്കാം — ജയ് ഹിന്ദ്!', theme: 'patriotic' },
+        { mm: 1, dd: 30, title: 'Martyrs Day (രക്തസാക്ഷി ദിനം)', badge: '🕯️ ഗാന്ധിജി സ്മരണ', headline: 'രാഷ്ട്രപിതാവ് മഹാത്മാഗാന്ധിക്ക് പ്രണാമം', summary: 'സത്യത്തിന്റെയും അഹിംസയുടെയും പാത ലോകത്തിന് കാണിച്ചുതന്ന ബാപ്പുജിയുടെ ഓർമ്മകൾക്ക് മുന്നിൽ ആദരാഞ്ജലികൾ.', theme: 'quote' },
+        { mm: 2, dd: 4,  title: 'World Cancer Day (ലോക ക്യാൻസർ ദിനം)', badge: '🎗️ ലോക ക്യാൻസർ ദിനം', headline: 'ക്യാൻസറിനെതിരെ കൈകോർക്കാം — നേരത്തെയുള്ള കണ്ടെത്തൽ ജീവൻ രക്ഷിക്കും', summary: 'ബോധവൽക്കരണവും കരുതലും വഴി ക്യാൻസറിനെ പ്രതിരോധിക്കാം — ലോക ക്യാൻസർ ദിന സന്ദേശം.', theme: 'statement' },
+        { mm: 2, dd: 21, title: 'Mother Language Day (ലോക മാതൃഭാഷാ ദിനം)', badge: '📖 ലോക മാതൃഭാഷാ ദിനം', headline: 'മലയാളമാണ് നമ്മുടെ അഭിമാനം — ലോക മാതൃഭാഷാ ദിനാശംസകൾ!', summary: 'മാതൃഭാഷയെ സ്നേഹിക്കാം, സംരക്ഷിക്കാം, വരുംതലമുറയ്ക്ക് കൈമാറാം.', theme: 'festive' },
+        { mm: 2, dd: 28, title: 'National Science Day (ദേശീയ ശാസ്ത്ര ദിനം)', badge: '🔬 ദേശീയ ശാസ്ത്ര ദിനം', headline: 'ദേശീയ ശാസ്ത്ര ദിനാശംസകൾ!', summary: 'ശാസ്ത്രബോധവും പുതിയ കണ്ടുപിടുത്തങ്ങളും നാടിന്റെ പുരോഗതിക്ക് വഴിയൊരുക്കട്ടെ.', theme: 'statement' },
+        { mm: 3, dd: 8,  title: 'Women’s Day (അന്താരാഷ്ട്ര വനിതാ ദിനം)', badge: '🌸 വനിതാ ദിനാശംസകൾ', headline: 'ഏവർക്കും ഹൃദയം നിറഞ്ഞ അന്താരാഷ്ട്ര വനിതാ ദിനാശംസകൾ!', summary: 'സ്നേഹവും കരുത്തും ആത്മവിശ്വാസവും പകരുന്ന എല്ലാ വനിതകൾക്കും കോഴിക്കോട് വിഷൻ ന്യൂസിന്റെ ആദരവും ആശംസകളും.', theme: 'festive' },
+        { mm: 3, dd: 22, title: 'World Water Day (ലോക ജലദിനം)', badge: '💧 ലോക ജലദിനം', headline: 'ഓരോ തുള്ളി ജലവും അമൂല്യമാണ് — സംരക്ഷിക്കാം നാളേയ്ക്കായി!', summary: 'ലോക ജലദിനത്തിൽ ജലസംരക്ഷണത്തിന്റെ സന്ദേശം എല്ലാവരിലേക്കും എത്തിക്കാം.', theme: 'statement' },
+        { mm: 4, dd: 7,  title: 'World Health Day (ലോക ആരോഗ്യ ദിനം)', badge: '❤️ ലോക ആരോഗ്യ ദിനം', headline: 'ആരോഗ്യമാണ് ഏറ്റവും വലിയ സമ്പത്ത്!', summary: 'ലോക ആരോഗ്യ ദിനത്തിൽ ആരോഗ്യകരമായ ജീവിതശൈലിയും കരുതലും ഉറപ്പാക്കാം.', theme: 'nature' },
+        { mm: 4, dd: 14, title: 'Vishu & Ambedkar Jayanti (വിഷു / അംബേദ്കർ ജയന്തി)', badge: '🌼 വിഷു ആശംസകൾ', headline: 'ഏവർക്കും ഐശ്വര്യപൂർണ്ണമായ വിഷു ആശംസകൾ!', summary: 'കണിക്കൊന്നയുടെ ശോഭയും സന്തോഷവും സമൃദ്ധിയും എല്ലാവരുടെയും ജീവിതത്തിൽ നിറയട്ടെ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'festive' },
+        { mm: 4, dd: 22, title: 'World Earth Day (ലോക ഭൗമദിനം)', badge: '🌍 ലോക ഭൗമദിനം', headline: 'ഭൂമിയെ സ്നേഹിക്കാം, പ്രകൃതിയെ സംരക്ഷിക്കാം!', summary: 'വരുംതലമുറയ്ക്കായി ഹരിതാഭമായ ഒരു ഭൂമി കാത്തുസൂക്ഷിക്കാം — ലോക ഭൗമദിനാശംസകൾ.', theme: 'nature' },
+        { mm: 5, dd: 1,  title: 'May Day / Labour Day (ലോക തൊഴിലാളി ദിനം)', badge: '✊ മെയ് ദിനാശംസകൾ', headline: 'അധ്വാനിക്കുന്ന എല്ലാ തൊഴിലാളികൾക്കും മെയ് ദിനാശംസകൾ!', summary: 'നാടിന്റെ വളർച്ചയ്ക്ക് വിയർപ്പൊഴുക്കുന്ന ഓരോ തൊഴിലാളിക്കും കോഴിക്കോട് വിഷൻ ന്യൂസിന്റെ ആദരവ്.', theme: 'breaking' },
+        { mm: 5, dd: 3,  title: 'World Press Freedom Day (മാധ്യമ സ്വാതന്ത്ര്യ ദിനം)', badge: '📰 മാധ്യമ സ്വാതന്ത്ര്യ ദിനം', headline: 'സത്യസന്ധമായ വാർത്തകൾ ജനാധിപത്യത്തിന്റെ കരുത്താണ്!', summary: 'ലോക മാധ്യമ സ്വാതന്ത്ര്യ ദിനത്തിൽ എല്ലാ മാധ്യമപ്രവർത്തകർക്കും ഹൃദയം നിറഞ്ഞ ആശംസകൾ.', theme: 'statement' },
+        { mm: 5, dd: 12, title: 'International Nurses Day (അന്താരാഷ്ട്ര നഴ്സസ് ദിനം)', badge: '🩺 നഴ്സസ് ദിനാശംസകൾ', headline: 'കരുതലിന്റെ മാലാഖമാർക്ക് അന്താരാഷ്ട്ര നഴ്സസ് ദിനാശംസകൾ!', summary: 'സ്നേഹത്തോടെയും അർപ്പണബോധത്തോടെയും സേവനം ചെയ്യുന്ന എല്ലാ നഴ്സുമാർക്കും ആദരവ്.', theme: 'statement' },
+        { mm: 6, dd: 5,  title: 'World Environment Day (ലോക പരിസ്ഥിതി ദിനം)', badge: '🌿 പരിസ്ഥിതി ദിനം', headline: 'ഒരു തൈ നടാം, നാളേയ്ക്കായി പ്രകൃതിയെ സംരക്ഷിക്കാം!', summary: 'ലോക പരിസ്ഥിതി ദിനത്തിൽ പച്ചപ്പും ശുദ്ധവായുവും കാത്തുസൂക്ഷിക്കാൻ പ്രതിജ്ഞയെടുക്കാം.', theme: 'nature' },
+        { mm: 6, dd: 19, title: 'Reading Day (വായനാദിനം)', badge: '📚 വായനാദിനാശംസകൾ', headline: 'വായിച്ചു വളരുക — ഏവർക്കും വായനാദിനാശംസകൾ!', summary: 'പി.എൻ. പണിക്കരുടെ ഓർമ്മദിനത്തിൽ വായനയുടെ വെളിച്ചം ഓരോ വീട്ടിലും പകരാം.', theme: 'statement' },
+        { mm: 6, dd: 21, title: 'International Yoga Day (അന്താരാഷ്ട്ര യോഗാ ദിനം)', badge: '🧘 യോഗാ ദിനാശംസകൾ', headline: 'ആരോഗ്യമുള്ള മനസ്സിനും ശരീരത്തിനും യോഗ ശീലമാക്കാം!', summary: 'അന്താരാഷ്ട്ര യോഗാ ദിനത്തിൽ ഏവർക്കും സന്തോഷവും ആരോഗ്യവും ആശംസിക്കുന്നു.', theme: 'nature' },
+        { mm: 6, dd: 26, title: 'Anti-Drug Day (ലഹരിവിരുദ്ധ ദിനം)', badge: '🚫 ലഹരിവിരുദ്ധ ദിനം', headline: 'ലഹരിയോട് വിട പറയാം — ജീവിതമാണ് ഏറ്റവും വലിയ ലഹരി!', summary: 'ലഹരിമുക്ത കേരളത്തിനായി നമുക്കൊരുമിച്ച് കൈകോർക്കാം — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'breaking' },
+        { mm: 7, dd: 1,  title: 'National Doctors Day (ദേശീയ ഡോക്ടർ ദിനം)', badge: '⚕️ ഡോക്ടർ ദിനാശംസകൾ', headline: 'ജീവൻ രക്ഷിക്കുന്ന എല്ലാ ഡോക്ടർമാർക്കും ഹൃദയം നിറഞ്ഞ ആശംസകൾ!', summary: 'ദേശീയ ഡോക്ടർ ദിനത്തിൽ ആതുരസേവന രംഗത്തെ എല്ലാ ഡോക്ടർമാർക്കും ആദരവ്.', theme: 'statement' },
+        { mm: 7, dd: 26, title: 'Kargil Vijay Diwas (കാർഗിൽ വിജയ് ദിവസ്)', badge: '🇮🇳 കാർഗിൽ വിജയ് ദിവസ്', headline: 'കാർഗിൽ യുദ്ധത്തിലെ ധീരരക്തസാക്ഷികൾക്ക് പ്രണാമം!', summary: 'രാജ്യത്തിനായി ജീവൻ ബലിയർപ്പിച്ച ധീരസൈനികരുടെ ഓർമ്മകൾക്ക് മുന്നിൽ ആദരാഞ്ജലികൾ.', theme: 'patriotic' },
+        { mm: 8, dd: 15, title: 'Independence Day (സ്വാതന്ത്ര്യദിനം)', badge: '🇮🇳 സ്വാതന്ത്ര്യദിനാശംസകൾ', headline: 'ഏവർക്കും ഹൃദയം നിറഞ്ഞ സ്വാതന്ത്ര്യദിനാശംസകൾ!', summary: 'സ്വാതന്ത്ര്യസമര സേനാനികളെ സ്മരിച്ചുകൊണ്ട് രാജ്യത്തിന്റെ ഐക്യവും അഖണ്ഡതയും കാത്തുസൂക്ഷിക്കാം — ജയ് ഹിന്ദ്!', theme: 'patriotic' },
+        { mm: 8, dd: 29, title: 'National Sports Day (ദേശീയ കായിക ദിനം)', badge: '🏆 ദേശീയ കായിക ദിനം', headline: 'ഏവർക്കും ദേശീയ കായിക ദിനാശംസകൾ!', summary: 'മേജർ ധ്യാൻചന്ദിന്റെ ജന്മദിനത്തിൽ കായികതാരങ്ങൾക്കും കായികപ്രേമികൾക്കും ആശംസകൾ.', theme: 'alert' },
+        { mm: 9, dd: 5,  title: 'Teachers Day (അധ്യാപക ദിനം)', badge: '🎓 അധ്യാപക ദിനാശംസകൾ', headline: 'അറിവിന്റെ വെളിച്ചം പകരുന്ന എല്ലാ ഗുരുക്കന്മാർക്കും അധ്യാപക ദിനാശംസകൾ!', summary: 'നല്ലൊരു തലമുറയെ വാർത്തെടുക്കുന്ന എല്ലാ അധ്യാപകർക്കും കോഴിക്കോട് വിഷൻ ന്യൂസിന്റെ പ്രണാമം.', theme: 'festive' },
+        { mm: 10, dd: 2, title: 'Gandhi Jayanti (ഗാന്ധി ജയന്തി)', badge: '🕊️ ഗാന്ധി ജയന്തി', headline: 'രാഷ്ട്രപിതാവ് മഹാത്മാഗാന്ധിയുടെ ജന്മദിനത്തിൽ സ്മരണാഞ്ജലികൾ!', summary: 'സത്യവും അഹിംസയും സമാധാനവും ജീവിതത്തിൽ പകർത്താം — ഗാന്ധി ജയന്തി ആശംസകൾ.', theme: 'patriotic' },
+        { mm: 10, dd: 15, title: 'World Students Day (ലോക വിദ്യാർത്ഥി ദിനം)', badge: '🚀 ലോക വിദ്യാർത്ഥി ദിനം', headline: 'സ്വപ്നങ്ങൾ കാണുക, അവ നേടിയെടുക്കുക — വിദ്യാർത്ഥി ദിനാശംസകൾ!', summary: 'ഡോ. എ.പി.ജെ. അബ്ദുൽ കലാമിന്റെ ജന്മദിനത്തിൽ എല്ലാ വിദ്യാർത്ഥികൾക്കും ആശംസകൾ.', theme: 'statement' },
+        { mm: 11, dd: 1, title: 'Kerala Piravi (കേരളപ്പിറവി)', badge: '🌴 കേരളപ്പിറവി ആശംസകൾ', headline: 'ഏവർക്കും ഹൃദയം നിറഞ്ഞ കേരളപ്പിറവി ആശംസകൾ!', summary: 'മലയാളനാടിന്റെ സംസ്കാരവും ഐക്യവും സ്നേഹവും എന്നെന്നും തിളങ്ങട്ടെ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'festive' },
+        { mm: 11, dd: 14, title: 'Children’s Day (ശിശുദിനം)', badge: '🎈 ശിശുദിനാശംസകൾ', headline: 'നാളെയുടെ വാഗ്ദാനങ്ങളായ കുരുന്നുകൾക്ക് ശിശുദിനാശംസകൾ!', summary: 'ചാച്ചാജിയുടെ ജന്മദിനത്തിൽ എല്ലാ കുട്ടികൾക്കും സ്നേഹം നിറഞ്ഞ ശിശുദിനാശംസകൾ.', theme: 'alert' },
+        { mm: 11, dd: 26, title: 'Constitution Day (ഭരണഘടനാ ദിനം)', badge: '⚖️ ഭരണഘടനാ ദിനം', headline: 'ഇന്ത്യൻ ഭരണഘടനാ ദിനാശംസകൾ!', summary: 'നീതി, സ്വാതന്ത്ര്യം, സമത്വം, സാഹോദര്യം — നമ്മുടെ ഭരണഘടനാ മൂല്യങ്ങൾ ഉയർത്തിപ്പിടിക്കാം.', theme: 'patriotic' },
+        { mm: 12, dd: 1, title: 'World AIDS Day (ലോക എയ്ഡ്സ് ദിനം)', badge: '🎗️ ലോക എയ്ഡ്സ് ദിനം', headline: 'ബോധവൽക്കരണവും കരുതലും — ലോക എയ്ഡ്സ് ദിനം', summary: 'അവബോധം വളർത്താം, സ്നേഹത്തോടെയും കരുതലോടെയും സമൂഹത്തെ ചേർത്തുപിടിക്കാം.', theme: 'breaking' },
+        { mm: 12, dd: 10, title: 'Human Rights Day (മനുഷ്യാവകാശ ദിനം)', badge: '🤝 മനുഷ്യാവകാശ ദിനം', headline: 'അന്തസ്സും സ്വാതന്ത്ര്യവും എല്ലാവരുടെയും അവകാശമാണ്!', summary: 'ലോക മനുഷ്യാവകാശ ദിനത്തിൽ സമത്വത്തിന്റെയും നീതിയുടെയും സന്ദേശം പങ്കുവെക്കാം.', theme: 'statement' },
+        { mm: 12, dd: 24, title: 'Christmas Eve (ക്രിസ്മസ് രാവ്)', badge: '🌟 ക്രിസ്മസ് രാവ് ആശംസകൾ', headline: 'സ്നേഹവും സമാധാനവും നിറഞ്ഞ ക്രിസ്മസ് രാവ് ആശംസകൾ!', summary: 'നക്ഷത്രവിളക്കുകളുടെ ശോഭയും സന്തോഷവും എല്ലാ വീടുകളിലും നിറയട്ടെ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'festive' },
+        { mm: 12, dd: 25, title: 'Merry Christmas (ക്രിസ്മസ്)', badge: '🎄 ക്രിസ്മസ് ആശംസകൾ', headline: 'ഏവർക്കും ഹൃദയം നിറഞ്ഞ ക്രിസ്മസ് ആശംസകൾ!', summary: 'സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും പ്രത്യാശയുടെയും സന്ദേശം എല്ലാവരിലേക്കും എത്തട്ടെ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'festive' },
+        { mm: 12, dd: 31, title: 'New Year’s Eve (വർഷാവസാന രാവ്)', badge: '🎆 ഹാപ്പി ന്യൂ ഇയർ ഈവ്', headline: 'പുതിയ പ്രതീക്ഷകളോടെ പുതുവർഷത്തെ വരവേൽക്കാം!', summary: 'ഈ വർഷത്തെ മനോഹര ഓർമ്മകൾക്കൊപ്പം പുതിയൊരു വർഷത്തിലേക്ക് സ്വാഗതം — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'festive' }
+      ];
+
+      // Movable / Seasonal Kerala & Indian Festivals (Always 1-click ready!)
+      const KERALA_FESTIVALS = [
+        { id: 'fest-onam', title: 'Onam (തിരുവോണം)', badge: '🌼 ഓണാശംസകൾ', headline: 'ഏവർക്കും ഹൃദയം നിറഞ്ഞ തിരുവോണാശംസകൾ!', summary: 'ഐശ്വര്യവും സമൃദ്ധിയും സന്തോഷവും നിറഞ്ഞ ഒരു മനോഹര ഓണക്കാലം ആശംസിക്കുന്നു — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'festive' },
+        { id: 'fest-eid', title: 'Eid-ul-Fitr (ചെറിയ പെരുന്നാൾ)', badge: '🌙 ഈദ് മുബാറക്', headline: 'ഏവർക്കും സ്നേഹം നിറഞ്ഞ ഈദ് മുബാറക്!', summary: 'സാഹോദര്യത്തിന്റെയും സമാധാനത്തിന്റെയും സന്തോഷത്തിന്റെയും ചെറിയ പെരുന്നാൾ ആശംസകൾ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'nature' },
+        { id: 'fest-bakrid', title: 'Eid-ul-Adha (ബക്രീദ്)', badge: '🌙 ബക്രീദ് ആശംസകൾ', headline: 'ഏവർക്കും ഹൃദയം നിറഞ്ഞ ബക്രീദ് ആശംസകൾ!', summary: 'ത്യാഗത്തിന്റെയും സ്നേഹത്തിന്റെയും സാഹോദര്യത്തിന്റെയും സന്ദേശം എല്ലാവരിലേക്കും പകരട്ടെ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'nature' },
+        { id: 'fest-vishu', title: 'Vishu (വിഷു)', badge: '🌼 വിഷു ആശംസകൾ', headline: 'ഏവർക്കും ഐശ്വര്യപൂർണ്ണമായ വിഷു ആശംസകൾ!', summary: 'കണിക്കൊന്നയുടെ പൊൻശോഭയും സമൃദ്ധിയും എല്ലാവരുടെയും ജീവിതത്തിൽ നിറയട്ടെ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'festive' },
+        { id: 'fest-diwali', title: 'Diwali (ദീപാവലി)', badge: '🪔 ദീപാവലി ആശംസകൾ', headline: 'ഏവർക്കും പ്രകാശപൂർണ്ണമായ ദീപാവലി ആശംസകൾ!', summary: 'ദീപങ്ങളുടെ വെളിച്ചം എല്ലാവരുടെയും ജീവിതത്തിൽ സന്തോഷവും ഐശ്വര്യവും നിറയ്ക്കട്ടെ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'festive' },
+        { id: 'fest-easter', title: 'Easter (ഈസ്റ്റർ)', badge: '✝️ ഈസ്റ്റർ ആശംസകൾ', headline: 'ഏവർക്കും പ്രത്യാശയുടെ ഈസ്റ്റർ ആശംസകൾ!', summary: 'സ്നേഹവും സമാധാനവും പുതിയ പ്രതീക്ഷകളും എല്ലാവരുടെയും ജീവിതത്തിൽ നിറയട്ടെ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'statement' },
+        { id: 'fest-ramzan', title: 'Ramzan Mubarak (റമദാൻ)', badge: '🌙 റമദാൻ കരീം', headline: 'ഏവർക്കും അനുഗ്രഹീതമായ റമദാൻ ആശംസകൾ!', summary: 'പ്രാർത്ഥനയുടെയും കാരുണ്യത്തിന്റെയും സമാധാനത്തിന്റെയും പുണ്യമാസം — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'nature' },
+        { id: 'fest-milad', title: 'Milad-un-Nabi (നബിദിനം)', badge: '🌙 നബിദിനാശംസകൾ', headline: 'ഏവർക്കും സ്നേഹം നിറഞ്ഞ നബിദിനാശംസകൾ!', summary: 'കരുണയുടെയും സമാധാനത്തിന്റെയും സാഹോദര്യത്തിന്റെയും സന്ദേശം എല്ലാവരിലേക്കും എത്തട്ടെ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'nature' },
+        { id: 'fest-navaratri', title: 'Vijayadashami (വിജയദശമി)', badge: '✨ വിജയദശമി ആശംസകൾ', headline: 'ഏവർക്കും ഹൃദയം നിറഞ്ഞ വിജയദശമി ആശംസകൾ!', summary: 'വിദ്യാരംഭം കുറിക്കുന്ന എല്ലാ കുരുന്നുകൾക്കും അറിവിന്റെയും വിജയത്തിന്റെയും ആശംസകൾ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'festive' },
+        { id: 'fest-christmas', title: 'Christmas (ക്രിസ്മസ്)', badge: '🎄 ക്രിസ്മസ് ആശംസകൾ', headline: 'ഏവർക്കും ഹൃദയം നിറഞ്ഞ ക്രിസ്മസ് ആശംസകൾ!', summary: 'സ്നേഹത്തിന്റെയും സമാധാനത്തിന്റെയും പ്രത്യാശയുടെയും ക്രിസ്മസ് ആശംസകൾ — കോഴിക്കോട് വിഷൻ ന്യൂസ്.', theme: 'festive' }
+      ];
+
+      function getCustomDays() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(CUSTOM_DAYS_KEY) || '[]');
+          return Array.isArray(raw) ? raw : [];
+        } catch (e) { return []; }
+      }
+
+      function saveCustomDays(list) {
+        try { localStorage.setItem(CUSTOM_DAYS_KEY, JSON.stringify(list)); } catch (e) {}
+      }
+
+      function getAllDatedSpecials() {
+        return BUILTIN_DAY_SPECIALS.concat(getCustomDays());
+      }
+
+      function formatDayDate(mm, dd, yearOverride) {
+        const y = yearOverride || new Date().getFullYear();
+        return String(dd).padStart(2, '0') + ' ' + MONTHS_SHORT[(mm - 1 + 12) % 12] + ' ' + y;
+      }
+
+      function findSpecialsForDate(dateObj) {
+        const mm = dateObj.getMonth() + 1;
+        const dd = dateObj.getDate();
+        return getAllDatedSpecials().filter(item => Number(item.mm) === mm && Number(item.dd) === dd);
+      }
+
+      function getUpcomingSpecials(daysAhead) {
+        const now = new Date();
+        const results = [];
+        for (let offset = 0; offset <= (daysAhead || 60); offset++) {
+          const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+          const matches = findSpecialsForDate(d);
+          matches.forEach(m => {
+            results.push(Object.assign({}, m, {
+              offsetDays: offset,
+              dateLabel: formatDayDate(d.getMonth() + 1, d.getDate(), d.getFullYear())
+            }));
+          });
+        }
+        return results;
+      }
+
+      // 1-CLICK AUTOMATIC DAY SPECIAL POSTER GENERATOR
+      function autoCreateDaySpecialPoster(dayItem, customDateStr) {
+        if (!dayItem) return;
+        // 1. Switch cleanly to Flash Text poster mode
+        if (typeof updateCardTypeUI === 'function') {
+          updateCardTypeUI('text');
+        }
+        // 2. Apply festive theme, badge, headline, summary, date, reporter
+        textCardTheme = dayItem.theme || 'festive';
+        textCardBadge = dayItem.badge || ('🎉 ' + dayItem.title);
+        headlineText = dayItem.headline || dayItem.title;
+        summaryText = dayItem.summary || 'കോഴിക്കോട് വിഷൻ ന്യൂസിന്റെ ഹൃദയം നിറഞ്ഞ ആശംസകൾ!';
+        reporterText = 'കോഴിക്കോട് വിഷൻ ന്യൂസ്';
+        cardDateText = customDateStr || (dayItem.mm && dayItem.dd ? formatDayDate(dayItem.mm, dayItem.dd) : getSystemFormattedDate());
+        headlineAlign = 'center';
+        summaryAlign = 'center';
+        headlineTextColor = '#fef08a';
+        summaryTextColor = '#f8fafc';
+
+        // Reset offsets so the auto-created poster is 100% centered & neat
+        headlineOffsetX = 0; headlineOffsetY = 0;
+        summaryOffsetX = 0; summaryOffsetY = 0;
+        badgeOffsetX = 0; badgeOffsetY = 0;
+        dateOffsetX = 0; dateOffsetY = 0;
+        reporterOffsetX = 0; reporterOffsetY = 0;
+
+        // Sync UI form inputs so user can immediately edit anything if desired
+        const inpHl = document.getElementById('txtHeadline');
+        const inpSum = document.getElementById('txtSummary');
+        const inpDate = document.getElementById('txtCardDate');
+        const inpRep = document.getElementById('txtReporter');
+        const inpBadge = document.getElementById('inpCustomTextBadge');
+        if (inpHl) inpHl.value = headlineText;
+        if (inpSum) inpSum.value = summaryText;
+        if (inpDate) inpDate.value = cardDateText;
+        if (inpRep) inpRep.value = reporterText;
+        if (inpBadge) inpBadge.value = textCardBadge;
+
+        if (typeof syncUnifiedToolbarUI === 'function') syncUnifiedToolbarUI();
+        if (typeof updateNudgeCoordsDisplay === 'function') updateNudgeCoordsDisplay();
+
+        // Close modal if open
+        const modal = document.getElementById('kvDaySpecialModal');
+        if (modal) modal.classList.add('kv-hidden');
+
+        renderCard();
+        if (typeof showToast === 'function') {
+          showToast('✨ Day Special Poster Created: ' + dayItem.title);
+        }
+      }
+      window.autoCreateDaySpecialPoster = autoCreateDaySpecialPoster;
+
+      // Setup Daily Reminder Banner (checks Today + Tomorrow automatically!)
+      function refreshDaySpecialBanner() {
+        const banner = document.getElementById('kvDaySpecialBanner');
+        const pill = document.getElementById('kvDsBannerPill');
+        const titleEl = document.getElementById('kvDsBannerTitle');
+        const subEl = document.getElementById('kvDsBannerSub');
+        const btnToday = document.getElementById('btnDsAutoCreateToday');
+        const btnTomorrow = document.getElementById('btnDsAutoCreateTomorrow');
+        if (!banner) return;
+
+        const now = new Date();
+        const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        const todayList = findSpecialsForDate(now);
+        const tomorrowList = findSpecialsForDate(tomorrow);
+
+        const todaySpecial = todayList[0] || null;
+        const tomorrowSpecial = tomorrowList[0] || null;
+
+        if (!todaySpecial && !tomorrowSpecial) {
+          banner.classList.add('kv-hidden');
+          return;
+        }
+
+        banner.classList.remove('kv-hidden');
+        if (todaySpecial) {
+          if (pill) pill.textContent = '🎉 TODAY SPECIAL';
+          if (titleEl) titleEl.textContent = todaySpecial.title + ' (' + formatDayDate(todaySpecial.mm, todaySpecial.dd) + ')';
+          if (subEl) subEl.textContent = tomorrowSpecial ? ('  •  🔔 Tomorrow: ' + tomorrowSpecial.title) : '  •  Ready for 1-click HD poster!';
+          if (btnToday) {
+            btnToday.classList.remove('kv-hidden');
+            btnToday.textContent = '✨ Auto-Create Poster';
+            btnToday.onclick = () => autoCreateDaySpecialPoster(todaySpecial, formatDayDate(todaySpecial.mm, todaySpecial.dd));
+          }
+          if (btnTomorrow) {
+            if (tomorrowSpecial) {
+              btnTomorrow.classList.remove('kv-hidden');
+              btnTomorrow.textContent = '🔔 Tomorrow Poster';
+              btnTomorrow.onclick = () => autoCreateDaySpecialPoster(tomorrowSpecial, formatDayDate(tomorrowSpecial.mm, tomorrowSpecial.dd, tomorrow.getFullYear()));
+            } else {
+              btnTomorrow.classList.add('kv-hidden');
+            }
+          }
+        } else if (tomorrowSpecial) {
+          if (pill) pill.textContent = '🔔 TOMORROW REMINDER';
+          if (titleEl) titleEl.textContent = 'Tomorrow is ' + tomorrowSpecial.title + ' (' + formatDayDate(tomorrowSpecial.mm, tomorrowSpecial.dd, tomorrow.getFullYear()) + ')';
+          if (subEl) subEl.textContent = '  •  Prepare your greeting poster in advance!';
+          if (btnToday) {
+            btnToday.classList.remove('kv-hidden');
+            btnToday.textContent = '✨ Create Tomorrow Poster';
+            btnToday.onclick = () => autoCreateDaySpecialPoster(tomorrowSpecial, formatDayDate(tomorrowSpecial.mm, tomorrowSpecial.dd, tomorrow.getFullYear()));
+          }
+          if (btnTomorrow) btnTomorrow.classList.add('kv-hidden');
+        }
+
+        // Trigger optional browser notification once per day if permission already granted
+        try {
+          const notifyKey = 'kv_ds_notified_' + now.getFullYear() + '_' + (now.getMonth() + 1) + '_' + now.getDate();
+          if (typeof Notification !== 'undefined' && Notification.permission === 'granted' && !localStorage.getItem(notifyKey)) {
+            const target = todaySpecial || tomorrowSpecial;
+            const prefix = todaySpecial ? '🎉 Today Special: ' : '🔔 Tomorrow Reminder: ';
+            new Notification(prefix + target.title, {
+              body: target.headline + ' — Open Kozhikode Vision Studio for 1-Click Auto Poster!',
+              icon: 'favicon.png'
+            });
+            localStorage.setItem(notifyKey, '1');
+          }
+        } catch (e) {}
+      }
+
+      // Render Day Special Modal Body by Tab
+      let activeDsTab = 'upcoming';
+
+      function renderDaySpecialModal(tabName) {
+        activeDsTab = tabName || activeDsTab || 'upcoming';
+        const body = document.getElementById('kvDsModalBody');
+        if (!body) return;
+
+        document.querySelectorAll('.kv-ds-tab').forEach(t => {
+          t.classList.toggle('active', t.getAttribute('data-dstab') === activeDsTab);
+        });
+
+        body.innerHTML = '';
+
+        if (activeDsTab === 'upcoming') {
+          const upcoming = getUpcomingSpecials(90);
+          if (upcoming.length === 0) {
+            body.innerHTML = '<div style="color:#94a3b8;text-align:center;padding:20px;">No upcoming specials in next 90 days. Check All 12 Months or Kerala Festivals!</div>';
+            return;
+          }
+          upcoming.forEach(item => {
+            const badgeTag = item.offsetDays === 0 ? '🔥 TODAY' : item.offsetDays === 1 ? '🔔 TOMORROW' : ('In ' + item.offsetDays + ' days');
+            const row = document.createElement('div');
+            row.className = 'kv-ds-item' + (item.offsetDays <= 1 ? ' highlight' : '');
+            row.innerHTML =
+              '<div class="kv-ds-item-info">' +
+                '<div class="kv-ds-date-tag"><span>📅 ' + item.dateLabel + '</span> <span style="background:rgba(245,158,11,0.25);padding:1px 6px;border-radius:4px;">' + badgeTag + '</span></div>' +
+                '<div class="kv-ds-title">' + item.title + '</div>' +
+                '<div class="kv-ds-desc">' + item.headline + '</div>' +
+              '</div>' +
+              '<button type="button" class="kv-ds-btn primary">✨ Auto-Create Poster</button>';
+            row.querySelector('button').addEventListener('click', () => autoCreateDaySpecialPoster(item, item.dateLabel));
+            body.appendChild(row);
+          });
+        } else if (activeDsTab === 'festivals') {
+          KERALA_FESTIVALS.forEach(fest => {
+            const row = document.createElement('div');
+            row.className = 'kv-ds-item';
+            row.innerHTML =
+              '<div class="kv-ds-item-info">' +
+                '<div class="kv-ds-date-tag">🪔 KERALA / INDIAN FESTIVAL</div>' +
+                '<div class="kv-ds-title">' + fest.title + '</div>' +
+                '<div class="kv-ds-desc">' + fest.headline + '</div>' +
+              '</div>' +
+              '<button type="button" class="kv-ds-btn primary">✨ Create Poster</button>';
+            row.querySelector('button').addEventListener('click', () => autoCreateDaySpecialPoster(fest, getSystemFormattedDate()));
+            body.appendChild(row);
+          });
+        } else if (activeDsTab === 'all') {
+          const all = getAllDatedSpecials().slice().sort((a, b) => (a.mm * 100 + a.dd) - (b.mm * 100 + b.dd));
+          all.forEach(item => {
+            const dLabel = formatDayDate(item.mm, item.dd);
+            const row = document.createElement('div');
+            row.className = 'kv-ds-item';
+            row.innerHTML =
+              '<div class="kv-ds-item-info">' +
+                '<div class="kv-ds-date-tag">📅 ' + dLabel + (item.isCustom ? ' • ⭐ Custom' : '') + '</div>' +
+                '<div class="kv-ds-title">' + item.title + '</div>' +
+                '<div class="kv-ds-desc">' + item.headline + '</div>' +
+              '</div>' +
+              '<div style="display:flex;gap:6px;align-items:center;">' +
+                '<button type="button" class="kv-ds-btn primary btn-make">✨ Create Poster</button>' +
+                (item.isCustom ? '<button type="button" class="kv-ds-btn secondary btn-rm" style="color:#fca5a5;">🗑️</button>' : '') +
+              '</div>';
+            row.querySelector('.btn-make').addEventListener('click', () => autoCreateDaySpecialPoster(item, dLabel));
+            const rmBtn = row.querySelector('.btn-rm');
+            if (rmBtn) {
+              rmBtn.addEventListener('click', () => {
+                const updated = getCustomDays().filter(c => c.id !== item.id);
+                saveCustomDays(updated);
+                refreshDaySpecialBanner();
+                renderDaySpecialModal('all');
+                if (typeof showToast === 'function') showToast('🗑️ Custom day removed');
+              });
+            }
+            body.appendChild(row);
+          });
+        } else if (activeDsTab === 'custom') {
+          const now = new Date();
+          const formWrap = document.createElement('div');
+          formWrap.innerHTML =
+            '<div style="font-size:12px;color:#fde68a;font-weight:700;margin-bottom:8px;">Add your own Local Festival, Channel Anniversary, or Special Reminder Day:</div>' +
+            '<div class="kv-ds-form">' +
+              '<div><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Day (1-31):</label><input id="inpDsDay" type="number" min="1" max="31" value="' + now.getDate() + '"></div>' +
+              '<div><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Month (1-12):</label><input id="inpDsMonth" type="number" min="1" max="12" value="' + (now.getMonth() + 1) + '"></div>' +
+              '<div style="grid-column:1/-1;"><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Occasion Title:</label><input id="inpDsTitle" type="text" placeholder="e.g. Kozhikode Vision Anniversary"></div>' +
+              '<div><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Poster Badge:</label><input id="inpDsBadge" type="text" placeholder="🎉 സ്പെഷ്യൽ ആശംസകൾ"></div>' +
+              '<div><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Poster Theme:</label>' +
+                '<select id="selDsTheme">' +
+                  '<option value="festive">✨ Festive Gold & Crimson</option>' +
+                  '<option value="nature">🌿 Emerald Green</option>' +
+                  '<option value="patriotic">🇮🇳 Patriotic Tricolor</option>' +
+                  '<option value="statement">💙 Broadcast Royal Blue</option>' +
+                  '<option value="alert">🧡 Warm Saffron Orange</option>' +
+                '</select>' +
+              '</div>' +
+              '<div style="grid-column:1/-1;"><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Malayalam Greeting Headline:</label><input id="inpDsHeadline" type="text" placeholder="ഏവർക്കും ഹൃദയം നിറഞ്ഞ ആശംസകൾ!"></div>' +
+              '<div style="grid-column:1/-1;"><label style="font-size:10px;color:#94a3b8;display:block;margin-bottom:3px;">Wish / Summary Message:</label><textarea id="inpDsSummary" rows="2" placeholder="കോഴിക്കോട് വിഷൻ ന്യൂസിന്റെ ഹൃദയം നിറഞ്ഞ ആശംസകൾ!"></textarea></div>' +
+              '<div style="grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end;margin-top:4px;">' +
+                '<button id="btnSaveCustomDay" type="button" class="kv-ds-btn primary">💾 Save Day Reminder</button>' +
+              '</div>' +
+            '</div>';
+          body.appendChild(formWrap);
+
+          formWrap.querySelector('#btnSaveCustomDay').addEventListener('click', () => {
+            const dd = Math.max(1, Math.min(31, parseInt(formWrap.querySelector('#inpDsDay').value, 10) || now.getDate()));
+            const mm = Math.max(1, Math.min(12, parseInt(formWrap.querySelector('#inpDsMonth').value, 10) || (now.getMonth() + 1)));
+            const title = (formWrap.querySelector('#inpDsTitle').value || '').trim();
+            if (!title) {
+              if (typeof showToast === 'function') showToast('⚠️ Please enter an Occasion Title');
+              return;
+            }
+            const customItem = {
+              id: 'custom-' + Date.now(),
+              mm: mm,
+              dd: dd,
+              title: title,
+              badge: (formWrap.querySelector('#inpDsBadge').value || ('🎉 ' + title)).trim(),
+              headline: (formWrap.querySelector('#inpDsHeadline').value || (title + ' ആശംസകൾ!')).trim(),
+              summary: (formWrap.querySelector('#inpDsSummary').value || 'കോഴിക്കോട് വിഷൻ ന്യൂസിന്റെ ഹൃദയം നിറഞ്ഞ ആശംസകൾ!').trim(),
+              theme: formWrap.querySelector('#selDsTheme').value || 'festive',
+              isCustom: true
+            };
+            const list = getCustomDays();
+            list.push(customItem);
+            saveCustomDays(list);
+            refreshDaySpecialBanner();
+            renderDaySpecialModal('upcoming');
+            if (typeof showToast === 'function') showToast('✅ Saved Day Special Reminder: ' + title);
+          });
+        }
+      }
+
+      // Wire Day Special UI buttons
+      const modal = document.getElementById('kvDaySpecialModal');
+      const btnOpen = document.getElementById('btnOpenDaySpecial');
+      const btnAllDays = document.getElementById('btnDsBannerAllDays');
+      const btnClose = document.getElementById('btnDsCloseModal');
+      const btnDismiss = document.getElementById('btnDsDismissBanner');
+      const btnNotify = document.getElementById('btnDsEnableNotify');
+
+      function openDsModal() {
+        if (!modal) return;
+        modal.classList.remove('kv-hidden');
+        renderDaySpecialModal('upcoming');
+      }
+
+      if (btnOpen) btnOpen.addEventListener('click', openDsModal);
+      if (btnAllDays) btnAllDays.addEventListener('click', openDsModal);
+      if (btnClose) btnClose.addEventListener('click', () => modal && modal.classList.add('kv-hidden'));
+      if (modal) {
+        modal.addEventListener('click', function(ev) {
+          if (ev.target === modal) modal.classList.add('kv-hidden');
+        });
+      }
+      if (btnDismiss) {
+        btnDismiss.addEventListener('click', () => {
+          const b = document.getElementById('kvDaySpecialBanner');
+          if (b) b.classList.add('kv-hidden');
+        });
+      }
+      if (btnNotify) {
+        btnNotify.addEventListener('click', async () => {
+          if (typeof Notification === 'undefined') {
+            if (typeof showToast === 'function') showToast('ℹ️ In-app Day Special Banner Reminders are already active!');
+            return;
+          }
+          const perm = await Notification.requestPermission();
+          if (perm === 'granted') {
+            if (typeof showToast === 'function') showToast('🔔 Daily Browser Notification Reminders Enabled!');
+            btnNotify.textContent = '🔔 Alerts ON';
+          } else {
+            if (typeof showToast === 'function') showToast('ℹ️ Browser notifications blocked — in-app reminder banner stays active.');
+          }
+        });
+      }
+      document.querySelectorAll('.kv-ds-tab').forEach(tab => {
+        tab.addEventListener('click', () => renderDaySpecialModal(tab.getAttribute('data-dstab')));
+      });
+
+      // Initialize Daily Reminder Banner on load
+      refreshDaySpecialBanner();
+    })();
 
     // Initial render
     renderCard();
@@ -15611,5 +16675,7 @@ service cloud.firestore {
       return false;
     }
 </script>
+
+
 </body>
 </html>
